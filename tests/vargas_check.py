@@ -12,7 +12,11 @@ const ctx = { Math, Object, Set, console, window: {} }; ctx.window = ctx;
 ctx.Wyrd = { helpers: { norm, GLYPH: {} } }; ctx.WyrdCommon = { esc: s => s };
 vm.createContext(ctx); vm.runInContext(fs.readFileSync(process.argv[1] + "/static/vargas.js", "utf8"), ctx);
 const L = JSON.parse(fs.readFileSync(0, "utf8"));
-console.log(JSON.stringify(L.map(l => ctx.WyrdVargas.VARGAS.map(v => ctx.WyrdVargas.sign(l, v[0])))));
+const W = ctx.WyrdVargas;
+/* the wheel's longitude must sit in the same sign, inside [0, 360) */
+const off = []; for (const l of L) for (const v of W.VARGAS){ const x = W.lon(l, v[0]); if (!(x >= 0 && x < 360) || Math.floor(x / 30) !== W.sign(l, v[0])) off.push([l, v[0], x]); }
+if (off.length){ console.error("LON OFF", JSON.stringify(off.slice(0, 5))); process.exit(1); }
+console.log(JSON.stringify(L.map(l => W.VARGAS.map(v => W.sign(l, v[0])))));
 """
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 random.seed(9)

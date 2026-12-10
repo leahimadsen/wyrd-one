@@ -122,3 +122,7 @@ table.vg-thread { border-collapse: collapse; } .vg-thread th, .vg-thread td { pa
 /* why a planet can step down without being debilitated: the ladder of dignity, folded under the thread's table */
 .vg-ladder { margin: 6px 0 14px; } .vg-ladder > summary { cursor: pointer; color: var(--celadon); }
 .vg-ladder p { margin: 8px 0 0; }
+.vg-view { display: flex; gap: 6px; margin: 14px 0 0; }
+.vg-one.round { grid-template-columns: 1fr; }
+.vg-wheel { max-width: 860px; width: 100%; margin: 0 auto; }
+.vg-wheel .wx-stage { max-width: 860px; }

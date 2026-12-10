@@ -228,7 +228,11 @@ function svg(chart, opt = {}){
 
   /* the centre */
   o += `<circle cx="500" cy="500" r="${R.core}" class="wh-core"/>`;
-  if (full){
+  if (opt.centre){
+    /* a caller's own words at the centre (the divisional wheels name their chart here) */
+    const ys = { 1: [502], 2: [486, 522], 3: [470, 506, 538], 4: [452, 488, 518, 548] }[Math.min(4, opt.centre.length)] || [502];
+    opt.centre.slice(0, 4).forEach(([c, tx], i) => { o += `<text x="500" y="${ys[i]}" class="${c}">${esc(tx)}</text>`; });
+  } else if (full){
     const rv = rave(C), lines = [
       ["wh-c1", opt.name || "Your chart"], ["wh-c2", opt.place || ""], ["wh-c2", opt.when || ""],
       ["wh-c3", rv.type], ["wh-c4", `profile ${rv.profile}`]];
@@ -239,7 +243,7 @@ function svg(chart, opt = {}){
     o += `<text x="500" y="${ys[0]}" class="wh-cc">☉ ${signOf(C.sid.Sun)}</text><text x="500" y="${ys[1]}" class="wh-cc">☽ ${signOf(C.sid.Moon)}</text>
       <text x="500" y="${ys[2]}" class="wh-cc">${unknown ? "↑ time unknown" : "↑ " + signOf(C.ascS)}</text>`;
   }
-  const aria = `Natal chart: Sun in ${signOf(C.sid.Sun)}, Moon in ${signOf(C.sid.Moon)}${unknown ? "" : `, ${signOf(C.ascS)} rising`}`;
+  const aria = opt.aria || `Natal chart: Sun in ${signOf(C.sid.Sun)}, Moon in ${signOf(C.sid.Moon)}${unknown ? "" : `, ${signOf(C.ascS)} rising`}`;
   return `<svg class="wwheel lv-${level}" viewBox="${big ? "-90 -40 1180 1080" : "0 0 1000 1000"}" role="${big ? "group" : "img"}" aria-label="${aria}">${o}</svg>`;
 }
 
