@@ -167,7 +167,7 @@
   "PAT_CENTRE": "<b>{centre}, fed by {list}.</b> {state}",
   "PAT_CENTRE_DEF": "Defined in your Dharma Design: this is where these planets' maturing comes to rest in the body.",
   "PAT_CENTRE_OPEN": "Open in your Dharma Design: these planets reach toward it, and it is met through other people and the sky.",
-  "PAT_GATE": "<b>One gate, twice:</b> {list} both light gate {gate}. A gate carried twice is load-bearing.",
+  "PAT_GATE": "<b>One gate, twice:</b> {list} both light gate {gate}. A gate carried twice matters more than most.",
   "PAT_SOUL": "<b>The soul's line:</b> your Soul-Planet, {glyph} {planet}, runs {s1} → {s9} → gate {gate} → {centre}. Every other line on the map serves this one.",
   "PAT_NOW": "<b>The line lit now:</b> {glyph} {lord}'s period runs {s1} → {s9} → gate {gate} → {centre}. This is the part of the map your life is walking right now.",
   "PAT_NONE": "No two planets mature in the same sign: each matures on its own line.",

@@ -166,7 +166,7 @@
  "RIPEN_H": "How each planet matures",
  "RIPEN": "{glyph} <b>{planet}</b>, {matter}: born in {s1}, {fruit}",
  "INTERLOCK_H": "How the birth chart and the Navamsha fit together",
- "VARGOTTAMA": "<b>Holding steady (vargottama):</b> {list}. The same sign in the birth chart and in the Navamsha. What these planets are at birth is what they become: they do not change, they deepen. The gates they light in your Dharma Design are fed by one sign twice over, and that repetition is load-bearing.",
+ "VARGOTTAMA": "<b>Holding steady (vargottama):</b> {list}. The same sign in the birth chart and in the Navamsha. What these planets are at birth is what they become: they do not change, they deepen. The gates they light in your Dharma Design are fed by one sign twice over, so they carry extra weight.",
  "VARGOTTAMA_NONE": "<b>No planet holds its sign</b> from birth chart to Navamsha. Everything in you grows into something it did not start as: your life is a translation, not a deepening.",
  "RISE": "<b>Maturing upward:</b> {list}. Ordinary or hard-won in the life, these mature into strength. Their best years are not their first.",
  "FALL": "<b>Maturing slowly:</b> {list}. Strong in the life, these take their time to pay off. What came easily early asks for work later; the reward is there, but it is not free.",
