@@ -124,7 +124,7 @@ const LESSONS = [
     yours: X => {
       const r = WyrdWheel.rave(X.C);
       return `<dl class="ln-dl"><dt>Type</dt><dd>${r.type}</dd><dt>How it engages</dt><dd>${r.strategy}</dd><dt>Authority</dt><dd>${r.authority}</dd>
-        <dt>Definition</dt><dd>${r.definition}</dd><dt>Profile</dt><dd>${r.profile}</dd><dt>Channels</dt><dd>${r.channels.join(", ") || "none"}</dd></dl>`;
+        <dt>Definition</dt><dd>${r.definition}</dd><dt>Profile</dt><dd>${r.profile}</dd><dt>Channels</dt><dd>${r.channels.join("; ") || "none"}</dd></dl>`;
     },
     tryIt: "Your design shows these centres on a bodygraph, with the current moving along your channels.", deeper: "design" },
 

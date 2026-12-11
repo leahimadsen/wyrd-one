@@ -86,7 +86,7 @@ function mount(host, X){
       <dt>${g("authority")}</dt><dd>${rD.authority} <small>(birth: ${rB.authority})</small></dd>
       <dt>${g("definition")}</dt><dd>${rD.definition}</dd>
       <dt>${g("centre", "Defined")}</dt><dd>${rD.centres.join(", ") || "none"}</dd>
-      <dt>${g("channel", "Channels")}</dt><dd>${rD.channels.join(", ") || "none"}</dd></dl>
+      <dt>${g("channel", "Channels")}</dt><dd>${rD.channels.join("; ") || "none"}</dd></dl>
       <p>${newly.length ? `The dharma defines ${newly.join(", ")}, which your Birth Design leaves open.` : ""} ${lost.length ? `Your Birth Design defines ${lost.join(", ")}, which the dharma leaves open.` : ""}
       ${!newly.length && !lost.length ? "Your dharma rave defines the same centres as your birth rave." : ""}</p>`)}
     ${step(7, "See it on the body", `<p>The Harmonic Body can lay your Dharma Design over the engraving: turn on <b>Dharma Design</b> there, alone or with your Birth Design, to see where they agree.</p>

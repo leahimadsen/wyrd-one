@@ -186,7 +186,7 @@ function flowSVG(){
     const nx = -(q.y - p.y) / len * off, ny = (q.x - p.x) / len * off;
     const cls = lr.includes(k) && ld.includes(k) ? "both" : lr.includes(k) ? "rave" : "dharma";
     const path = `M${(p.x + nx).toFixed(1)},${(p.y + ny).toFixed(1)} L${(q.x + nx).toFixed(1)},${(q.y + ny).toFixed(1)}`;
-    o += `<path class="hb-chan ${cls}" d="${path}"><title>Channel ${a}–${b}</title></path>`;
+    o += `<path class="hb-chan ${cls}" d="${path}"><title>Channel ${Wyrd.helpers && Wyrd.helpers.channelLabel ? Wyrd.helpers.channelLabel(a, b) : `${a}–${b}`}</title></path>`;
     if (!reduce) for (let j = 0; j < 2; j++)
       o += `<circle class="hb-spark ${cls}" r="2.6"><animateMotion dur="${(len / 30).toFixed(2)}s" begin="${(j * len / 60).toFixed(2)}s" repeatCount="indefinite" path="${path}"/></circle>`;
   }

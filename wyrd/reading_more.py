@@ -58,6 +58,14 @@ def gate_ich(g):
     """The I Ching title, when it says something the short name does not."""
     t = REG.get(str(g), {}).get("t", "")
     return t if t and t != gate_name(g) else ""
+_CH = json.load(open(os.path.join(os.path.dirname(__file__), "..", "lib", "dharma.json"), encoding="utf-8"))["CHANNELS"]
+def channel_name(a, b):
+    """A channel's own name ("the instinctive strength"), from lib/dharma.json: every channel is named, not just numbered."""
+    return _CH.get(f"{min(a, b)}-{max(a, b)}", {}).get("name", "")
+def channel_label(a, b):
+    """'34–57, the instinctive strength'"""
+    n = channel_name(a, b)
+    return f"{a}–{b}" + (f", {n}" if n else "")
 def gate_title(g):
     return gate_name(g) + (f" ({gate_ich(g)})" if gate_ich(g) else "")
 
@@ -341,7 +349,7 @@ def body(C):
                 nk = E.nak_index(l); n = NAKS[nk]; aim = aim_of(l)
                 feeds.append(f"""<li><b>Gate {g} {esc(gate_title(g))}</b>, carried by your {"design " if side == "design" else ""}{pl},
                   fed from <b>{n[0]} pada {pada_of(l)}</b> ({aim["aim"]}), which rules the {n[5].lower()}. {once(("nak", nk), n[6])}</li>""")
-        out.append(f"""<div class="rd-entry"><h3>Channel {a}–{b} <span class="rd-side p">{ca} to {cb}</span></h3>
+        out.append(f"""<div class="rd-entry"><h3>Channel {a}–{b} · {esc(channel_name(a, b))} <span class="rd-side p">{ca} to {cb}</span></h3>
           <div class="rd-hdr">{esc(gate_name(a))} · {esc(gate_name(b))}</div>
           <p>{first(REG.get(str(a), {}).get("e"))} {first(REG.get(str(b), {}).get("e"))}</p>
           <ul>{"".join(feeds)}</ul></div>""")

@@ -46,7 +46,7 @@ function design(A, B){
     else if (full(ga, ch) || full(gb, ch)){ const other = full(ga, ch) ? gb : ga; (none(other, ch) ? rows.dom : rows.promise).push([...ch, full(ga, ch) ? A : B]); }
     else if (one(ga, ch) && one(gb, ch) && !(ga.has(ch[0]) && gb.has(ch[0])) && !(ga.has(ch[1]) && gb.has(ch[1]))) rows.em.push(ch);
   }
-  const cname = k => CEN[k].label, ch = c => `${c[0]}–${c[1]}`;
+  const cname = k => CEN[k].label, ch = c => Wyrd.helpers.channelLabel(c[0], c[1]);
   const condAB = [...ra.defined].filter(k => !rb.defined.has(k)), condBA = [...rb.defined].filter(k => !ra.defined.has(k));
   const union = [...new Set([...ga, ...gb])], comp = W.analyse({ personality: Object.fromEntries(union.map((g, i) => ["g" + i, { gate: g, line: 1 }])), design: {}, profile: "" });
   const sec = (k, list, fmt) => list.length ? `<li><b>${DESC[k].split(":")[0]}</b> · ${list.map(fmt).join(", ")}<br><span class="fine">${DESC[k].split(": ").slice(1).join(": ")}</span></li>` : "";

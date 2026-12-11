@@ -187,7 +187,7 @@ def dharma_defines(N, Dh):
     live_d, cen_d = RV.defines(Dh)
     live_n, cen_n = RV.defines(N)
     title = MORE.gate_name
-    rows = "".join(f"<tr{' class=hi' if c in live_n else ''}><td>{c[0]}–{c[1]}</td><td>{title(c[0])} · {title(c[1])}</td>"
+    rows = "".join(f"<tr{' class=hi' if c in live_n else ''}><td>{c[0]}–{c[1]} {esc(MORE.channel_name(*c))}</td><td>{title(c[0])} · {title(c[1])}</td>"
                    f"<td>{'also at birth' if c in live_n else 'dharma only'}</td></tr>" for c in live_d)
     return f"""<h3 class="rd-tier">What the dharma defines</h3>
       {pair("Dharma centres", ", ".join(cen_d) or "none — every centre open")}

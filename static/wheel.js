@@ -86,7 +86,7 @@ function raveOf(R){
     cross: `${P_.Sun.gate}/${P_.Earth.gate} | ${D_.Sun.gate}/${D_.Earth.gate}`,
     centres: Object.keys(centres).filter(k => def.has(k)).map(k => centres[k].label),
     open: Object.keys(centres).filter(k => !def.has(k)).map(k => centres[k].label),
-    channels: live.map(([a, b]) => `${a}–${b}`) };
+    channels: live.map(([a, b]) => (window.Wyrd && Wyrd.helpers && Wyrd.helpers.channelLabel ? Wyrd.helpers.channelLabel : (a, b) => `${a}–${b}`)(a, b)) };
 }
 
 /* the rune a sidereal longitude stands in: two per whole-sign house */

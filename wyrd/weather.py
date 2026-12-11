@@ -12,6 +12,7 @@ from lib/body_weather.json (The Völva's own lines)."""
 import html, json, os
 from datetime import datetime, timedelta, timezone
 from . import engine as E, rave as RV, calendar as wcal
+from .reading_more import channel_label
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORPUS = json.load(open(os.path.join(HERE, "lib", "corpus.json"), encoding="utf-8"))
@@ -134,13 +135,13 @@ def _section(title, body, intro):
     out = [f'<h2 style="font:600 22px Georgia,serif;margin:28px 0 6px">{e(title)}</h2><p style="color:#5f5a73;margin:0 0 12px">{e(intro)}</p>']
     if body["season"]["centres"]:
         sc = body["season"]
-        chans = ", ".join(f"{a}–{b}" for a, b in sc["channels"])
+        chans = "; ".join(channel_label(a, b) for a, b in sc["channels"])
         out.append(f'<p style="color:#5f5a73;font-size:14px">The season, held for months by the slower planets: {e(", ".join(sc["centres"]))} '
                    f'switched on through {e(chans)}. This is the backdrop to the week below.</p>')
     if body["lit"]:
         for c in body["lit"]:
             out.append(f'<p style="margin:10px 0"><b>{e(c["centre"])} switched on</b> <span style="color:#5f5a73">· {_days(c["days"])}</span><br>{e(CENTRE_LINES[c["centre"]]["lit"])}</p>')
-        chans = "; ".join(f'{a}–{b} ({_days(v["days"])}, through {", ".join(v["by"])})' for v in body["channels"] for a, b in [v["channel"]])
+        chans = "; ".join(f'{channel_label(a, b)} ({_days(v["days"])}, through {", ".join(v["by"])})' for v in body["channels"] for a, b in [v["channel"]])
         out.append(f'<p style="color:#5f5a73;font-size:14px">Channels closed by the sky: {e(chans)}.</p>')
     else:
         out.append('<p>The fast planets close no new channels in this body this week. It runs on its own definition and the season.</p>')

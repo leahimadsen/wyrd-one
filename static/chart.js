@@ -298,7 +298,7 @@ function chartLand(){
       <dt>${g("definition")}</dt><dd>${rv.definition}</dd><dt>${g("profile")}</dt><dd>${rv.profile}</dd><dt>${g("cross", "Cross gates")}</dt><dd>${rv.cross}</dd>
       ${C.crosses ? `<dt>Birth cross</dt><dd>${C.crosses.birth}</dd><dt>${g("dharmacross", "Dharma cross")}</dt><dd>${C.crosses.dharma}</dd>` : ""}
       <dt>${g("centre", "Defined")}</dt><dd>${rv.centres.join(", ") || "—"}</dd><dt>Open</dt><dd>${rv.open.join(", ") || "—"}</dd>
-      <dt>${g("channel", "Channels")}</dt><dd>${rv.channels.join(", ") || "—"}</dd></dl>
+      <dt>${g("channel", "Channels")}</dt><dd>${rv.channels.join("; ") || "—"}</dd></dl>
       <p class="fine">Drawn on your body and explained in <a href="#design">Your design →</a></p></div>
     ${BM ? `<div class="fact wide body-fig"><h3>${g("bodymap", "Your body map")}</h3>
       <p class="bm-line">${BM.line}</p><p class="bm-free"${MEMBER ? " hidden" : ""}><a href="#design/harmonic">See your stations on the Harmonic Body →</a></p><div class="bm-full"${MEMBER ? "" : " hidden"}>${BM.full || ""}</div>

@@ -226,7 +226,7 @@
     "dom": "Dominance: one of you has the whole channel and the other has neither end. Here one of you leads, and the other learns that energy from the outside.",
     "promise": "Compromise: one of you has the whole channel and the other has just one end. The one with the whole channel tends to get their way here, so the other should notice when giving way starts to cost too much."
   },
-  "HD_CHANNEL": "{g1} ({t1}) to {g2} ({t2})",
+  "HD_CHANNEL": "<b>{name}</b>: {g1} ({t1}) to {g2} ({t2})",
   "HD_OWNER": "{name}'s",
   "HD_COND_TITLE": "Who conditions whom",
   "HD_COND": "{a}'s defined {centre} ({does}) is amplified in {b}, whose {centre} is open. For {b}: {open}",
