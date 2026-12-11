@@ -67,7 +67,7 @@ def _who(cs):
 
 def _channel(a, b, note):
     c = T["CHANNELS"][key(a, b)]
-    halves = "".join(f'<li><b>Gate {g}, {esc(title(g))}</b> ({centre(g)}): {MORE.first(REG.get(str(g), {}).get("e"))}</li>' for g in (a, b))
+    halves = "".join(f'<li><b>Gate {g}, {esc(title(g))}</b> ({centre(g)}){MORE.once(("dh-half", g), ": " + MORE.first(REG.get(str(g), {}).get("e", "")), ", described above.")}</li>' for g in (a, b))
     return f"""<div class="rd-entry dh-ch"><h3>Channel {a}–{b} · {esc(c["name"])} <span class="rd-side p">{centre(a)} to {centre(b)}</span></h3>
       <div class="rd-hdr">{esc(title(a))} · {esc(title(b))} · {note}</div>
       <p>{esc(c["what"])}</p><ul class="dh-halves">{halves}</ul>
@@ -135,12 +135,13 @@ def _gate(g, cs, have_n, have_d, C, dasha, activation, repair, already):
         if g not in (a, b): continue
         p = b if g == a else a
         name = T["CHANNELS"][key(a, b)]["name"]
-        if p in have_d: halves.append(T["PARTNER_DHARMA"].format(a=a, b=b, name=name))
+        if p in have_d: halves.append(MORE.once(("dh-pair", key(a, b)), T["PARTNER_DHARMA"], T["PARTNER_DHARMA_AGAIN"]).format(a=a, b=b, name=name))
         elif p in have_n: halves.append(T["PARTNER_BIRTH"].format(g=p, t=esc(title(p)), name=name))
         else: halves.append(MORE.once(("dh-open",), *T["PARTNER_OPEN"]).format(g=p, t=esc(title(p))))
     act = activation(g, line0, C, dasha)
     if act and act["state"] == "ahead" and _age(act, C, dasha) > 90:
-        act = dict(act, text=T["LATE"].format(lord=act["lord"]))
+        first = MORE.once(("dh-late",), T["LATE"], T["LATE_SHORT"])
+        act = dict(act, text=MORE.once(("dh-late", act["lord"]), first, T["LATE_AGAIN"]).format(lord=act["lord"]))
     week = sun_week(g)
     do = (f"""<div class="rd-body dh-do"><h5>{T["DO"]}</h5><p>{esc(G["do"])}</p><p class="rd-how">{" ".join(lines)}</p>
           <p>{esc(T["SIGN"].format(sign=G["sign"]))}</p></div>""" if G.get("ok") else "")
@@ -150,7 +151,7 @@ def _gate(g, cs, have_n, have_d, C, dasha, activation, repair, already):
       {f'<p class="dh-lead">{lead}</p>' if (lead := MORE.once(("dh-lead", repeats), T["REPEAT_LEAD"] if repeats else T["NEW_LEAD"])) else ""}
       {_passage(g, R, repair, already)}
       {do}
-      {f'<div class="rd-ask"><span>{T["ASK"]}</span> {R["a"]}</div>' if R.get("a") else ""}
+      {f'<div class="rd-ask"><span>{T["ASK"]}</span> {R["a"]}</div>' if R.get("a") and g not in already else ""}
       {f'<p class="rd-how">{MORE.once(("dh-design",), *T["DESIGN_ONLY"])}</p>' if design_only else ""}
       <div class="dh-foot"><p>{" ".join(halves)}</p>
       {f'<div class="rd-opens {act["state"].split()[0]}">{GLYPH.get(act["lord"], "⊕")} {act["text"]}</div>' if act else ""}
@@ -160,14 +161,15 @@ def _gate(g, cs, have_n, have_d, C, dasha, activation, repair, already):
 def _passage(g, R, repair, already):
     """The gate's own passage from the register, read for the Dharma: its engine is the work, its light gift what
     ripens, its dark gift the shadow it matures through, its distortion what the maturing clears. A gate the reading
-    has already read in full points back there and keeps only what is new: how it ripens and what it clears."""
+    has already read in full points back there; its practice, other half and time follow in _gate()."""
     if not R: return ""
     where = already.get(g)
-    head = (f'<p class="rd-note">{T["READ_FULL"].format(sec="{SEC:" + where + "}")}</p>' if where
-            else f'<div class="rd-body"><h5>{T["WORK"]}</h5><p>{R["e"]}</p></div>')
+    if where:                                       # read in full already: point back, and keep only the practice below
+        return f'<p class="rd-note">{MORE.once(("dh-read",), T["READ_FULL"], T["READ_FULL_SHORT"]).format(sec="{SEC:" + where + "}")}</p>'
+    head = f'<div class="rd-body"><h5>{T["WORK"]}</h5><p>{R["e"]}</p></div>'
     gifts = f"""<div class="rd-gifts"><div class="light"><h5>{T["RIPENS"]}</h5><p>{R["l"]}</p></div>
         <div class="dark"><h5>{T["MATURES"]}</h5><p>{R["d"]}</p></div></div>"""
-    clears = "" if where else f'<div class="rd-repair"><h5>{T["CLEARS"]}</h5>{repair(R["r"])}</div>'
+    clears = f'<div class="rd-repair"><h5>{T["CLEARS"]}</h5>{repair(R["r"])}</div>'
     return head + gifts + clears
 
 

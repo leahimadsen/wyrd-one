@@ -3,12 +3,12 @@
   "TITLE": "Walking the Navamsha",
   "SUB": "how the fruit unfolds, and the order to walk it in",
   "INTRO": [
-    "The thread above shows where each planet ripens. This section is about how to use that, day to day and year by year. The Navamsha is not a second destiny that cancels the first. It is the same life seen at the point of maturity: the Rashi says what a planet promises, the Navamsha says whether that promise holds, how it lasts, and what it turns into once it has been lived.",
+    "Your Dharma Design is cast from the Navamsha (the D9). This section reads the D9 itself and shows how to use it, day to day and year by year. The Navamsha is not a second destiny that cancels the first. It is the same life seen at the point of maturity: the Rashi says what a planet promises, the Navamsha says whether that promise holds, how it lasts, and what it turns into once it has been lived.",
     "Three rules make it practical. First, read every planet twice: the Rashi for what it gives you, the Navamsha for what it becomes. A planet strong in both delivers and keeps delivering; strong in the Rashi and weak in the Navamsha, it gives early and asks for work later; weak in the Rashi and strong in the Navamsha, it starts hard and pays late. Second, the Navamsha comes forward with time. The tradition reads it as the chart of commitment and of the second half of life: it speaks louder after you have bound yourself to something (a person, a practice, a work) and as you pass your thirties. Third, it unfolds through the periods. Whenever a planet's period runs, its Navamsha condition is what that period ripens into, so the timeline at the end of this section is your calendar for the fruit."
   ],
   "UNKNOWN": "Your birth time is unknown, and the Navamsha's rising sign changes every thirteen minutes or so, so it cannot be known. As with your solar houses, the houses of the fruit below are counted from your Sun's Navamsha sign. Read them as the Sun's view of the fruit, not as its rising.",
   "WALK_H": "The walk, in order",
-  "WALK_INTRO": "Walk these steps in order, as you walk the Path of Dharma: each one stands on the one before. Begin with yourself, then the fruit's own frame, then the soul's direction, then what you can lean on, what pays late and what asks for work, then the three rooms where the fruit is tested, then the Dharma Design as a way of moving. The timeline comes last, because it tells you when.",
+  "WALK_INTRO": "Walk these steps in order, as you walk the Path of Dharma: each one stands on the one before. Begin with yourself, then the fruit's own frame, then the soul's direction, then what you can lean on, what pays late and what asks for work, then the three rooms where the fruit is tested, and section {SEC:Fusing the Two Designs} takes the Dharma Design as a way of moving. The timeline comes last, because it tells you when.",
   "STEPS": {
     "root": {
       "h": "Begin at the root: you, ripening",
@@ -27,8 +27,8 @@
     },
     "soul": {
       "h": "The soul's direction",
-      "what": "Your Soul-Planet's Navamsha sign (the karakamsa) is where the soul is heading, and the sign behind it, the twelfth from it, is where it lets go.",
-      "text": "Your Soul-Planet, {glyph} {planet}, ripens in <b>{sign}</b>. {wish} {with} The twelfth from it is {sign12}: {release}",
+      "what": "Your Soul-Planet's Navamsha sign (the karakamsa) is where the soul is heading. Section {SEC:The Soul-Planet} read what it wants; here is who travels with it, and where it lets go.",
+      "text": "Your Soul-Planet, {glyph} {planet}, ripens in <b>{sign}</b>. {with} The twelfth from it is {sign12}: {release}",
       "with": "In the fruit it stands with {list}, so these planets travel with the soul and their matters become its business.",
       "alone": "It stands alone there in the fruit: the soul's direction is its own, not borrowed from another planet's matters.",
       "with12": "{list} stand there, so the letting go runs through their matters.",
@@ -72,18 +72,6 @@
         "9": "dharma itself",
         "10": "the work of dharma"
       }
-    },
-    "design": {
-      "h": "The Dharma Design as a way of walking",
-      "what": "Your Birth Design says how you are built to move; your Dharma Design, cast from these same Navamsha positions, says how the ripened life moves. Keep the first as your daily method. Grow into the second.",
-      "text": "You were born to walk as a <b>{t1}</b> with <b>{a1}</b> authority. Your Dharma Design walks as a <b>{t2}</b> with <b>{a2}</b> authority.",
-      "same_type": "The type holds from birth to dharma: the method you were issued is the method you ripen into. Refine it; do not replace it.",
-      "shift_type": "The type changes. You do not stop being a {t1}: the {t2}'s way is what your life asks of you once it has ripened, and you will find it first in the matters of the centres your Dharma Design defines.",
-      "same_auth": "Your authority holds too: decide as you always have, more deeply.",
-      "shift_auth": "Your authority shifts. Make everyday choices the {a1} way. For the choices that shape your path (who to bind yourself to, which work, which practice), check them the {a2} way as well. Where the two agree, go.",
-      "grow": "Centres to grow into (open at birth, defined in the dharma): {list}. These feel unreliable now and become your steadiest ground.",
-      "release": "Centres to loosen (defined at birth, open in the dharma): {list}. What is fixed in you now becomes a place you learn from others.",
-      "how": "Practically: the Dharma Gates section below gives a practice for each of these gates. Start with the gates in the centres you grow into."
     },
     "time": {
       "h": "When it unfolds",
@@ -149,23 +137,6 @@
     "the soul lets go of the crowd's approval, and learns its own frequency.",
     "the soul lets go of the boundary between itself and everything, and learns that this was always the way home."
   ],
-  "TYPE": {
-    "Generator": "A Generator walks by responding: wait for something to answer to, then give it everything. The sign it is right is satisfaction.",
-    "Manifesting Generator": "A Manifesting Generator responds, then moves fast, skipping steps and going back for what matters. The sign it is right is satisfaction, and peace.",
-    "Manifestor": "A Manifestor walks by initiating, and by telling the people it will affect before it moves. The sign it is right is peace.",
-    "Projector": "A Projector walks by recognition: waiting to be invited into the big things, then guiding. The sign it is right is success.",
-    "Reflector": "A Reflector walks with the Moon: waiting a full lunar cycle before the big decisions, and choosing places that feel right. The sign it is right is surprise."
-  },
-  "AUTH": {
-    "Emotional": "Emotional authority decides over time: never in the high or the low of the wave, only once the feeling has settled into clarity.",
-    "Sacral": "Sacral authority decides in the gut, in the moment: a yes or no the body gives before the mind has a reason.",
-    "Splenic": "Splenic authority decides by instinct: a quiet first knowing that speaks once and does not repeat itself.",
-    "Ego manifested": "Ego authority decides by will: what you truly want, said out loud, and whether you are willing to commit to it.",
-    "Ego projected": "Ego authority, projected, decides by the heart's want, heard when you speak it to someone you trust.",
-    "Self-projected": "Self-projected authority decides by hearing yourself: talk it through with someone trusted and listen to what your own voice says.",
-    "Outer": "Outer authority decides in the right environment, by talking it through with the right people. The mind informs, it does not decide.",
-    "Lunar": "Lunar authority decides over a whole lunar cycle, letting the question pass through every part of you."
-  },
   "TABLE": [
     "Period",
     "Years",
@@ -192,7 +163,7 @@
     "node": "shadow planet"
   },
   "PATTERNS_H": "Patterns the map shows",
-  "PAT_CLUSTER": "<b>Ripening together in {sign}:</b> {list}. These planets' matters mature as one. When any of their periods runs, the others' fruit stirs too, so read them as a single story.",
+  "PAT_CLUSTER": "<b>Ripening together in {sign}:</b> {list}. {how}",
   "PAT_CENTRE": "<b>{centre}, fed by {list}.</b> {state}",
   "PAT_CENTRE_DEF": "Defined in your Dharma Design: this is where these planets' ripening comes to rest in the body.",
   "PAT_CENTRE_OPEN": "Open in your Dharma Design: these planets reach toward it, and it is met through other people and the sky.",
@@ -215,5 +186,9 @@
   },
   "VARGA_KEY": "<b>Your keynote planets:</b> {list}. Lean on these first: their strength runs through many parts of life, not one.",
   "VARGA_NONE": "No planet is at home or exalted in more than one of the ten divisions: your strength is spread thin and evenly, so it is built rather than inherited.",
-  "VARGA_NOTE": "Counted simply: own sign and exaltation. Rahu and Ketu hold no sign of their own here, so only their repeats are shown."
+  "VARGA_NOTE": "Counted simply: own sign and exaltation. Rahu and Ketu hold no sign of their own here, so only their repeats are shown.",
+  "ORIENT": "The next five sections read your dharma, each from one side, in this order. The Dharma Weave: how your Dharma Design is made, and its four main gates. Walking the Navamsha: the D9 itself, the chart your dharma is cast from, as a practical walk through time. The Dharma Gates: every gate of the Dharma Design, with a practice to wake each one. The Path of Dharma: the eleven spheres, in the order to walk them. Fusing the Two Designs: how your Birth Design and Dharma Design work as one, at their fullest. Each says its own part once; where another section has said something already, it points back rather than repeating.",
+  "RIPEN_H": "How each planet ripens",
+  "PAT_CLUSTER_HOW": "These planets' matters mature as one. When any of their periods runs, the others' fruit stirs too, so read them as a single story.",
+  "PAT_CLUSTER_AGAIN": "Read them as one story too."
 }

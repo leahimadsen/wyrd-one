@@ -100,6 +100,11 @@ def star_lord(l): return E.DASHA[E.nak_index(l) % 9][0]
 def the(p): return f"the {p}" if p in ("Sun", "Moon") else p
 
 
+STRENGTH_SHORT = {"exalted": "Exalted here, at full strength.", "own": "At home in its own sign.",
+                  "debilitated": "Fallen here: the effort is the mastery.", "vargottama": "Vargottama: it keeps its sign in the fruit.",
+                  "nav_down": "In the navamsa it steps down: early ease, later work."}
+
+
 def woven(C, b, l):
     """How the planets that rule this one's star and sign lend it their energy: said the first time
     a planet comes up in a reading, and left out after that."""
@@ -114,9 +119,10 @@ def _woven(C, b, l):
         star = X["WEAVE"]["self"].format(b=b)
     else:
         ll = C["sid"][lord]; ln = E.nak_index(ll)
-        star = (f"{who[0].upper() + who[1:]} stands in {nak}, a star ruled by {the(lord)}. Your {lord} sits in <b>{NAKS[ln][0]}</b> in sidereal "
-                f"{E.SIGNS[sign_i(ll)]}, your {ORD(E.house_of(ll, asc))} house. So {the(lord)} lends {X['PLANETS'][lord]['lends']} to {who}, "
-                f"and it arrives coloured by {NAKS[ln][0]}: {NAKS[ln][6]}")
+        star = (f"{who[0].upper() + who[1:]} stands in {nak}, a star ruled by {the(lord)}. "
+                + once(("lord-sits", lord), f"Your {lord} sits in <b>{NAKS[ln][0]}</b> in sidereal {E.SIGNS[sign_i(ll)]}, your {ORD(E.house_of(ll, asc))} house. ")
+                + f"So {the(lord)} lends {X['PLANETS'][lord]['lends']} to {who}"
+                + once(("lord-nak", lord), f", and it arrives coloured by {NAKS[ln][0]}: {NAKS[ln][6]}", f", coloured by {NAKS[ln][0]} as above."))
     if sl == b:
         sign = f"It also sits in its own sign, {E.SIGNS[si]}: here it is the host, not a guest."
     else:
@@ -176,7 +182,7 @@ def planets(C):
                            'within a few years of you shares their signs. What makes them yours is the house they stand in.</p>')
             out.append(f"""<div class="rd-entry rd-outer"><h3>{GLYPH[b]} {b} <span class="rd-side p">sidereal {lon(s)}</span></h3>
           <div class="rd-hdr">{P["governs"]}</div>
-          <p><b>{PL["PIS"][b][si]}</b> {P["sid"]} It works in your {ORD(h)} house, the house of {X["HOUSE_LIFE"][h - 1]}.</p>
+          <p><b>{PL["PIS"][b][si]}</b> {P["sid"]} It works in your {ORD(h)} house{once(("house", h), ", the house of " + X["HOUSE_LIFE"][h - 1], "")}.</p>
           {pair("At its best", P["light"])}{pair("Watch for", P["shadow"])}</div>""")
             continue
         shift = PL["SAME"] if si == ti else PL["SHIFT"][ti]
@@ -188,11 +194,11 @@ def planets(C):
             {once(("trop", ti), f'<p>{PL["SIGN_TROP"][ti]}</p>')}<p><b>{PL["PIS"][b][ti]}</b></p><p>{P["trop"]}</p></div>
           <div class="dark"><h5>What it brings · sidereal {S["sign"]}</h5>
             {once(("sid", si), f'<p>{PL["SIGN_SID"][si]}</p>')}{lived}
-            <p>{P["sid"]} It works in your {ORD(h)} house, the house of {X["HOUSE_LIFE"][h - 1]}.</p>
+            <p>{P["sid"]} It works in your {ORD(h)} house{once(("house", h), ", the house of " + X["HOUSE_LIFE"][h - 1], "")}.</p>
             <p>Its star is <b>{nak[0]}</b>, pada {pada_of(s)}, ruled by {nak[1]}{(": " + q) if (q := once(("nak", nk), nak[6])) else "."} {once(("aim", aim["aim"]), aim["says"], "Its pada works through " + aim["aim"] + ".")}</p></div></div>
-          <div class="rd-repair"><h5>{"The shift · " + T["sign"] + " into " + S["sign"] if si != ti else "One sign in both zodiacs · " + S["sign"]}</h5><p>{shift}</p></div>
+          <div class="rd-repair"><h5>{"The shift · " + T["sign"] + " into " + S["sign"] if si != ti else "One sign in both zodiacs · " + S["sign"]}</h5><p>{once(("shift", ti, si), shift, "The same shift as above.")}</p></div>
           {woven(C, b, s)}
-          {f'<p class="rd-kenning">{X["DIGNITY"][dg]}</p>' if dg else ""}
+          {f'<p class="rd-kenning">{once(("dignity", dg), X["DIGNITY"][dg], X["DIGNITY"][dg].split(":")[0].rstrip(".") + ".")}</p>' if dg else ""}
           {pair("At its best", P["light"])}{pair("Watch for", P["shadow"])}</div>""")
     out.append('<p class="rd-note">Each planet\'s rune, cards and gates are in the table at the back, {SEC:For the Record}.</p>')
     return "".join(out)
@@ -416,7 +422,7 @@ def engine_more(C, dasha):
       {pair("Sounds", D[9])}{pair("The body", n[5])}
       <h3 class="rd-tier">Where the engine runs</h3>
       <p>Your Moon is in pada {pada_of(m)} of {n[0]}. {once(("aim", aim["aim"]), aim["says"], "It works through " + aim["aim"] + ".")}</p>
-      <p>It works in your {ORD(h)} house, the house of {X["HOUSE_LIFE"][h - 1]}. {MX["MOON_HOUSE"][h - 1]}</p>
+      <p>It works in your {ORD(h)} house{once(("house", h), ", the house of " + X["HOUSE_LIFE"][h - 1], "")}. {MX["MOON_HOUSE"][h - 1]}</p>
       <div class="rd-body"><h5>The Moon you were born under · {phase["name"]}</h5><p>{phase["says"]}</p></div>
       {woven(C, "Moon", m)}
       <h3 class="rd-tier">The clock it starts</h3>
@@ -482,18 +488,20 @@ def karakas_more(C, dasha, asks=None):
         n = (sign_i(l) - ak_s) % 12 + 1
         kind = ("together" if n == 1 else "trine" if n in (5, 9) else "opposite" if n == 7 else "angle" if n in (4, 10)
                 else "hidden" if n in (6, 8, 12) else "feeds" if n in (2, 11) else "effort")
-        return fill(KA["FROM_SOUL"][kind], role=role.replace("karaka", "karaka"), n=ORD(n))
+        full = fill(KA["FROM_SOUL"][kind], role=role.replace("karaka", "karaka"), n=ORD(n))
+        return once(("from-soul", kind), full, full.split(". ")[0] + ", which works as above.")
 
     def strength(b, l):
         out = []; dg = dignity(b, l); s9 = nav(l); d9 = VG.dignity_in(b, s9, C)
-        if dg == "exalted": out.append(KA["STRENGTH"]["exalted"])
-        elif dg in ("own", "root"): out.append(KA["STRENGTH"]["own"])
-        elif dg == "debilitated": out.append(KA["STRENGTH"]["debilitated"])
-        if s9 == sign_i(l): out.append(KA["STRENGTH"]["vargottama"])
+        st = lambda k: once(("strength", k), KA["STRENGTH"][k], STRENGTH_SHORT[k])
+        if dg == "exalted": out.append(st("exalted"))
+        elif dg in ("own", "root"): out.append(st("own"))
+        elif dg == "debilitated": out.append(st("debilitated"))
+        if s9 == sign_i(l): out.append(st("vargottama"))
         else:
             r1 = VG.RANK[{"own": "own sign", "root": "own sign"}.get(dg) or dg or VG.dignity_in(b, sign_i(l), C)]; r9 = VG.RANK[d9]
             if r9 > r1: out.append(fill(KA["STRENGTH"]["nav_up"], d=VG.standing_of(d9)))
-            elif r9 < r1: out.append(KA["STRENGTH"]["nav_down"])
+            elif r9 < r1: out.append(st("nav_down"))
         return " ".join(out) or once(("plain",), KA["STRENGTH"]["plain"], "Neither strong nor weak, as above.")
 
     out = [f'<h3 class="rd-tier">Your cabinet, one by one</h3><p>{KA["INTRO"]} {KA["WIELDS"]}</p>']
@@ -515,8 +523,8 @@ def karakas_more(C, dasha, asks=None):
             line = (KA["WORK"][s9] if role == "Amatyakaraka" else KA["PARTNER"][s9] if role == "Darakaraka" else KA["NAV"][role][s9])
             out.append(f"""<div class="rd-entry rd-cab"><h3>{role} · {GLYPH[b]} {b} <span class="rd-side p">{deg(l)} into {E.SIGNS[si]}{now}</span></h3>
           <div class="rd-hdr">{R["rules"]}</div>
-          <p><b>{KA["ROLE_PLANET"][role][b]}</b> {fill(KA["CAB_PLACE"], house=ORD(h), life=X["HOUSE_LIFE"][h - 1])}{st} {from_soul(role, l)}</p>
-          <p>{fill(KA["CAB_RIPEN"], sign=E.SIGNS[s9])} {line} Underneath, it ripens into {fruit}</p>
+          <p><b>{KA["ROLE_PLANET"][role][b]}</b> {once(("house", h), fill(KA["CAB_PLACE"], house=ORD(h), life=X["HOUSE_LIFE"][h - 1]), f"It sits in your {ORD(h)} house.")}{st} {from_soul(role, l)}</p>
+          <p>{fill(KA["CAB_RIPEN"], sign=E.SIGNS[s9])} {line} {once(("fruit", s9), "Underneath, it ripens into " + fruit, "Underneath, the same fruit as above.")}</p>
           {wields(d)}{years}
           <p class="rd-kenning">{d["ask"]}</p></div>""")
             if asks is not None: asks.append((f"{role} · {b}", d["ask"], False))
@@ -528,7 +536,7 @@ def karakas_more(C, dasha, asks=None):
           <div class="rd-hdr">{R["rules"]}</div>
           <p>{d["body"]}</p>
           <p><b>{KA["ROLE_PLANET"][role][b]}</b></p>
-          <div class="rd-body"><h5>Where it lives</h5><p>It stands in sidereal {E.SIGNS[si]}, your {ORD(h)} house, the house of {X["HOUSE_LIFE"][h - 1]}: this part of your life plays out there. Its star is {n[0]}, pada {pada_of(l)}{(": " + q) if (q := once(("nak", E.nak_index(l)), n[6])) else "."}</p></div>
+          <div class="rd-body"><h5>Where it lives</h5><p>It stands in sidereal {E.SIGNS[si]}, your {ORD(h)} house{once(("house", h), ", the house of " + X["HOUSE_LIFE"][h - 1], "")}: this part of your life plays out there. Its star is {n[0]}, pada {pada_of(l)}{(": " + q) if (q := once(("nak", E.nak_index(l)), n[6])) else "."}</p></div>
           <div class="rd-body"><h5>Its strength</h5><p>{strength(b, l)}</p></div>
           <div class="rd-body"><h5>What it ripens into</h5><p>{ripen}</p></div>
           {extra}

@@ -658,7 +658,11 @@
  "MATURES": "The shadow it matures through",
  "CLEARS": "What the maturing clears",
  "ASK": "A question to carry",
- "READ_FULL": "Its full passage is in section {sec}; here is how it grows in your Dharma.",
+ "READ_FULL": "Its full passage, gifts and repair included, is in section {sec}; here is only what is new for your Dharma: how to wake it.",
  "REPEAT_LEAD": "You were born with this gate, and the Dharma asks for it again. It is a thread your life will not outgrow: what you were given here is also what you are for.",
- "NEW_LEAD": "Your Birth Design doesn't hold this gate. It isn't equipment you were handed but a direction you grow into, which is why it can feel unfamiliar, even unlike you, until you walk in it."
+ "NEW_LEAD": "Your Birth Design doesn't hold this gate. It isn't equipment you were handed but a direction you grow into, which is why it can feel unfamiliar, even unlike you, until you walk in it.",
+ "LATE_SHORT": "Its period, your {lord} mahadasha, also falls past a long life: practice alone.",
+ "READ_FULL_SHORT": "Read in full in section {sec}.",
+ "LATE_AGAIN": "By practice alone, as above.",
+ "PARTNER_DHARMA_AGAIN": "The other half of channel {a}–{b}, {name}, read above."
 }

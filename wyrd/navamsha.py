@@ -73,6 +73,7 @@ def body(C, dasha, asks=None):
     out = [f"<p>{p}</p>" for p in W["INTRO"]]
     if unknown: out.append(f'<p class="rd-note">{W["UNKNOWN"]}</p>')
     out.append(pattern_map(C, dasha))
+    out.append(ripening(C))
     out.append(dashavarga(C))
     out.append(f'<h3 class="rd-tier">{W["WALK_H"]}</h3><p>{W["WALK_INTRO"]}</p>')
     n = 0
@@ -98,11 +99,10 @@ def body(C, dasha, asks=None):
 
     # 3 · the soul's direction
     ak = C["karaka"]["Atmakaraka"]; ks = VG.sign(sid[ak], 9); k12 = (ks + 11) % 12
-    wish = (lambda w: w[:1].upper() + w[1:])(VG.KA["KARAKAMSA"][ks].split(": ", 1)[-1])
     withk = [b for b in BODIES if b != ak and s9[b] == ks]
     in12 = [b for b in BODIES if s9[b] == k12]
     n += 1
-    out.append(step("soul", n, "<p>" + fill(S["soul"]["text"], glyph=GLYPH.get(ak, ""), planet=ak, sign=SIGNS[ks], wish=wish,
+    out.append(step("soul", n, "<p>" + fill(S["soul"]["text"], glyph=GLYPH.get(ak, ""), planet=ak, sign=SIGNS[ks],
                                             **{"with": fill(S["soul"]["with"], list=lab(withk)) if withk else S["soul"]["alone"]},
                                             sign12=SIGNS[k12], release=W["RELEASE"][k12])
                + (" " + fill(S["soul"]["with12"], list=lab(in12)) if in12 else "") + "</p>",
@@ -138,25 +138,7 @@ def body(C, dasha, asks=None):
     n += 1
     out.append(step("rooms", n, "".join(rooms)))
 
-    # 8 · the Dharma Design as a way of walking
-    if C.get("dharma"):
-        NB, DB = BG.analyse(C["natal"]), BG.analyse(C["dharma"])
-        t1, t2, au1, au2 = NB["type"], DB["type"], NB["authority"], DB["authority"]
-        name = lambda k: RV.CENTRES[k][0]
-        grow = [name(k) for k in RV.CENTRES if k in DB["defined"] and k not in NB["defined"]]
-        loosen = [name(k) for k in RV.CENTRES if k in NB["defined"] and k not in DB["defined"]]
-        d = S["design"]
-        txt = [fill(d["text"], t1=t1, a1=au1, t2=t2, a2=au2),
-               d["same_type"] if t1 == t2 else fill(d["shift_type"], t1=t1, t2=t2),
-               W["TYPE"][t2] if t1 == t2 else W["TYPE"][t1] + " " + W["TYPE"][t2],
-               d["same_auth"] if au1 == au2 else fill(d["shift_auth"], a1=au1.lower(), a2=au2.lower()),
-               W["AUTH"][au2] if au1 == au2 else W["AUTH"][au1] + " " + W["AUTH"][au2]]
-        if grow: txt.append(fill(d["grow"], list=", ".join(grow)))
-        if loosen: txt.append(fill(d["release"], list=", ".join(loosen)))
-        n += 1
-        out.append(step("design", n, "".join(f"<p>{x}</p>" for x in txt)))
-
-    # 9 · when it unfolds: every period, then the one running now
+    # 8 · when it unfolds: every period, then the one running now
     DP = (C.get("dharma") or {}).get("personality", {})
     gname = lambda g: REG.get(str(g), {}).get("t", "")
     born = C["jd"]
@@ -255,7 +237,8 @@ def pattern_map(C, dasha):
     pats = []
     for s in groups:
         who = [b for b in rows if s9[b] == s]
-        if len(who) > 1: pats.append(fill(W["PAT_CLUSTER"], sign=SIGNS[s], list=", ".join(f"{GLYPH[b]} {b}" for b in who)))
+        if len(who) > 1: pats.append(fill(W["PAT_CLUSTER"], sign=SIGNS[s], list=", ".join(f"{GLYPH[b]} {b}" for b in who),
+                                       how=MORE.once(("nav-cluster",), W["PAT_CLUSTER_HOW"], W["PAT_CLUSTER_AGAIN"])))
     if not pats: pats.append(W["PAT_NONE"])
     for k in cents:
         who = [b for b in rows if cen(b) == k]
@@ -296,3 +279,27 @@ def dashavarga(C):
     return (f'<h3 class="rd-tier">{W["VARGA_H"]}</h3><p>{W["VARGA_INTRO"]}</p>'
             f'<div class="rd-tw"><table class="dv-t"><tr><th></th>{head}<th>Count</th></tr>{"".join(rows)}</table></div>'
             f'<p>{say}</p><p class="rd-note">{W["VARGA_NOTE"]}</p>')
+
+
+# ---------------- how each planet ripens, and the ladder of dignity (the words are vargas.json's) ----------------
+def ripening(C):
+    sid, V = C["sid"], VG.W
+    rows = []
+    for b in BODIES:
+        s1, s9 = VG.sign(sid[b], 1), VG.sign(sid[b], 9)
+        fruit = (f"stays in {SIGNS[s9]} and deepens into " if s1 == s9 else f"ripens in {SIGNS[s9]}, into ") + re.sub(r"^it ripens into ", "", V["FRUIT"][s9])
+        rows.append("<li>" + fill(V["RIPEN"], glyph=GLYPH[b], planet=b, matter=V["PLANET"][b], s1=SIGNS[s1], fruit=fruit) + "</li>")
+    eg = next((b for b in BODIES if move(b, C) == "falls" and VG.dignity_in(b, VG.sign(sid[b], 9), C) != "debilitated"), None)
+    ladder = f'<p>{V["LADDER"]}</p>'
+    if eg:
+        s1, s9 = VG.sign(sid[eg], 1), VG.sign(sid[eg], 9)
+        d1, d9 = VG.dignity_in(eg, s1, C), VG.dignity_in(eg, s9, C)
+        ladder += "<p>" + fill(V["LADDER_EG"], glyph=GLYPH[eg], planet=eg, s1=SIGNS[s1], s9=SIGNS[s9], p1=standing(eg, s1, C), p9=standing(eg, s9, C),
+                               steps=V["STEPS"][VG.RANK[d1] - VG.RANK[d9]]) + "</p>"
+    e1, e9 = [0] * 4, [0] * 4
+    for b in BODIES: e1[VG.sign(sid[b], 1) % 4] += 1; e9[VG.sign(sid[b], 9) % 4] += 1
+    t1, t9 = VG.ELEMENT[e1.index(max(e1))], VG.ELEMENT[e9.index(max(e9))]
+    counts = ", ".join(f"{x} {e1[i]}→{e9[i]}" for i, x in enumerate(VG.ELEMENT))
+    el = fill(V["ELEMENT_HOLD"], el=t1, counts=counts) if t1 == t9 else fill(V["ELEMENT_SHIFT"], e1=t1, e9=t9, counts=counts)
+    return (f'<h3 class="rd-tier">{W["RIPEN_H"]}</h3><ul class="vg-read">{"".join(rows)}</ul><p>{el}</p>'
+            f'<h4>{V["LADDER_H"]}</h4>{ladder}')

@@ -20,6 +20,7 @@ which passages a chart calls for and lays them out.
        Walking the Navamsha  how the D9 unfolds beside the Rashi, in order, and the Dharma Design as a way of walking (wyrd/navamsha.py)
   XIII The Dharma Gates   every gate the Dharma Design holds, and how to wake it (wyrd/dharma.py, lib/dharma.json)
   XIV  The Path of Dharma  Mission, Illuminations, the Diamond
+       Fusing the Two Designs  the Birth and Dharma Designs as one bodygraph, and how to live them together (wyrd/fusion.py)
   XV   The Numbers         life path, birthday, personal year, and the name's numbers, each on two planets
   XVI  The Questions       every question the chart asked, gathered
   XVII For the Record      the reference table: positions, mansions, runes, cards and gates
@@ -35,7 +36,6 @@ import html, json, math, os
 from datetime import datetime, timedelta
 
 from . import engine as E
-from . import vargas as VG
 from . import rave as RV
 from . import reading_more as MORE
 from . import story as STORY
@@ -43,6 +43,7 @@ from . import reading_numbers as NUMBERS
 from . import medical as MEDICAL
 from . import dharma as DHARMA
 from . import navamsha as NAV
+from . import fusion as FUSION
 
 CORPUS = json.load(open(os.path.join(os.path.dirname(__file__), "..", "lib", "corpus.json"), encoding="utf-8"))
 REG, ENG, NAKS, DEEP = CORPUS["REGISTER"], CORPUS["ENGINE"], CORPUS["NAKSHATRA"], CORPUS["NAK_DEEP"]
@@ -162,6 +163,16 @@ def register_entry(gate, line, side, label, asks):
       <div class="rd-repair"><h5>Distortion &amp; repair</h5>{repair(R['r'])}</div>
       {held}</div>"""
 
+def register_brief(gate, line, side, label, where):
+    """A gate the reading has already read in full: its name, its side, and where to find it. Its question is asked once, there."""
+    R = REG.get(str(gate), {})
+    design = side == "design"
+    return f"""<div class="rd-entry rd-brief"><h3>{esc(label)} · {gate}.{line} · {R.get('t', GATE_NAME.get(str(gate), ''))}
+        <span class="rd-side {'d' if design else 'p'}">{'design · unconscious' if design else 'personality · conscious'}</span></h3>
+      {f'<p class="rd-short"><b>In short:</b> {esc(SHORT[str(gate)]["short"])}</p>' if SHORT.get(str(gate), {}).get("ok") else ""}
+      <p class="rd-note">The same gate as your {where[1]}, read in full in section {{SEC:{where[0]}}}. In the Dharma it is not a new gift
+      but the same one asked to mature: what you carry at birth is what your dharma is made of.</p></div>"""
+
 def dharma_defines(N, Dh):
     """What the dharma rave completes, beside the birth rave: channels and centres, named from the register."""
     live_d, cen_d = RV.defines(Dh)
@@ -169,13 +180,9 @@ def dharma_defines(N, Dh):
     title = lambda g: REG.get(str(g), {}).get("t", GATE_NAME.get(str(g), ""))
     rows = "".join(f"<tr{' class=hi' if c in live_n else ''}><td>{c[0]}–{c[1]}</td><td>{title(c[0])} · {title(c[1])}</td>"
                    f"<td>{'also at birth' if c in live_n else 'dharma only'}</td></tr>" for c in live_d)
-    newly = [c for c in cen_d if c not in cen_n]
-    lost = [c for c in cen_n if c not in cen_d]
     return f"""<h3 class="rd-tier">What the dharma defines</h3>
       {pair("Dharma centres", ", ".join(cen_d) or "none — every centre open")}
-      {pair("Birth centres", ", ".join(cen_n) or "none — every centre open")}
-      {pair("Opened by the dharma", ", ".join(newly) or "nothing the Birth Design leaves open")}
-      {pair("Released by the dharma", ", ".join(lost) or "nothing the Birth Design defines")}
+      <p class="rd-note">How these sit beside your birth centres, centre by centre, is read in section {{SEC:Fusing the Two Designs}}.</p>
       {f'<div class="rd-tw"><table><tr><th>Channel</th><th>Its two gates</th><th></th></tr>{rows}</table></div>' if rows else
        '<p>The Dharma Design completes no channel: it works through single gates, each one open-ended.</p>'}"""
 
@@ -356,7 +363,18 @@ def build(chart, dasha, who):
     dps, dds = Dh["personality"]["Sun"], Dh["design"]["Sun"]
     repeats = [lab for lab, a, b in [("the Sun", dps, N["personality"]["Sun"]), ("the design Sun", dds, N["design"]["Sun"])]
                if a["gate"] == b["gate"]]
+    # the four cross gates: a gate already read in The Work is pointed to, not read twice
+    work_gates = {}
+    for side, lab in (("personality", "Personality"), ("design", "Design")):
+        for b in ("Sun", "Earth"): work_gates.setdefault(N[side][b]["gate"], ("The Work", f"{lab.lower()} {b}"))
+    def cross_entry(v, side, label):
+        if v["gate"] in work_gates: return register_brief(v["gate"], v["line"], side, label, work_gates[v["gate"]])
+        work_gates[v["gate"]] = ("The Dharma Weave", label.lower())
+        return register_entry(v["gate"], v["line"], side, label, asks)
+    cross = "".join([cross_entry(dps, "personality", "Dharma Sun"), cross_entry(Dh["personality"]["Earth"], "personality", "Dharma Earth"),
+                     cross_entry(dds, "design", "Dharma design Sun"), cross_entry(Dh["design"]["Earth"], "design", "Dharma design Earth")])
     out.append(section(4, "The Dharma Weave", f"dharma profile {Dh['profile']} · {Dh['band']}", f"""
+      <p class="rd-note">{NAV.W["ORIENT"]}</p>
       <p class="rd-kenning">Both Suns pass through the multiply-by-nine of the navamsa, so the 88° between them
       multiplies too: 792, less two full circles, leaves exactly 72. Every dharma chart ever cast carries its two
       Suns one fifth of the wheel apart. That is the Pentagram Cross.</p>
@@ -368,18 +386,12 @@ def build(chart, dasha, who):
       <h3 class="rd-tier">The dharma cross</h3>
       <p>The four positions that carry the Dharma Design, as the four Suns and Earths carry the Birth Design: the dharma Sun and its Earth,
       and the dharma design Sun and its Earth. Read them as you read section {{SEC:The Work}}, conscious side first.</p>
-      {register_entry(dps['gate'], dps['line'], 'personality', 'Dharma Sun', asks)}
-      {register_entry(Dh['personality']['Earth']['gate'], Dh['personality']['Earth']['line'], 'personality', 'Dharma Earth', asks)}
-      {register_entry(dds['gate'], dds['line'], 'design', 'Dharma design Sun', asks)}
-      {register_entry(Dh['design']['Earth']['gate'], Dh['design']['Earth']['line'], 'design', 'Dharma design Earth', asks)}
+      {cross}
+      {FUSION.crosses(C)}
       {dharma_defines(N, Dh)}
-      {dharma_table(N, Dh)}
-      {VG.thread(C)}"""))
-    asks.append(("From Rashi to Dharma", VG.W["ASK"], False))
+      {dharma_table(N, Dh)}"""))
     out.append(section(0, NAV.W["TITLE"], NAV.W["SUB"], NAV.body(C, dasha, asks)))
-    already = {g: "The Dharma Weave" for g in (dps["gate"], dds["gate"], Dh["personality"]["Earth"]["gate"], Dh["design"]["Earth"]["gate"])}
-    for side in ("personality", "design"):
-        for b in ("Sun", "Earth"): already.setdefault(N[side][b]["gate"], "The Work")
+    already = {g: where[0] for g, where in work_gates.items()}     # where each gate was read in full
     out.append(section(0, DHARMA.T["TITLE"], DHARMA.T["SUB"], DHARMA.body(C, dasha, activation, repair, already)))
 
     # ---------- VI · the Path of Dharma ----------
@@ -398,6 +410,8 @@ def build(chart, dasha, who):
                 act = activation(g["gate"], g["line"], C, dasha, n)
                 if col == "design":
                     q = MORE.once(("step-held",), '<p class="rd-step-q held">This is design-side. Read the gate\'s engine in section {{SEC:The Work}} or {{SEC:The Dharma Weave}} first; its question waits in section {{SEC:The Questions}}.</p>', '<p class="rd-step-q held">Design-side: its question waits at the end.</p>')
+                elif g["gate"] in work_gates:       # asked already, with the gate's full reading
+                    q = f'<p class="rd-step-q">Its question was asked with gate {g["gate"]} in section {{{{SEC:{work_gates[g["gate"]][0]}}}}}.</p>'
                 else:
                     q = f'<p class="rd-step-q">The question to carry: <em>{R.get("a", "")}</em></p>' if R.get("a") else ""
                 out.append(f"""<div class="rd-step"><div class="rd-sn">Step {k}</div>
@@ -435,6 +449,9 @@ def build(chart, dasha, who):
       <p>The same eleven positions read on the Dharma Design. Where a sphere repeats a gate across both paths the
       repetition is load-bearing. Where they differ, the difference is the maturation: the same spectrum, walked further.</p>{mature(N, Dh)}
       {pair("Load-bearing", " · ".join(shared) + " repeat across both paths" if shared else "no sphere repeats — every one matures")}"""))
+
+    # ---------- fusing the two designs: the dharma sections' last word ----------
+    out.append(section(0, FUSION.W["TITLE"], FUSION.W["SUB"], FUSION.body(C, dasha, asks)))
 
     # ---------- the numbers ----------
     out.append(section(0, NUMBERS.T["TITLE"], NUMBERS.T["SUB"], NUMBERS.body(C, dasha, who, asks)))
