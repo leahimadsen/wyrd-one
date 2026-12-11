@@ -19,7 +19,7 @@ import json, math, os
 
 from . import engine as E
 from . import rave as RV
-from .reading_more import dignity, ORD, E_year, LORD_OF_SIGN, the
+from .reading_more import dignity, ORD, E_year, LORD_OF_SIGN, the, once
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = json.load(open(os.path.join(HERE, "lib", "medical.json"), encoding="utf-8"))
@@ -217,7 +217,7 @@ def body(C, dasha, asks):
         ladder = fill(T["LADDER_SAME"] if STATION_ZONE.get(st) in r["zones"] else T["LADDER_OTHER"], station=st, zone=znames(r["zones"]))
         how = P["strain"] if r["strain"] else P["light"] if r["strong"] else T["NEUTRAL"]
         return "<p>" + fill(T["PLANET_LINE"], planet=f"<b>{GLYPH[r['body']]} {cap(the(r['body']))}</b>", rules=P["rules"], sign=r["sign"],
-                            place=fill(T["PLACE_SAME"] if r["part"] == znames(r["zones"]) else T["PLACE"], part=r["part"], zone=znames(r["zones"])),
+                            place=once(("med-place", r["sign"]), fill(T["PLACE_SAME"] if r["part"] == znames(r["zones"]) else T["PLACE"], part=r["part"], zone=znames(r["zones"])), "as above"),
                             plain=P["plain"], ladder=ladder, how=how) + "</p>"
     marked = [r for r in rows if r["strain"] or r["strong"]]
     quiet = [r for r in rows if not (r["strain"] or r["strong"])]

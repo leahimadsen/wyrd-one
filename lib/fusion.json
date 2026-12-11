@@ -1,0 +1,234 @@
+{
+  "_note": "DRAFT for The Völva to edit. Fusing the Two Designs: the paid reading's section on living the Birth Design and the Dharma Design as one (wyrd/fusion.py), and the incarnation cross angle of each design (used in the Dharma Weave too). The Human Design mechanics (type, strategy, authority, definition, centres, channels, profile lines, cross angles) are the standard ones; the fused design (every gate of both designs read as one bodygraph) and the Dharma crosses (Dharma Right Angle, Dharma Left Angle, Dharma Juxtaposition) are this system's own construction. {braces} are filled in for each chart; keep them.",
+  "TITLE": "Fusing the Two Designs",
+  "SUB": "your Birth Design and Dharma Design as one body, at full potential",
+  "INTRO": [
+    "Your Birth Design is how you are built: the energy you run on, the way you are meant to engage, the way you are meant to decide. Your Dharma Design, cast from the Navamsha, is what that build is for: the shape your life grows into as it ripens. Neither replaces the other. Your full potential is not the Dharma Design instead of the Birth Design. It is both at once, as one body.",
+    "Human Design gives a precise way to see this. Every gate you carry in either design is real in you; the birth gates run from the start, and the dharma gates wake as you walk in them (section {SEC:The Dharma Gates}). Lay both sets of gates on one bodygraph and some channels close that neither design closes alone, centres become defined that were open, and sometimes your type and your authority change. That single bodygraph is your fused design: what you are when both are lived."
+  ],
+  "TABLE_H": "Three bodygraphs side by side",
+  "TABLE_INTRO": "Read the columns left to right: what you were issued, what you are ripening into, and what you are when both are lived. The fused column is not a different person. It is the same body with every current running.",
+  "ROWS": [
+    "Type",
+    "Strategy",
+    "Authority",
+    "Definition",
+    "Defined centres",
+    "Channels",
+    "Profile",
+    "Cross"
+  ],
+  "COLS": [
+    "",
+    "Birth Design",
+    "Dharma Design",
+    "Fused"
+  ],
+  "PROFILE_FUSED": "lived as {birth}, ripening toward {dharma}",
+  "CHANGE_H": "What fusion changes in you",
+  "TYPE_SAME": "<b>Your type holds.</b> You are a {type} at birth and in the fused design. Fusion does not ask you to become something else; it asks you to be a {type} more completely. {how}",
+  "TYPE_SHIFT": "<b>Your type changes in the fused design: {t1} → {t3}.</b> {why} This does not cancel your birth strategy. In daily life you still engage as a {t1}. In the matters your dharma completes, you will find yourself able to work as a {t3}, and that is the sign that the two designs have joined.",
+  "TYPE_WHY": "What makes the difference: {list}. In the fused design {reason}",
+  "TYPE_REASON": {
+    "sacral": "your Sacral is defined, the motor of sustainable life force, so you can sustain work you respond to.",
+    "motor": "a motor reaches your Throat, so energy turns straight into action and speech without waiting.",
+    "none": "every centre is open, so you sample and reflect the people and places around you."
+  },
+  "AUTH_SAME": "<b>Your authority holds: {a}.</b> {how} Fusion deepens it: the more of your dharma you live, the clearer that inner signal becomes.",
+  "AUTH_SHIFT": "<b>Your authority shifts in the fused design: {a1} → {a3}.</b> Keep {a1} for everyday choices: it is the authority you were built with and the one that keeps you correct. For the choices that shape your path (who you bind yourself to, which work, which practice, where you live) check them {a3} as well. When both agree, you are deciding as the whole of you.",
+  "DEF_SAME": "<b>Definition: {d}.</b> {how}",
+  "DEF_SHIFT": "<b>Definition: {d1} at birth, {d3} fused.</b> {how}",
+  "STRATEGY": {
+    "Generator": "Wait for something to respond to, then commit to it fully. Your gut answers before your mind does: a sound, a pull toward or away.",
+    "Manifesting Generator": "Wait to respond, then move fast and inform the people your move affects. You are built to skip steps and circle back for what matters.",
+    "Manifestor": "Inform before you act. You are built to initiate; telling the people it touches turns their resistance into room.",
+    "Projector": "Wait for recognition and invitation into the big things: work, love, where you live. Then guide. Your gift is seeing others clearly, and it lands only when asked for.",
+    "Reflector": "Wait a full lunar cycle (about 28 days) before the big decisions, and choose your places and people with care. You reflect the health of whatever surrounds you."
+  },
+  "STRATEGY_SHORT": {
+    "Generator": "To respond",
+    "Manifesting Generator": "To respond, then inform",
+    "Manifestor": "To inform",
+    "Projector": "To wait for the invitation",
+    "Reflector": "To wait a lunar cycle"
+  },
+  "AUTH": {
+    "Emotional": "Emotional authority: never decide in the high or the low of your emotional wave. Sleep on it, more than once if it matters, and decide when the feeling has settled into calm clarity. There is no truth in the now for you.",
+    "Sacral": "Sacral authority: your gut answers in the moment, an uh-huh or uhn-uhn from the belly, before the mind has a reason. Let people ask you yes-or-no questions and trust the sound.",
+    "Splenic": "Splenic authority: a quiet, instant knowing that speaks once and does not repeat itself. It is about your health and safety right now. Act on the first hit; the mind will argue later.",
+    "Ego manifested": "Ego authority: decide by what you truly want and are willing to commit your will to. Say it out loud; if your heart is not in it, it is not yours.",
+    "Ego projected": "Ego authority, projected: speak your desire to someone you trust and hear whether your heart is in it. Your will speaks through your voice.",
+    "Self-projected": "Self-projected authority: talk it through with people you trust, not for their advice but to hear what your own voice says. Your direction is in how you sound.",
+    "Outer": "Outer authority (sometimes called mental or environmental): no inner centre decides for you. Talk it through with the right people in the right places, and notice where you feel at home. The mind is for seeing, not deciding.",
+    "Lunar": "Lunar authority: let a question travel through a whole cycle of the Moon, talking it over, before you answer it. Every part of you needs its turn."
+  },
+  "DEFINITION": {
+    "No definition": "Every centre is open: you take in the world and reflect it back. Your environment is your health.",
+    "Single definition": "Every defined centre is connected: you process on your own and in your own time, and you rarely feel something is missing.",
+    "Split definition": "Your defined centres form two separate islands. You may feel something is missing and look for people who bridge you; those people (and the bridging gates) matter. Give yourself time to let the two halves connect.",
+    "Triple split": "Three separate islands of definition: you need time and many different people around you, public places especially, to feel whole. Do not rush big decisions.",
+    "Quadruple split": "Four islands of definition, which is rare: you take things in slowly and from many directions. Time is your ally."
+  },
+  "DEF_JOIN": "Your dharma bridges what is split at birth: as you live both designs, you need other people less to feel complete, and you process more on your own.",
+  "DEF_MORE": "The fused design has more separate areas than your birth design alone: living your dharma brings in new parts that take time to connect with the old. Expect a stretch of feeling pulled in several directions; it settles.",
+  "CENTRES_H": "Your centres, one by one",
+  "CENTRES_INTRO": "A defined centre is a consistent energy you live from and that others feel from you. An open centre takes in and amplifies the energy of the people around you: it varies with company, and it is where you learn the most about others. Each centre below is read across both designs, with what that means in practice.",
+  "CENTRE_STATE": {
+    "both": "Defined at birth and in the dharma",
+    "birth": "Defined at birth, open in the dharma",
+    "dharma": "Open at birth, defined in the dharma",
+    "fused": "Open in each design alone, defined only when both are lived",
+    "open": "Open in every design"
+  },
+  "CENTRE_DO": {
+    "both": "Consistent in both designs: your fixed ground. You can rely on it in any company and at any stage of life.",
+    "birth": "Consistent at birth, open in the dharma. You keep the energy; as you mature it stops being the thing you lead with and becomes something you lend, used for others more than for yourself.",
+    "dharma": "Open at birth, so for now it takes its tone from the people around you. Your Dharma Design defines it: as you wake the dharma gates here, it becomes consistent. Its gates below are where to work.",
+    "fused": "Neither design defines it alone: it becomes consistent only when your birth gates and your dharma gates run together, through the channels listed below. It is the clearest functional mark of fusion in your chart.",
+    "open": "Open in every design, so it always takes its tone from your surroundings. Use it to read people and places, and choose them with that in mind; it is not something to make consistent."
+  },
+  "CENTRE": {
+    "Head": {
+      "what": "inspiration and mental pressure: the questions that press to be answered"
+    },
+    "Ajna": {
+      "what": "conceptualising: how you process, compare and make sense"
+    },
+    "Throat": {
+      "what": "expression and manifestation: where energy becomes speech and action"
+    },
+    "G": {
+      "what": "identity, love and direction: who you are and where you are going"
+    },
+    "Heart": {
+      "what": "willpower and self-worth: promises, effort and the material world"
+    },
+    "Spleen": {
+      "what": "intuition, health and timing: the body's instinct for what is safe now"
+    },
+    "Solar": {
+      "what": "emotion and feeling: the wave, desire, intimacy"
+    },
+    "Sacral": {
+      "what": "life force and sustainable work: how much you can do and for how long"
+    },
+    "Root": {
+      "what": "adrenaline and pressure: the drive to get things done and be free of the pressure"
+    }
+  },
+  "CENTRE_LINE": "<b>{centre}</b> ({what}). <i>{state}.</i> {do}{gates}",
+  "CENTRE_GATES": " Your gates here: {list}.",
+  "BRIDGES_H": "The bridges: where fusion happens",
+  "BRIDGES_INTRO": "These channels have one gate in your Birth Design and the other in your Dharma Design. Each is read in full in section {SEC:The Dharma Gates}; here is how to switch it on and when. The birth half is already running in you. The dharma half wakes by practice, so practise that half, and the whole channel comes on.",
+  "BRIDGE": "<b>Channel {a}–{b}, {name}</b> ({c1} to {c2}). Birth half: gate {gb} ({tb}), carried by {wb}. Dharma half: gate {gd} ({td}), carried by {wd}. {when} <span class=\"rd-how\">To switch it on: {do}</span>",
+  "BRIDGE_WHEN": "It opens most easily in {list}.",
+  "BRIDGE_WHEN_NONE": "Neither carrier's period falls within a long life, so it wakes by practice alone.",
+  "BRIDGES_NONE": "No channel needs both designs to close: your two designs run side by side rather than locking together. Fusion for you is less about new currents and more about living each design's own currents fully, the birth ones first.",
+  "PROFILE_H": "Your profile: the role you play, and the role you grow into",
+  "PROFILE": "Your Birth Design profile is <b>{p1}</b>: {r1}. Your Dharma Design profile is <b>{p2}</b>: {r2}. {join}",
+  "PROFILE_SAME": "The same profile in both: the role you play is the role you ripen into. Deepen it.",
+  "PROFILE_SHIFT": "Live the first; it is how you learn and meet people. The second is how the ripened you is seen and what others come to you for. You will notice the dharma lines first in how people start to treat you.",
+  "LINES": {
+    "1": "the Investigator, who needs a solid foundation of knowledge before feeling secure",
+    "2": "the Hermit, with natural gifts that come out when someone calls them out",
+    "3": "the Experimenter, who learns by trial and error and discovers what works by finding what does not",
+    "4": "the Networker, whose opportunities come through the people they already know",
+    "5": "the Heretic, on whom others project their hopes, and who is called to solve problems practically",
+    "6": "the Role Model, who lives through experiment, then withdraws to observe, then embodies what was learned"
+  },
+  "PRACTICE_H": "The practice of fusion, in order",
+  "PRACTICE_INTRO": "Fusion is not a technique you apply once. It is a sequence, and the order matters: each step stands on the one before.",
+  "PRACTICE": [
+    [
+      "Get the foundation right",
+      "Live your birth strategy and authority before anything else; every other step stands on it. {strategy} {auth}"
+    ],
+    [
+      "Switch on the bridges",
+      "{bridges}"
+    ],
+    [
+      "Grow into what your dharma defines",
+      "{grow}"
+    ],
+    [
+      "Lend what your dharma opens",
+      "{loosen}"
+    ],
+    [
+      "Decide as the whole of you",
+      "{decide}"
+    ],
+    [
+      "Walk it in time",
+      "{time}"
+    ],
+    [
+      "Know when it is working",
+      "Functionally, fusion shows as: the bridge channels running without deliberate effort; the centres your dharma defines staying steady in different company; and decisions made {decide_short} holding up over time. When a bridge goes quiet, return to the practice of its dharma gate."
+    ]
+  ],
+  "P_BRIDGES": "Start with the bridges above; they give the most for the least, because half of each is already running. One practice at a time, for a season each: {list}.",
+  "P_BRIDGES_NONE": "You have no bridging channels, so begin with the gates your Dharma Design completes on its own (section {SEC:The Dharma Gates}), one practice at a time.",
+  "P_GROW": "Your dharma defines {list}, open at birth. Work their gates in section {SEC:The Dharma Gates}, one at a time; consistency comes from practice over a season, not from deciding to have it.",
+  "P_GROW_NONE": "Your dharma defines no centre your birth leaves open: the growth is in depth, not in new territory.",
+  "P_LOOSEN": "Your dharma opens {list}, defined at birth. Keep using {them}, but turn {them} outward: what you could always rely on becomes something you offer others.",
+  "P_LOOSEN_NONE": "Your dharma keeps every centre your birth defines: nothing you rely on now has to be loosened.",
+  "P_DECIDE_SAME": "Your authority is {a} in every design. Make every decision that way, and make the big ones slower and with more care, not differently.",
+  "P_DECIDE_SHIFT": "Everyday decisions: {a1}. Decisions that shape your path: {a1} first, then check {a3}. Go only when both agree; if they disagree, wait.",
+  "P_TIME": "Your current period is {lord}'s ({from}–{to}). {lord} carries gate {gb} ({tb}) at birth and gate {gd} ({td}) in the dharma{bridge}. Work these two gates together this period: the birth gate as what you already do, the dharma gate as what you practise.",
+  "P_TIME_BRIDGE": ", and that pair is part of a bridge, so this is a period when fusion comes easily",
+  "ASK": "Where in your life are your birth design and your dharma already working together, and where are you still living only one of them?",
+  "CROSS_FUSED": "the {a1} cross, ripening as the {name}",
+  "CROSS_FUSED_SAME": "the {a1} cross, ripening as the {name}",
+  "ANGLE": {
+    "Right Angle": {
+      "what": "a personal destiny",
+      "text": "A Right Angle cross is a personal destiny: the purpose is fulfilled through your own life process, and others take part in it on its terms. Your path is yours to live through; it does not need other people's karma to complete it."
+    },
+    "Juxtaposition": {
+      "what": "a fixed fate",
+      "text": "A Juxtaposition cross is a fixed fate: a single, specific path that sits between the personal and the transpersonal. It is narrow and consistent; the life keeps returning to the same theme until it is lived."
+    },
+    "Left Angle": {
+      "what": "a transpersonal karma",
+      "text": "A Left Angle cross is a transpersonal karma: the purpose is fulfilled through encounters with others. The people you meet are not side events; they are how the purpose happens, and your life is bound up in theirs."
+    }
+  },
+  "CROSS_H": "The two crosses",
+  "CROSS_BIRTH": "<b>Your birth cross:</b> gates {pS}/{pE} | {dS}/{dE}, led by gate {pS} ({tS}). Your profile {p1} makes it a <b>{a1}</b> cross, {w1}. {t1}",
+  "CROSS_SAME": "The angle holds from birth to dharma: the way your purpose works stays the same as it matures; only its subject (the four gates) deepens.",
+  "CROSS_SHIFT": "The angle changes, {a1} → {a2}. You live your birth cross as {w1}; as your life ripens, its purpose comes to work as {w2}. Section {SEC:Fusing the Two Designs} shows how the two are lived together.",
+  "DHARMA_ANGLE": {
+    "Dharma Right Angle": {
+      "what": "a purpose that ripens forward",
+      "rule": "Your dharma Sun stands {n} gates ahead of your birth Sun on the gate wheel, in the direction the Sun travels.",
+      "text": "A Dharma Right Angle cross ripens forward. The fruit lies further along the road you are already on: you reach your dharma by continuing your own process, past where it is comfortable, rather than by turning toward anything new. Your maturity is self-made; other people witness it more than they cause it. In practice: when you are stuck, go further into what you already do, not sideways."
+    },
+    "Dharma Left Angle": {
+      "what": "a purpose that ripens by returning",
+      "rule": "Your dharma Sun stands {n} gates behind your birth Sun on the gate wheel: a place the Sun has already passed.",
+      "text": "A Dharma Left Angle cross ripens by returning. The fruit lies on ground the wheel has already crossed: you reach your dharma by going back for something, through the people who carry it, through teachers, family, partners and the ones who came before you. Your maturity is made in company; encounters are not interruptions to it, they are how it happens. In practice: when you are stuck, look for the person, or the old thread, you have not yet gone back to."
+    },
+    "Dharma Juxtaposition": {
+      "what": "a purpose that ripens in place",
+      "rule": "Your dharma Sun falls on {where}: the same axis your life was born on.",
+      "text": "A Dharma Juxtaposition cross ripens in place. The fruit grows on the very axis you were born on, so the dharma does not lead you anywhere else: it asks you to live the same theme more and more completely. It is narrow, fixed and unusually strong. In practice: when you are stuck, do not look for a new direction; return to the oldest one."
+    }
+  },
+  "DHARMA_WHERE": {
+    "0": "your birth Sun's own gate",
+    "32": "your birth Earth's gate, opposite your Sun"
+  },
+  "CROSS_INTRO": "Your birth cross is read the standard Human Design way, its angle set by your profile. Your Dharma Design has crosses of its own, found in this system and nowhere else: their angle is set by where the dharma Sun lands on the gate wheel against your birth Sun, ahead (Dharma Right Angle), behind (Dharma Left Angle) or on the same axis (Dharma Juxtaposition), and each of the 192 (64 gates, three angles) has its own name and meaning, set by the gate that leads it.",
+  "CROSS_DHARMA2": "<b>Your dharma cross: the {name}</b>, gates {pS}/{pE} | {dS}/{dE}. {rule} That makes it {w2}. {t2}",
+  "CROSS_TOGETHER": "Read together: your birth cross is {w1}, and your dharma cross is {w2}. Section {SEC:Fusing the Two Designs} shows how both run at once.",
+  "CENTRE_SHORT": {
+    "both": "Consistent in both designs: fixed ground, as above.",
+    "birth": "Consistent at birth, open in the dharma: an energy you come to lend, as above.",
+    "dharma": "Open at birth, defined in the dharma: it becomes consistent as you wake its gates.",
+    "fused": "Consistent only when both designs run together, as above.",
+    "open": "Open in every design: read your surroundings through it, as above."
+  },
+  "CROSS_OWN": "<b>The {name}.</b> {text}"
+}

@@ -73,7 +73,7 @@ vj = src("vargas.js")
 check("the page keeps the same friendships and ladder as the reading",
       all(f'{b}: {{ friend: [{", ".join(chr(34) + x + chr(34) for x in sorted(VG.KIN[b][0], key=lambda x: ["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn"].index(x)))}]' in vj for b in VG.KIN)
       and all(f'"{k}": {v}' in vj for k, v in VG.RANK.items() if k) and "[2, 3, 4, 10, 11, 12]" in vj and "dignityIn(b, s9, C)" in vj)
-check("the page and the reading both explain the ladder, with the person's own planet", "ladderEg" in vj and 'W["LADDER_EG"]' in open(os.path.join(ROOT, "wyrd", "vargas.py"), encoding="utf-8").read())
+check("the page and the reading both explain the ladder, with the person's own planet", "ladderEg" in vj and 'V["LADDER_EG"]' in open(os.path.join(ROOT, "wyrd", "navamsha.py"), encoding="utf-8").read())
 from wyrd import vargas as _v
 check("every rung has its phrase", set(VG.RANK) - {""} <= set(_v.W["STANDING"]))
 
