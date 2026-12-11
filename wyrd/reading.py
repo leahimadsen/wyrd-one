@@ -17,6 +17,7 @@ which passages a chart calls for and lays them out.
   X    The Body's Old Map  medical astrology: every map of the body on the ladder's seven stations (wyrd/medical.py)
   XI   Where You Thrive    culture, places and work
   XII  The Dharma Weave    the Pentagram Cross, the band, the dharma Suns
+       Walking the Navamsha  how the D9 unfolds beside the Rashi, in order, and the Dharma Design as a way of walking (wyrd/navamsha.py)
   XIII The Dharma Gates   every gate the Dharma Design holds, and how to wake it (wyrd/dharma.py, lib/dharma.json)
   XIV  The Path of Dharma  Mission, Illuminations, the Diamond
   XV   The Numbers         life path, birthday, personal year, and the name's numbers, each on two planets
@@ -41,6 +42,7 @@ from . import story as STORY
 from . import reading_numbers as NUMBERS
 from . import medical as MEDICAL
 from . import dharma as DHARMA
+from . import navamsha as NAV
 
 CORPUS = json.load(open(os.path.join(os.path.dirname(__file__), "..", "lib", "corpus.json"), encoding="utf-8"))
 REG, ENG, NAKS, DEEP = CORPUS["REGISTER"], CORPUS["ENGINE"], CORPUS["NAKSHATRA"], CORPUS["NAK_DEEP"]
@@ -49,7 +51,8 @@ GATE_NAME, KGLOSS, SEQ = CORPUS["GATE_NAME"], CORPUS["KARAKA_GLOSS"], CORPUS["SE
 
 GLYPH = {"Sun": "☉", "Moon": "☽", "Mercury": "☿", "Venus": "♀", "Mars": "♂", "Jupiter": "♃",
          "Saturn": "♄", "Uranus": "♅", "Neptune": "♆", "Pluto": "♇", "Rahu": "☊", "Ketu": "☋", "Earth": "⊕"}
-ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII"]
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII",
+         "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV"]
 
 esc = html.escape
 
@@ -373,6 +376,7 @@ def build(chart, dasha, who):
       {dharma_table(N, Dh)}
       {VG.thread(C)}"""))
     asks.append(("From Rashi to Dharma", VG.W["ASK"], False))
+    out.append(section(0, NAV.W["TITLE"], NAV.W["SUB"], NAV.body(C, dasha, asks)))
     already = {g: "The Dharma Weave" for g in (dps["gate"], dds["gate"], Dh["personality"]["Earth"]["gate"], Dh["design"]["Earth"]["gate"])}
     for side in ("personality", "design"):
         for b in ("Sun", "Earth"): already.setdefault(N[side][b]["gate"], "The Work")
