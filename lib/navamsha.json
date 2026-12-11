@@ -1,0 +1,219 @@
+{
+  "_note": "DRAFT for The Völva to edit. Walking the Navamsha: the paid reading's practical guide to how the D9 unfolds beside the Rashi, and how to walk the Dharma Design (wyrd/navamsha.py). {braces} are filled in for each chart; keep them.",
+  "TITLE": "Walking the Navamsha",
+  "SUB": "how the fruit unfolds, and the order to walk it in",
+  "INTRO": [
+    "The thread above shows where each planet ripens. This section is about how to use that, day to day and year by year. The Navamsha is not a second destiny that cancels the first. It is the same life seen at the point of maturity: the Rashi says what a planet promises, the Navamsha says whether that promise holds, how it lasts, and what it turns into once it has been lived.",
+    "Three rules make it practical. First, read every planet twice: the Rashi for what it gives you, the Navamsha for what it becomes. A planet strong in both delivers and keeps delivering; strong in the Rashi and weak in the Navamsha, it gives early and asks for work later; weak in the Rashi and strong in the Navamsha, it starts hard and pays late. Second, the Navamsha comes forward with time. The tradition reads it as the chart of commitment and of the second half of life: it speaks louder after you have bound yourself to something (a person, a practice, a work) and as you pass your thirties. Third, it unfolds through the periods. Whenever a planet's period runs, its Navamsha condition is what that period ripens into, so the timeline at the end of this section is your calendar for the fruit."
+  ],
+  "UNKNOWN": "Your birth time is unknown, and the Navamsha's rising sign changes every thirteen minutes or so, so it cannot be known. As with your solar houses, the houses of the fruit below are counted from your Sun's Navamsha sign. Read them as the Sun's view of the fruit, not as its rising.",
+  "WALK_H": "The walk, in order",
+  "WALK_INTRO": "Walk these steps in order, as you walk the Path of Dharma: each one stands on the one before. Begin with yourself, then the fruit's own frame, then the soul's direction, then what you can lean on, what pays late and what asks for work, then the three rooms where the fruit is tested, then the Dharma Design as a way of moving. The timeline comes last, because it tells you when.",
+  "STEPS": {
+    "root": {
+      "h": "Begin at the root: you, ripening",
+      "what": "Your rising lord is you as an actor in your own life. Where it stands in the Navamsha is how you yourself mature.",
+      "text": "{seat} {glyph} {lord}. In the Rashi it stands in {s1}, {p1}. In the Navamsha it ripens in {s9}, {p9}, in the {h9} house of the fruit: {life9}. {move}",
+      "how": "Practically: the {h9} house of the fruit is where you will feel yourself grow up. When life presses you toward {life9short}, that is not a detour from your path; it is the path.",
+      "seat": "Your rising sign is {asc}, so your rising lord is",
+      "seat_unknown": "Your birth time is unknown, so your Seat is read from your Sun's sign, {asc}, and its lord stands in for the rising lord:"
+    },
+    "frame": {
+      "h": "The fruit's own frame",
+      "what": "The Navamsha has its own rising sign, and it sets the tone of everything that ripens.",
+      "text": "Your Navamsha rises in {sign}. {frame} Its lord, {glyph} {lord}, ripens in the {h9} house of the fruit ({life9}) and is worked out in your Rashi's {h1} house: {life1}.",
+      "same": "Your rising sign is the same in the tree and the fruit (vargottama rising): who you are on arrival is who you become. The work is to deepen it, not to change it.",
+      "how": "Practically: when you are unsure which way a choice ripens, ask which option sounds more like {sign}. The fruit leans that way whatever you decide."
+    },
+    "soul": {
+      "h": "The soul's direction",
+      "what": "Your Soul-Planet's Navamsha sign (the karakamsa) is where the soul is heading, and the sign behind it, the twelfth from it, is where it lets go.",
+      "text": "Your Soul-Planet, {glyph} {planet}, ripens in <b>{sign}</b>. {wish} {with} The twelfth from it is {sign12}: {release}",
+      "with": "In the fruit it stands with {list}, so these planets travel with the soul and their matters become its business.",
+      "alone": "It stands alone there in the fruit: the soul's direction is its own, not borrowed from another planet's matters.",
+      "with12": "{list} stand there, so the letting go runs through their matters.",
+      "how": "Practically: when you have to choose between two good things, choose the one that serves {sign}. When you have to let something go, the lesson is written in {sign12}."
+    },
+    "anchors": {
+      "h": "What you can lean on",
+      "what": "Two kinds of planet carry you when everything else is changing: those that keep their sign from tree to fruit (vargottama), and those that fall in a nourishing navamsa (pushkara).",
+      "vargo": "<b>Holding steady:</b> {list}. What these are now, they remain; they get deeper, not different.",
+      "pushkara": "<b>In a nourishing navamsa (pushkara):</b> {list}. The tradition counts these few navamshas as nourishing: a planet there ripens with help, and support tends to arrive around its matters.",
+      "none": "No planet holds its sign or stands in a nourishing navamsa. Nothing in your chart ripens by itself: everything you lean on, you build. That is slower, and it is also yours.",
+      "how": "Practically: under pressure, act through these planets' matters first. They are the ground that does not move."
+    },
+    "late": {
+      "h": "What pays late",
+      "what": "Planets that climb the ladder of dignity from tree to fruit start ordinary or hard and mature into strength.",
+      "text": "{list}.",
+      "none": "No planet climbs the ladder from tree to fruit. What you are strong in, you are strong in early.",
+      "how": "Practically: do not judge these by their first years. Keep going through the hard start; their best years come in their own periods (see the timeline) and in the second half of life."
+    },
+    "work": {
+      "h": "What asks for work",
+      "what": "Planets that step down the ladder from tree to fruit come easily early and ask for effort later. That is not a loss; it is where the maturing is done by hand.",
+      "text": "{list}.",
+      "none": "No planet steps down the ladder from tree to fruit. What came easily stays easy; the danger is coasting.",
+      "how": "Practically: what these planets gave you for free, practise on purpose. Their periods are the times to build the habit before the gift thins."
+    },
+    "rooms": {
+      "h": "Three rooms where the fruit is tested",
+      "what": "The Navamsha is read above all through three of its houses: the 7th (the partner, the classical heart of the D9), the 9th (dharma itself) and the 10th (the work your dharma does in the world).",
+      "text": "<b>The {h} house of the fruit, {theme},</b> falls in {sign}. Its lord, {glyph} {lord}, ripens in the {hh} house of the fruit ({lifehh}). {occ}",
+      "occ": "Standing in it: {list}.",
+      "empty": "No planet stands in it; read it through its lord.",
+      "how": {
+        "7": "Practically: the people you commit to are where this ripening is tested. Choose partners, and partnerships, that ask {sign} of you.",
+        "9": "Practically: your teachers and your practice should feel like {sign}. A path that does not is someone else's.",
+        "10": "Practically: the work that ripens your dharma has the quality of {sign}. You can do other work, but this is the work that matures you."
+      },
+      "theme": {
+        "7": "the partner",
+        "9": "dharma itself",
+        "10": "the work of dharma"
+      }
+    },
+    "design": {
+      "h": "The Dharma Design as a way of walking",
+      "what": "Your Birth Design says how you are built to move; your Dharma Design, cast from these same Navamsha positions, says how the ripened life moves. Keep the first as your daily method. Grow into the second.",
+      "text": "You were born to walk as a <b>{t1}</b> with <b>{a1}</b> authority. Your Dharma Design walks as a <b>{t2}</b> with <b>{a2}</b> authority.",
+      "same_type": "The type holds from birth to dharma: the method you were issued is the method you ripen into. Refine it; do not replace it.",
+      "shift_type": "The type changes. You do not stop being a {t1}: the {t2}'s way is what your life asks of you once it has ripened, and you will find it first in the matters of the centres your Dharma Design defines.",
+      "same_auth": "Your authority holds too: decide as you always have, more deeply.",
+      "shift_auth": "Your authority shifts. Make everyday choices the {a1} way. For the choices that shape your path (who to bind yourself to, which work, which practice), check them the {a2} way as well. Where the two agree, go.",
+      "grow": "Centres to grow into (open at birth, defined in the dharma): {list}. These feel unreliable now and become your steadiest ground.",
+      "release": "Centres to loosen (defined at birth, open in the dharma): {list}. What is fixed in you now becomes a place you learn from others.",
+      "how": "Practically: the Dharma Gates section below gives a practice for each of these gates. Start with the gates in the centres you grow into."
+    },
+    "time": {
+      "h": "When it unfolds",
+      "what": "Each period brings its lord's fruit forward. The table reads every period of your life by its lord's Navamsha: the sign it ripens in, whether it climbs or steps down, the house of the fruit it lands in, and the gate it lights in your Dharma Design. A sign it steps down into is not a bad period: it is the period that asks you to work for what that planet once gave freely.",
+      "now": "<b>Now: {glyph} {lord}'s period</b> ({from}–{to}). {lord}, {matter}, was issued in {s1} and ripens in {s9}{h9text}. {move} Its dharma gate is {gate}, {gname}. The practice: {do}",
+      "sub": "<b>Inside it, {glyph} {lord}'s sub-period</b> ({from}–{to}) colours it: {lord} ripens in {s9}{h9text}. {move}",
+      "how": "Practically: in each period, practise its lord's dharma gate on purpose and grow toward its Navamsha sign. That is how a period's fruit is picked rather than left on the tree."
+    }
+  },
+  "MOVE": {
+    "rises": "It climbs the ladder from tree to fruit: hard or plain at first, strong when ripe.",
+    "falls": "It steps down the ladder from tree to fruit: easy at first, it asks for work to ripen.",
+    "holds": "It keeps its sign from tree to fruit: what it is, it stays, and deepens.",
+    "level": "It changes sign but keeps its standing: different in flavour, as strong as it was.",
+    "node": "A shadow planet: read it by the sign it ripens in and the house it falls in, not by dignity."
+  },
+  "MOVE_SHORT": {
+    "rises": "climbs",
+    "falls": "asks for work",
+    "holds": "holds",
+    "level": "changes, level",
+    "node": "shadow"
+  },
+  "HOUSE9": [
+    "the self you ripen into",
+    "what you keep, your voice, and the family you make",
+    "practice, effort and the courage you build",
+    "inner peace, home and the heart settling",
+    "merit carried in from before, creativity, children and joy in devotion",
+    "service, discipline and the obstacles you work through",
+    "the partner and every committed partnership",
+    "transformation, what is hidden, and crises that deepen you",
+    "dharma itself, the teacher, faith and fortune",
+    "the work your dharma does in the world",
+    "fulfilment, gains and the community that gathers",
+    "release, retreat and letting go"
+  ],
+  "HOUSE9_SHORT": [
+    "becoming yourself",
+    "keeping and speaking",
+    "practice",
+    "inner peace",
+    "creation and devotion",
+    "service",
+    "partnership",
+    "transformation",
+    "dharma and teaching",
+    "your work in the world",
+    "community",
+    "letting go"
+  ],
+  "RELEASE": [
+    "the soul lets go through action, and learns that starting again is not failing.",
+    "the soul lets go of holding on, and learns that enough is a place, not an amount.",
+    "the soul lets go of the need to know, and learns to be quiet.",
+    "the soul lets go of the old home, and learns to belong anywhere.",
+    "the soul lets go of being seen, and learns to shine unwatched.",
+    "the soul lets go of fixing, and learns that service is not control.",
+    "the soul lets go of keeping the peace, and learns that true balance includes itself.",
+    "the soul lets go of what it guards, and learns that what is released returns changed.",
+    "the soul lets go of being right, and learns that the teaching is bigger than the teacher.",
+    "the soul lets go of the ladder, and learns that duty done is its own arrival.",
+    "the soul lets go of the crowd's approval, and learns its own frequency.",
+    "the soul lets go of the boundary between itself and everything, and learns that this was always the way home."
+  ],
+  "TYPE": {
+    "Generator": "A Generator walks by responding: wait for something to answer to, then give it everything. The sign it is right is satisfaction.",
+    "Manifesting Generator": "A Manifesting Generator responds, then moves fast, skipping steps and going back for what matters. The sign it is right is satisfaction, and peace.",
+    "Manifestor": "A Manifestor walks by initiating, and by telling the people it will affect before it moves. The sign it is right is peace.",
+    "Projector": "A Projector walks by recognition: waiting to be invited into the big things, then guiding. The sign it is right is success.",
+    "Reflector": "A Reflector walks with the Moon: waiting a full lunar cycle before the big decisions, and choosing places that feel right. The sign it is right is surprise."
+  },
+  "AUTH": {
+    "Emotional": "Emotional authority decides over time: never in the high or the low of the wave, only once the feeling has settled into clarity.",
+    "Sacral": "Sacral authority decides in the gut, in the moment: a yes or no the body gives before the mind has a reason.",
+    "Splenic": "Splenic authority decides by instinct: a quiet first knowing that speaks once and does not repeat itself.",
+    "Ego manifested": "Ego authority decides by will: what you truly want, said out loud, and whether you are willing to commit to it.",
+    "Ego projected": "Ego authority, projected, decides by the heart's want, heard when you speak it to someone you trust.",
+    "Self-projected": "Self-projected authority decides by hearing yourself: talk it through with someone trusted and listen to what your own voice says.",
+    "Outer": "Outer authority decides in the right environment, by talking it through with the right people. The mind informs, it does not decide.",
+    "Lunar": "Lunar authority decides over a whole lunar cycle, letting the question pass through every part of you."
+  },
+  "TABLE": [
+    "Period",
+    "Years",
+    "Ages",
+    "Rashi → Navamsha",
+    "Ripens",
+    "House of the fruit",
+    "Dharma gate"
+  ],
+  "ASK": "Which of your planets are already ripening, and which are you still asking to deliver what they promised at birth?",
+  "MAP_H": "The map: how your placements connect",
+  "MAP_INTRO": "Read the map left to right. Each planet starts in your Rashi, ripens into a Navamsha sign, lights a gate in your Dharma Design, and that gate feeds a centre of the body. Where lines meet, your chart is repeating itself: planets that ripen in the same sign mature together, and centres fed by several planets are where the life comes to rest. Gold lines climb the ladder of dignity, pale lines ask for work, green lines hold their sign. The Soul-Planet's boxes have a heavy border; the lord of the period running now is marked in gold.",
+  "MAP_COLS": [
+    "Rashi (D1)",
+    "Navamsha (D9)",
+    "Dharma gate",
+    "Centre"
+  ],
+  "MAP_KEY": {
+    "rises": "climbs",
+    "falls": "asks for work",
+    "holds": "holds its sign",
+    "level": "changes, level",
+    "node": "shadow planet"
+  },
+  "PATTERNS_H": "Patterns the map shows",
+  "PAT_CLUSTER": "<b>Ripening together in {sign}:</b> {list}. These planets' matters mature as one. When any of their periods runs, the others' fruit stirs too, so read them as a single story.",
+  "PAT_CENTRE": "<b>{centre}, fed by {list}.</b> {state}",
+  "PAT_CENTRE_DEF": "Defined in your Dharma Design: this is where these planets' ripening comes to rest in the body.",
+  "PAT_CENTRE_OPEN": "Open in your Dharma Design: these planets reach toward it, and it is met through other people and the sky.",
+  "PAT_GATE": "<b>One gate, twice:</b> {list} both light gate {gate}. A gate carried twice is load-bearing.",
+  "PAT_SOUL": "<b>The soul's line:</b> your Soul-Planet, {glyph} {planet}, runs {s1} → {s9} → gate {gate} → {centre}. Every other line on the map serves this one.",
+  "PAT_NOW": "<b>The line lit now:</b> {glyph} {lord}'s period runs {s1} → {s9} → gate {gate} → {centre}. This is the part of the map your life is walking right now.",
+  "PAT_NONE": "No two planets ripen in the same sign: each matures on its own line.",
+  "VARGA_H": "Strength across the ten divisions",
+  "VARGA_INTRO": "Parashara reads a planet's real strength across ten divisions at once (the dashavarga): D1, D2, D3, D7, D9, D10, D12, D16, D30 and D60. A planet at home or exalted in several of them is a keynote of the life: whatever it touches, it carries. The tradition names each count, from Parijata (two) to Sridhama (all ten). ★ marks a division where the planet is at home or exalted, ▽ where it is debilitated, and a dot where it repeats its Rashi sign.",
+  "VARGA_NAMES": {
+    "2": "Parijata",
+    "3": "Uttama",
+    "4": "Gopura",
+    "5": "Simhasana",
+    "6": "Paravata",
+    "7": "Devaloka",
+    "8": "Brahmaloka",
+    "9": "Airavata",
+    "10": "Sridhama"
+  },
+  "VARGA_KEY": "<b>Your keynote planets:</b> {list}. Lean on these first: their strength runs through many parts of life, not one.",
+  "VARGA_NONE": "No planet is at home or exalted in more than one of the ten divisions: your strength is spread thin and evenly, so it is built rather than inherited.",
+  "VARGA_NOTE": "Counted simply: own sign and exaltation. Rahu and Ketu hold no sign of their own here, so only their repeats are shown."
+}
