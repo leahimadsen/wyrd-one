@@ -88,7 +88,7 @@ def reports(base, price_cents, member_cents, month_cents=1100, year_cents=9900, 
 <p class="lede">Start with the free birth chart: the whole path, in both zodiacs, with your design, runes and timing. When you want it read, there are four ways in.</p>
 <div class="plans">
   <section class="plan lead" data-arcanum="reading" data-line="Your whole chart, read in full."><h2>The Wyrd Reading</h2><div class="price">{m(price_cents)}<small> once</small></div>
-    <p class="muted">A natal astrology reading in fifteen sections, written for your placements and nobody else's. It opens with the story of how you got here; the sections decode it.</p>
+    <p class="muted">A natal astrology reading in twenty sections, written for your placements and nobody else's. It opens with the story of how you got here; the sections decode it.</p>
     <ul><li>The Seat you rise from, the engine of your Moon, and the Matrix your Saturn builds</li>
     <li>Every planet in both zodiacs, and how they feed each other; your Soul-Planet and its cabinet</li>
     <li>Your whole life by Vimshottari era, and your runes and the years each one wakes</li>

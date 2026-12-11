@@ -205,7 +205,7 @@ function locked(R, label){
     <dl class="dg-facts"><dt>Type</dt><dd>${R.type}</dd><dt>Authority</dt><dd>${R.authority}</dd><dt>Definition</dt><dd>${R.definition}</dd><dt>Profile</dt><dd>${esc(R.profile || "")}</dd></dl>
     <p>Your Dharma Design defines ${R.defined.size} centre${R.defined.size === 1 ? "" : "s"} and ${R.live.length ? `runs ${R.live.length} channel${R.live.length === 1 ? "" : "s"}` : "no complete channels"}. You can see them drawn above and on the Harmonic Body.</p>
     <div class="dg-lock"><b>What it asks of you</b>
-      <p>What your Dharma Design means is read in <a href="#reading">The Wyrd Reading</a>: what a ${esc(R.type)} with ${esc(R.authority).toLowerCase()} authority is ripening toward, each of your channels and the planets that carry it, and how your planets ripen into it. Members of <a href="/membership">the Order</a> see it here in full.</p></div>
+      <p>What your Dharma Design means is read in <a href="#reading">The Wyrd Reading</a>: what a ${esc(R.type)} with ${esc(R.authority).toLowerCase()} authority is growing toward, each of your channels and the planets that carry it, and how your planets grow into it. Members of <a href="/membership">the Order</a> see it here in full.</p></div>
   </div>`;
 }
 function readout(R, label){
