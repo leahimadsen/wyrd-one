@@ -208,7 +208,7 @@ def dharma_table(N, Dh):
             rows.append(f"<tr{' class=hi' if same else ''}><td>{GLYPH.get(b, '')} {lab}{b}</td><td>{a['gate']}.{a['line']}</td>"
                         f"<td>{d['gate']}.{d['line']} {title(d['gate'])}</td><td>{'repeats' if same else ''}</td></tr>")
     return f"""<h3 class="rd-tier">The whole weave</h3>
-      <p>Every body at birth and in the dharma. Where a gate repeats, the repetition is load-bearing.</p>
+      <p>Every body at birth and in the dharma. Where a gate repeats, it matters most: it is a thread your life keeps coming back to.</p>
       <div class="rd-tw"><table><tr><th>Body</th><th>Birth</th><th>Dharma</th><th></th></tr>{''.join(rows)}</table></div>"""
 
 def chart_data(C):
@@ -447,7 +447,7 @@ def build(chart, dasha, who):
       {pair("Birth Design profile", f"{N['profile']} · what you were born with")}
       {pair("The law", f"{Dh['suns']['gap']:.6f}° {'✓' if Dh['suns']['holds'] else '✗'}")}
       <p class="rd-kenning">The body is written under the messenger's number, the dharma under the lover's.</p>
-      {f'<p class="rd-kenning">The dharma repeats {" and ".join(repeats)} of the birth chart. The repetition is load-bearing — that is a thing the life does not get to outgrow.</p>' if repeats else ''}
+      {f'<p class="rd-kenning">The dharma repeats {" and ".join(repeats)} of the birth chart. Where a gate repeats, it matters most: it is a thread your life will not outgrow.</p>' if repeats else ''}
       <h3 class="rd-tier">The dharma cross</h3>
       <p>The four positions that carry the Dharma Design, as the four Suns and Earths carry the Birth Design: the dharma Sun and its Earth,
       and the dharma design Sun and its Earth. Read them as you read section {{SEC:The Work}}, conscious side first.</p>
@@ -511,8 +511,8 @@ def build(chart, dasha, who):
       order whatever their ages. A step that opened before you started is still waiting to be walked.</p>{steps(N)}
       <h3 class="rd-tier">The Path of Dharma · mature</h3>
       <p>The same eleven positions read on the Dharma Design. Where a sphere repeats a gate across both paths the
-      repetition is load-bearing. Where they differ, the difference is the maturation: the same spectrum, walked further.</p>{mature(N, Dh)}
-      {pair("Load-bearing", " · ".join(shared) + " repeat across both paths" if shared else "no sphere repeats — every one matures")}
+      repetition matters most. Where they differ, that part of your life grows: the same theme, taken further.</p>{mature(N, Dh)}
+      {pair("Repeats in both", " · ".join(shared) + " keep the same gate on both paths" if shared else "no sphere repeats: every one matures")}
       {part(FUSION.W["TITLE"], FUSION.W["SUB"], FUSION.body(C, dasha, asks))}"""))
 
     # ---------- the numbers ----------
