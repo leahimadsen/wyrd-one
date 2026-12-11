@@ -7,6 +7,7 @@
    cyclical (parivritti) count. wyrd/vargas.py does the same arithmetic
    for the paid reading; tests/vargas_check.py proves they agree.
    - WyrdVargas.sign(lon, n): the sign index (0 = Aries) of a sidereal longitude in Dn
+   - WyrdVargas.lon(lon, n): the longitude inside that Dn sign; chartIn(C, n): the chart carried into Dn
    - WyrdVargas.mount(host, C, { unknown }): the chart viewer, for Your chart
    - WyrdVargas.thread(host, C, { unknown }): from Rashi to Dharma, for Your design
    The words live in lib/vargas.json (drafts for The Völva to edit), sent with the chart.
@@ -71,6 +72,39 @@ function sign(lon, n){
   }
 }
 
+/* a longitude as it stands inside its Dn sign: the sign from sign(), the degree from how far the
+   planet has gone through its part, stretched to the whole 30° (the usual convention for drawing a
+   varga as a wheel). D30's parts are unequal (5, 5, 8, 7, 5 in odd signs; 5, 7, 8, 5, 5 in even). */
+const D30_CUT = [[0, 5, 10, 18, 25, 30], [0, 5, 12, 20, 25, 30]];
+function lon(L0, n){
+  const L = norm(L0), s = Math.floor(L / 30), d = L - s * 30;
+  let frac;
+  if (n === 30){ const b = D30_CUT[s % 2]; let k = 0; while (k < 4 && d >= b[k + 1]) k++; frac = (d - b[k]) / (b[k + 1] - b[k]); }
+  else { const w = 30 / n; frac = (d - Math.floor(d / w) * w) / w; }
+  return sign(L, n) * 30 + Math.min(Math.max(frac, 0), 0.999999) * 30;
+}
+
+/* the whole chart carried into Dn, in the shape the birth wheel draws (wheel.js): every point, the
+   angles and the design side moved through the same division, the tropical place kept at the same
+   ayanamsa from the sidereal one, and the gates read again from those tropical places. */
+function gateAt(trop){
+  const off = norm(trop - 302), gi = Math.floor(off / 5.625);
+  return { gate: GATE_ORDER[gi], line: Math.floor((off - gi * 5.625) / (5.625 / 6)) + 1 };
+}
+function chartIn(C, n){
+  if (n === 1) return C;
+  const sid = {}, trop = {}, per = { ...C.natal.personality }, des = { ...C.natal.design };
+  for (const b in C.sid){ sid[b] = lon(C.sid[b], n); trop[b] = norm(sid[b] + C.ay); per[b] = gateAt(trop[b]); }
+  if (C.sid.Sun != null){ const e = norm(lon(C.sid.Sun + 180, n) + C.ay); if ("Earth" in per) per.Earth = gateAt(e); }
+  let tropDes;
+  if (C.tropDes){
+    tropDes = {};
+    for (const b in C.tropDes){ tropDes[b] = norm(lon(C.tropDes[b] - C.ay, n) + C.ay); des[b] = gateAt(tropDes[b]); }
+    if (C.tropDes.Sun != null && !("Earth" in C.tropDes) && "Earth" in des) des.Earth = gateAt(norm(lon(C.tropDes.Sun + 180 - C.ay, n) + C.ay));
+  }
+  return { ...C, sid, trop, ascS: lon(C.ascS, n), mcS: C.mcS != null ? lon(C.mcS, n) : C.mcS, tropDes, natal: { ...C.natal, personality: per, design: des } };
+}
+
 /* dignity by sign, as the vargas are read: a ladder, not a switch. Exalted, its own sign, a great friend's,
    a friend's, a neutral's, an enemy's, a great enemy's, debilitated. Given the chart, friendship is
    Parashara's compound one (panchadha maitri, BPHS ch. 3): the natural friendship joined with the
@@ -122,24 +156,37 @@ function grid(C, n, unknown){
     ${cells}<div class="vg-mid"><b>D${n}</b><span>${V[1]}</span></div></div>`;
 }
 
+const WHEEL_KEY = "In the wheel each planet stands at its place inside the divisional sign: how far it has gone through its part, stretched to the whole thirty degrees. The tropical ring keeps the same ayanamsa from the sidereal one, and the mansions, runes, houses, gates and aspects are all read again from those places.";
+
 /* the words: lib/vargas.json, sent with the chart (lex.vargas) */
 const W = C => (C.lex && C.lex.vargas) || {};
 const fill = (t, o) => String(t || "").replace(/\{(\w+)\}/g, (_, k) => o[k] ?? "");
 const list = (C, bs) => bs.map(b => `${GLYPH[b] || ""} ${b}`).join(", ");
 
 function mount(host, C, { unknown } = {}){
-  const w = W(C); let n = 9;
+  const w = W(C); let n = 9, view = window.WyrdWheel ? "wheel" : "square", wheel = null;
   const draw = () => {
     const V = VARGAS.find(v => v[0] === n), T = (w.VARGAS || {})[n] || {};
     const kept = BODIES.filter(b => sign(C.sid[b], n) === sign(C.sid[b], 1));
     const strong = BODIES.filter(b => ["exalted", "own sign"].includes(dignityIn(b, sign(C.sid[b], n))));
-    host.querySelector(".vg-one").innerHTML = `${grid(C, n, unknown)}
+    const one = host.querySelector(".vg-one"), round = view === "wheel";
+    const level = wheel ? wheel.level : "full";
+    one.classList.toggle("round", round);
+    one.innerHTML = `${round ? `<div class="vg-wheel"></div>` : grid(C, n, unknown)}
       <div class="vg-say"><h4>D${n} · ${V[1]}</h4><p class="vg-dom">${esc(T.domain || V[2])}</p>
       <p>${T.read || ""}${V[3] ? ` <span class="fine">${esc(w.CYCLICAL || "")}</span>` : ""}</p>
       ${n > 1 ? `<p>${kept.length ? fill(n === 9 ? w.KEPT_D9 : w.KEPT, { list: list(C, kept) }) : w.KEPT_NONE || ""}</p>` : ""}
       <p>${strong.length ? fill(w.STRONG, { list: strong.map(b => `${GLYPH[b]} ${b} <small>(${dignityIn(b, sign(C.sid[b], n))})</small>`).join(", ") }) : w.STRONG_NONE || ""}</p>
       ${T.ask ? `<p class="vg-ask">${esc(T.ask)}</p>` : ""}
-      <p class="fine">${w.KEY || ""}</p></div>`;
+      <p class="fine">${round ? WHEEL_KEY : w.KEY || ""}</p></div>`;
+    if (round){
+      const VC = chartIn(C, n), asc = sign(C.ascS, n);
+      wheel = WyrdWheel.mount(one.querySelector(".vg-wheel"), VC, { level, unknownTime: unknown,
+        centre: [["wh-c3", `D${n}`], ["wh-c1", V[1]], ["wh-c2", unknown ? "time unknown" : `${SIGNS[asc]} rising`]],
+        aria: `D${n} ${V[1]} wheel: ${BODIES.map(b => `${b} in ${SIGNS[sign(C.sid[b], n)]}`).join(", ")}${unknown ? "" : `, Ascendant in ${SIGNS[asc]}`}`,
+        idle: `<p class="wx-idle">The D${n} wheel: every planet carried into the ${esc(V[1])}. Tap a planet to follow it through every ring here: its sign in both zodiacs, its house, mansion, rune and gate in this chart.</p>` });
+    } else wheel = null;
+    host.querySelectorAll("[data-vgv]").forEach(b => b.setAttribute("aria-pressed", b.dataset.vgv === view));
     host.querySelectorAll("[data-vg]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.vg === n));
   };
   const all = `<div class="tw"><table class="vg-all"><caption>Every planet in every body. Bold: the same sign as in the Rashi.</caption>
@@ -150,10 +197,13 @@ function mount(host, C, { unknown } = {}){
   host.innerHTML = `
     <p>${w.VIEW_INTRO || ""}</p>
     ${unknown ? `<p class="unknown-note">${w.VIEW_UNKNOWN || ""}</p>` : `<p class="fine">${w.VIEW_TIME || ""}</p>`}
+    <div class="vg-view" role="group" aria-label="Draw the divisional chart as"><button type="button" class="wx-lv" data-vgv="wheel">Wheel</button><button type="button" class="wx-lv" data-vgv="square">Square</button></div>
     <div class="vg-chips" role="group" aria-label="Choose a divisional chart">${VARGAS.map(v => `<button type="button" class="vg-chip" data-vg="${v[0]}" title="${v[1]}: ${esc(((w.VARGAS || {})[v[0]] || {}).domain || v[2])}">D${v[0]}</button>`).join("")}</div>
     <div class="vg-one"></div>
     <details class="dg-fold"><summary>All twenty bodies at once</summary>${all}</details>`;
-  host.addEventListener("click", e => { const b = e.target.closest("[data-vg]"); if (b){ n = +b.dataset.vg; draw(); } });
+  host.addEventListener("click", e => {
+    const v = e.target.closest("[data-vgv]"); if (v){ if (v.dataset.vgv === "wheel" && !window.WyrdWheel) return; view = v.dataset.vgv; draw(); return; }
+    const b = e.target.closest("[data-vg]"); if (b){ n = +b.dataset.vg; draw(); } });
   draw();
 }
 
@@ -227,5 +277,5 @@ function thread(host, C, { unknown, full } = {}){
     ${w.ASK ? `<p class="vg-ask">${esc(w.ASK)}</p>` : ""}` : ""}`;
 }
 
-window.WyrdVargas = { sign, VARGAS, dignityIn, mount, thread, SIGNS };
+window.WyrdVargas = { sign, lon, chartIn, VARGAS, dignityIn, mount, thread, SIGNS };
 })();
