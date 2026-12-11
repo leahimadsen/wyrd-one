@@ -101,7 +101,7 @@ def the(p): return f"the {p}" if p in ("Sun", "Moon") else p
 
 
 STRENGTH_SHORT = {"exalted": "Exalted here, at full strength.", "own": "At home in its own sign.",
-                  "debilitated": "Fallen here: the effort is the mastery.", "vargottama": "Vargottama: it keeps its sign in the fruit.",
+                  "debilitated": "Fallen here: the effort is the mastery.", "vargottama": "Vargottama: it keeps the same sign in the Navamsha.",
                   "nav_down": "In the navamsa it steps down: early ease, later work."}
 
 
@@ -294,7 +294,7 @@ def diagrams(C):
         return "Your throat is defined, but no motor reaches it: what you say and do is moved by the energy around you."
     figs = BG.svg(A, "birth", "Your birth design") + (BG.svg(D, "dharma", "Your Dharma design") if D else "")
     return f"""<h3 class="rd-tier">Your two bodygraphs</h3>
-      <p>The same nine centres, drawn twice: as you were born, and as your Dharma design ripens. Filled centres are defined.
+      <p>The same nine centres, drawn twice: as you were born, and as your Dharma Design grows. Filled centres are defined.
       Lit lines are your live channels, and the arrows show which way the energy runs along each one: up from the motors
       toward the throat, where it becomes voice and action.</p>
       <div class="bg-pair">{figs}</div>
@@ -474,7 +474,7 @@ KA = json.load(open(os.path.join(HERE, "lib", "karakas.json"), encoding="utf-8")
 
 def karakas_more(C, dasha, asks=None):
     """The seven chara karakas, each developed in full: what the role holds, who holds it and where, how strong,
-    how it stands to the soul, what it ripens into, its light and dark wield, its question and its years; then the
+    how it stands to the soul, what it ripens into, its best and tougher sides, its question and its years; then the
     cabinet at work. Words from lib/karakas.json."""
     from . import vargas as VG
     asc = C["ascS"]; K = C["karaka"]; born = C["jd"]; D = KA["DEEP"]
@@ -505,7 +505,7 @@ def karakas_more(C, dasha, asks=None):
         return " ".join(out) or once(("plain",), KA["STRENGTH"]["plain"], "Neither strong nor weak, as above.")
 
     out = [f'<h3 class="rd-tier">Your cabinet, one by one</h3><p>{KA["INTRO"]} {KA["WIELDS"]}</p>']
-    wields = lambda d: (f'<div class="rd-gifts"><div class="light"><h5>Light wield</h5><p>{d["light"]}</p></div>'
+    wields = lambda d: (f'<div class="rd-gifts"><div class="light"><h5>At its best</h5><p>{d["light"]}</p></div>'
                         f'<div class="dark"><h5>{KA["DARK_LABEL"]}</h5><p>{d["dark"]}</p></div></div>'
                         f'<div class="rd-repair"><h5>{KA["DISTORTION_LABEL"]}</h5><p>{d["distortion"]}</p></div>')
     for role, b in K.items():
@@ -514,7 +514,7 @@ def karakas_more(C, dasha, asks=None):
         periods = "; ".join(f'{E_year(m["from"])}–{E_year(m["to"])} ' + ("(from birth)" if m["from"] <= born else f'(age {int((m["from"] - born) / E.YEAR)})')
                             + (" · now" if m["now"] else "")
                             for m in dasha["maha"] if m["lord"] == b and (m["from"] - born) / E.YEAR < 100)
-        fruit = re.sub(r"^it ripens into ", "", VG.W["FRUIT"][s9])
+        fruit = re.sub(r"^it grows into ", "", VG.W["FRUIT"][s9])
         now = " · running now" if b == cur else ""
         years = pair("In your life", R["people"]) + pair("Its years", periods or "its period falls after age 100")
         if role != "Atmakaraka":
@@ -524,13 +524,13 @@ def karakas_more(C, dasha, asks=None):
             out.append(f"""<div class="rd-entry rd-cab"><h3>{role} · {GLYPH[b]} {b} <span class="rd-side p">{deg(l)} into {E.SIGNS[si]}{now}</span></h3>
           <div class="rd-hdr">{R["rules"]}</div>
           <p><b>{KA["ROLE_PLANET"][role][b]}</b> {once(("house", h), fill(KA["CAB_PLACE"], house=ORD(h), life=X["HOUSE_LIFE"][h - 1]), f"It sits in your {ORD(h)} house.")}{st} {from_soul(role, l)}</p>
-          <p>{fill(KA["CAB_RIPEN"], sign=E.SIGNS[s9])} {line} {once(("fruit", s9), "Underneath, it ripens into " + fruit, "Underneath, the same fruit as above.")}</p>
+          <p>{fill(KA["CAB_RIPEN"], sign=E.SIGNS[s9])} {line} {once(("fruit", s9), "Underneath, it grows into " + fruit, "Underneath, the same as above.")}</p>
           {wields(d)}{years}
           <p class="rd-kenning">{d["ask"]}</p></div>""")
             if asks is not None: asks.append((f"{role} · {b}", d["ask"], False))
             continue
         ripen = fill(KA["RIPEN"], sign=E.SIGNS[s9]) + " " + f'This is your Karakamsa. {KA["KARAKAMSA_INTRO"]} {KA["KARAKAMSA"][s9]}'
-        ripen += f" Underneath, it ripens into {fruit}"
+        ripen += f" Underneath, it grows into {fruit}"
         extra = woven(C, b, l)
         out.append(f"""<div class="rd-entry"><h3>{role} · {GLYPH[b]} {b} <span class="rd-side p">{deg(l)} into {E.SIGNS[si]}{now}</span></h3>
           <div class="rd-hdr">{R["rules"]}</div>
@@ -538,7 +538,7 @@ def karakas_more(C, dasha, asks=None):
           <p><b>{KA["ROLE_PLANET"][role][b]}</b></p>
           <div class="rd-body"><h5>Where it lives</h5><p>It stands in sidereal {E.SIGNS[si]}, your {ORD(h)} house{once(("house", h), ", the house of " + X["HOUSE_LIFE"][h - 1], "")}: this part of your life plays out there. Its star is {n[0]}, pada {pada_of(l)}{(": " + q) if (q := once(("nak", E.nak_index(l)), n[6])) else "."}</p></div>
           <div class="rd-body"><h5>Its strength</h5><p>{strength(b, l)}</p></div>
-          <div class="rd-body"><h5>What it ripens into</h5><p>{ripen}</p></div>
+          <div class="rd-body"><h5>What it grows into</h5><p>{ripen}</p></div>
           {extra}
           {wields(d)}
           {years}

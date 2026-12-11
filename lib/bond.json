@@ -2,27 +2,27 @@
  "_note": "The paid writing about a bond, moved here from static/dynamics.js and static/synastry.js so it is only ever sent inside a paid reading together. Edit freely. In PAIRS, 'the Sun person', 'the Moon person' are replaced with names.",
  "SUKUYO": {
   "命": {
-   "text": "Two people issued under one star. What descends on one descends on the other; what one reaches for, the other was already reaching for. Recognition is immediate, and so is the shared blind spot — neither of you can see past what both of you miss. The bond completes when each keeps one room the other cannot furnish. Flood: the two of you merge until neither can tell whose wanting it is. Freeze: you keep your distance because the other is too exactly yourself.",
+   "text": "Two people born under one star. What happens to one tends to happen to the other; what one reaches for, the other was already reaching for. Recognition is immediate, and so is the shared blind spot — neither of you can see past what both of you miss. The bond completes when each keeps one room the other cannot furnish. Too much: the two of you merge until neither can tell whose wanting it is. Too little: you keep your distance because the other is too exactly yourself.",
    "ask": "What do you see in them that you have not yet admitted is yours?"
   },
   "業胎": {
-   "text": "The tie that arrives with a past. One of you is the other's Karma — the debt brought forward; the other is the first one's Womb — the life still being carried to term. Familiarity comes before any reason for it, and so does obligation. The bond completes when the account is named out loud: what is owed, what is being taught, and when the teaching is finished. Flood: the old debt paid again and again, with interest no one agreed to. Freeze: the tie refused because it feels like a sentence.",
+   "text": "The tie that arrives with a past. One of you is the other's Karma — the debt brought forward; the other is the first one's Womb — the life still being carried to term. Familiarity comes before any reason for it, and so does obligation. The bond completes when the account is named out loud: what is owed, what is being taught, and when the teaching is finished. Too much: the old debt paid again and again, with interest no one agreed to. Too little: the tie refused because it feels like a sentence.",
    "ask": "What are you still paying each other for — and has either of you said what it was?"
   },
   "栄親": {
-   "text": "The kindest of the six. One brings prosperity, the other brings intimacy, and each house grows richer for the other standing in it. Ease is real here, and early. The risk is only the risk of all good weather: the bond stops being tended because it has never needed tending. Flood: comfort taken as a birthright, the other's gifts no longer seen. Freeze: the ease mistrusted, waited out like a debt that will surely be called in.",
+   "text": "The kindest of the six. One brings prosperity, the other brings intimacy, and each house grows richer for the other standing in it. Ease is real here, and early. The risk is only the risk of all good weather: the bond stops being tended because it has never needed tending. Too much: comfort taken as a birthright, the other's gifts no longer seen. Too little: the ease mistrusted, waited out like a debt that will surely be called in.",
    "ask": "What does this bond give you that you have stopped thanking it for?"
   },
   "友衰": {
-   "text": "Companions from the first meeting: understood without effort, at rest in each other's company. The name carries its own warning. Ease descends; ambition does not ascend. Together you can let the year go soft, and call it peace. The bond completes when the friendship is the ground and the striving is carried out of it, into the world. Flood: two people agreeing each other into stillness. Freeze: the friendship kept shallow so that neither has to admit how much it holds them.",
+   "text": "Companions from the first meeting: understood without effort, at rest in each other's company. The name carries its own warning. Ease comes easily; ambition does not. Together you can let the year go soft, and call it peace. The bond completes when the friendship is the ground and the striving is carried out of it, into the world. Too much: two people agreeing each other into stillness. Too little: the friendship kept shallow so that neither has to admit how much it holds them.",
    "ask": "Is this the place you rest — or the place you stopped?"
   },
   "安壊": {
-   "text": "The most charged of the six: magnetic, unsettling, transforming. One side is named Peace, the other Destruction, and the meeting breaks old forms open — the question is only whether what breaks was meant to. Nothing about this bond is neutral, and little of it is forgettable. It completes when the breaking is done with consent and in the open, as clearing rather than wreckage. Flood: the destruction runs on, past every form that deserved to end, into the ones that did not. Freeze: the pull denied, held at arm's length until it detonates.",
+   "text": "The most charged of the six: magnetic, unsettling, transforming. One side is named Peace, the other Destruction, and the meeting breaks old forms open — the question is only whether what breaks was meant to. Nothing about this bond is neutral, and little of it is forgettable. It completes when the breaking is done with consent and in the open, as clearing rather than wreckage. Too much: the destruction runs on, past every form that deserved to end, into the ones that did not. Too little: the pull denied, held at arm's length until it detonates.",
    "ask": "What has this person broken open in you — and was it ready to break?"
   },
   "危成": {
-   "text": "Different values, different speeds. What descends from one is precisely what the other lacks; what ascends is the friction of receiving it. The meeting stimulates and abrades in the same breath. It completes when both respect the distance between them — the distance is the instrument, not the problem — and then it finishes something neither would finish alone. Flood: every difference fought as a betrayal. Freeze: the difference never risked, the bond kept polite and unfinished.",
+   "text": "Different values, different speeds. Each of you offers exactly what the other lacks, and receiving it rubs. The meeting stimulates and abrades in the same breath. It completes when both respect the distance between them — the distance is the instrument, not the problem — and then it finishes something neither would finish alone. Too much: every difference fought as a betrayal. Too little: the difference never risked, the bond kept polite and unfinished.",
    "ask": "What can you only finish with someone who does not see it your way?"
   }
  },
@@ -40,7 +40,7 @@
    "ask": "Can you both be seen at once, or only in turn?"
   },
   "Sun-Moon": {
-   "core": "Will run through need: the oldest sign of two lives that fit. What descends from the Sun person is direction; what ascends from the Moon person is what direction must carry to be bearable.",
+   "core": "Will run through need: the oldest sign of two lives that fit. The Sun person brings direction; the Moon person shows what that direction has to make room for to be bearable.",
    "conj": "Fused, purpose and inner life share a body. This is the contact that feels like home.",
    "soft": "Flowing, what the Sun person sets out to do, the Moon person instinctively provisions — and the Sun person sees the Moon person whole.",
    "hard": "In friction, the Sun person's drive tramples what the Moon person needs to feel safe, and the Moon person's weather reads as a brake. Worth the work: it is still the contact of two lives that matter to each other.",
@@ -54,7 +54,7 @@
    "ask": "Does the naming free them — or fix them?"
   },
   "Sun-Venus": {
-   "core": "Will run through affection. What descends is the Sun person's presence; what ascends is the Venus person's delight in it.",
+   "core": "Will run through affection. The Sun person brings presence; the Venus person delights in it.",
    "conj": "Fused, the Venus person simply likes the Sun person, and says so.",
    "soft": "Flowing, appreciation and shared taste; time together costs nothing.",
    "hard": "In friction, the affection is real but on different terms — what one treasures, the other shrugs at.",
@@ -75,7 +75,7 @@
    "ask": "What has this faith made possible — and what has it let you avoid?"
   },
   "Sun-Saturn": {
-   "core": "Will run through duty: the contact of commitment. What descends from the Saturn person is the test; what ascends from the Sun person is what survives it.",
+   "core": "Will run through duty: the contact of commitment. The Saturn person brings the test; the Sun person shows what survives it.",
    "conj": "Fused, the Saturn person steadies, measures and sometimes restricts the Sun person. Serious, durable, rarely light.",
    "soft": "Flowing, the Saturn person gives the Sun person's aims structure and staying power. This one lasts.",
    "hard": "In friction, the Saturn person becomes the judge and the Sun person the burden; respect has to be earned on both sides, slowly.",
@@ -117,7 +117,7 @@
    "ask": "Do you love each other in the way the other can receive?"
   },
   "Moon-Mars": {
-   "core": "Need run through desire. What descends from the Mars person is heat; what ascends from the Moon person is how much heat the inner life can bear.",
+   "core": "Need run through desire. The Mars person brings heat; the Moon person shows how much heat feelings can take.",
    "conj": "Fused, strong attraction and strong reaction — the same spark for passion and temper.",
    "soft": "Flowing, warmth with energy; the Mars person guards and enlivens the Moon person.",
    "hard": "In friction, the Mars person's bluntness lands on the Moon person's skin; quarrels flare before either knows why.",
@@ -131,7 +131,7 @@
    "ask": "Is the care making the Moon person larger — or keeping them small?"
   },
   "Moon-Saturn": {
-   "core": "Need run through duty: the binding contact. What descends from the Saturn person is constancy; what ascends from the Moon person is whether constancy feels like shelter or like a cell.",
+   "core": "Need run through duty: the binding contact. The Saturn person brings constancy; the Moon person shows whether it feels like shelter or like a cell.",
    "conj": "Fused, deep loyalty, with weight — the Moon person held, and sometimes held back.",
    "soft": "Flowing, security and dependability; the Saturn person is something to lean on.",
    "hard": "In friction, coolness exactly where warmth is needed — the Moon person feels judged, the Saturn person burdened. Very durable, if worked.",
@@ -180,7 +180,7 @@
    "ask": "What do you each treasure that the other has never asked about?"
   },
   "Venus-Mars": {
-   "core": "Affection run through desire: the classic contact of attraction. What descends is wanting; what ascends is being wanted well.",
+   "core": "Affection run through desire: the classic contact of attraction. One wants; the other learns to be wanted well.",
    "conj": "Fused, strong romantic and physical chemistry.",
    "soft": "Flowing, an attraction that is easy, warm and lasting.",
    "hard": "In friction, chemistry with an edge — desire and irritation in equal measure.",
@@ -249,7 +249,7 @@
  },
  "BOND": {
   "命": {
-   "high": "you recognise each other as kin: the same mansion, the same engine. Together you can do what neither could alone, because you never have to explain yourselves.",
+   "high": "you recognise each other as kin: the same lunar mansion, the same way of working. Together you can do what neither could alone, because you never have to explain yourselves.",
    "low": "you mirror each other's faults as exactly as your gifts, and two people with the same blind spot can walk off the same cliff together.",
    "weave": "Name your shared weakness out loud and give each other permission to stop it when one of you starts down that road."
   },

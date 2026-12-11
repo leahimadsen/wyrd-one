@@ -2,11 +2,11 @@
 the order to walk it, and how to walk the Dharma Design that is cast from it. It follows the thread
 from Rashi to Dharma (wyrd/vargas.py) and comes before the Dharma Gates (wyrd/dharma.py).
 
-  the root        the rising lord in the Navamsha: how you yourself ripen
+  the root        the rising lord in the Navamsha: how you yourself mature
   the frame       the Navamsha's own rising and its lord
-  the soul        the karakamsa, who travels with it in the fruit, and the twelfth from it
+  the soul        the karakamsa, who travels with it in the Navamsha, and the twelfth from it
   the anchors     vargottama planets, and planets in a pushkara (nourishing) navamsha
-  pays late       planets that climb the ladder of dignity from tree to fruit
+  pays late       planets that climb the ladder of dignity from birth chart to Navamsha
   asks for work   planets that step down it
   three rooms     the 7th, 9th and 10th houses of the Navamsha
   the design      Birth Design and Dharma Design as two ways of walking: type, authority, centres
@@ -38,7 +38,7 @@ def pushkara(lon):
 
 
 def move(b, C):
-    """How a planet goes from tree to fruit: rises, falls, holds (same sign), level, or node (no dignity)."""
+    """How a planet goes from birth chart to Navamsha: rises, falls, holds (same sign), level, or node (no dignity)."""
     s1, s9 = VG.sign(C["sid"][b], 1), VG.sign(C["sid"][b], 9)
     if s1 == s9: return "holds"
     if b not in VG.EXALT: return "node"
@@ -66,7 +66,7 @@ def body(C, dasha, asks=None):
     a9 = VG.sign(C["ascS"], 9)                       # with no birth time ascS is the Sun, so this is the Sun's navamsha
     s9 = {b: VG.sign(sid[b], 9) for b in BODIES}
     s1 = {b: VG.sign(sid[b], 1) for b in BODIES}
-    h9 = lambda s: (s - a9) % 12 + 1                  # a house of the fruit, from the Navamsha's rising
+    h9 = lambda s: (s - a9) % 12 + 1                  # a Navamsha house, from the Navamsha's rising
     h1 = lambda s: (s - a1) % 12 + 1
     life9 = lambda h: W["HOUSE9"][h - 1]
     lab = lambda bs: ", ".join(f"{GLYPH[b]} {b}" for b in bs)
@@ -90,7 +90,7 @@ def body(C, dasha, asks=None):
     # 2 · the frame: the Navamsha's own rising (not knowable without a birth time)
     if not unknown:
         l9 = LORD[a9]
-        txt = fill(S["frame"]["text"], sign=SIGNS[a9], frame="Everything in you ripens toward " + re.sub(r"^it ripens into ", "", VG.W["FRUIT"][a9]),
+        txt = fill(S["frame"]["text"], sign=SIGNS[a9], frame="Everything in you grows toward " + re.sub(r"^it grows into ", "", VG.W["FRUIT"][a9]),
                    glyph=GLYPH[l9], lord=l9, h9=ordinal(h9(s9[l9])), life9=life9(h9(s9[l9])), h1=ordinal(h1(s1[l9])),
                    life1=VG.HOUSE_LIFE[h1(s1[l9]) - 1])
         n += 1
@@ -127,7 +127,7 @@ def body(C, dasha, asks=None):
         n += 1
         out.append(step(key, n, f'<p>{"; ".join(ladder(b) for b in bs)}.</p>' if bs else f'<p>{S[key]["none"]}</p>'))
 
-    # 7 · three rooms of the fruit
+    # 7 · three areas of life
     rooms = []
     for h in (7, 9, 10):
         sg = (a9 + h - 1) % 12; lo = LORD[sg]; occ = [b for b in BODIES if s9[b] == sg]
@@ -142,7 +142,7 @@ def body(C, dasha, asks=None):
     DP = (C.get("dharma") or {}).get("personality", {})
     gname = lambda g: REG.get(str(g), {}).get("t", "")
     born = C["jd"]
-    def h9text(b): return f", in the {ordinal(h9(s9[b]))} house of the fruit ({life9(h9(s9[b]))})"
+    def h9text(b): return f", in the {ordinal(h9(s9[b]))} Navamsha house ({life9(h9(s9[b]))})"
     gate_of = lambda b: f'{DP[b]["gate"]}.{DP[b]["line"]} {gname(DP[b]["gate"])}' if b in DP else ""
     rows = []
     for m in dasha["maha"]:
@@ -224,7 +224,7 @@ def pattern_map(C, dasha):
         N_.append(node(X[2], y, f"Gate {g['gate']}.{g['line']}", _cut(REG.get(str(g["gate"]), {}).get("t", ""), 24), cls))
     for s in groups:
         who = [b for b in rows if s9[b] == s]
-        sub = (f"{ordinal((s - a9) % 12 + 1)} of the fruit · " if not unknown else "") + " ".join(GLYPH[b] for b in who)
+        sub = (f"{ordinal((s - a9) % 12 + 1)} Navamsha house · " if not unknown else "") + " ".join(GLYPH[b] for b in who)
         N_.append(node(X[1], gy[s], SIGNS[s], sub, "multi" if len(who) > 1 else ""))
     for k in cents:
         d = k in DB["defined"]
@@ -287,7 +287,7 @@ def ripening(C):
     rows = []
     for b in BODIES:
         s1, s9 = VG.sign(sid[b], 1), VG.sign(sid[b], 9)
-        fruit = (f"stays in {SIGNS[s9]} and deepens into " if s1 == s9 else f"ripens in {SIGNS[s9]}, into ") + re.sub(r"^it ripens into ", "", V["FRUIT"][s9])
+        fruit = (f"stays in {SIGNS[s9]} and deepens into " if s1 == s9 else f"matures in {SIGNS[s9]}, into ") + re.sub(r"^it grows into ", "", V["FRUIT"][s9])
         rows.append("<li>" + fill(V["RIPEN"], glyph=GLYPH[b], planet=b, matter=V["PLANET"][b], s1=SIGNS[s1], fruit=fruit) + "</li>")
     eg = next((b for b in BODIES if move(b, C) == "falls" and VG.dignity_in(b, VG.sign(sid[b], 9), C) != "debilitated"), None)
     ladder = f'<p>{V["LADDER"]}</p>'

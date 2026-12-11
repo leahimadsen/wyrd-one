@@ -3,11 +3,11 @@
   "TITLE": "Fusing the Two Designs",
   "SUB": "your Birth Design and Dharma Design as one body, at full potential",
   "INTRO": [
-    "Your Birth Design is how you are built: the energy you run on, the way you are meant to engage, the way you are meant to decide. Your Dharma Design, cast from the Navamsha, is what that build is for: the shape your life grows into as it ripens. Neither replaces the other. Your full potential is not the Dharma Design instead of the Birth Design. It is both at once, as one body.",
+    "Your Birth Design is how you are built: the energy you run on, the way you are meant to engage, the way you are meant to decide. Your Dharma Design, cast from the Navamsha, is what that build is for: the shape your life grows into as it matures. Neither replaces the other. Your full potential is not the Dharma Design instead of the Birth Design. It is both at once, as one body.",
     "Human Design gives a precise way to see this. Every gate you carry in either design is real in you; the birth gates run from the start, and the dharma gates wake as you walk in them (section {SEC:The Dharma Gates}). Lay both sets of gates on one bodygraph and some channels close that neither design closes alone, centres become defined that were open, and sometimes your type and your authority change. That single bodygraph is your fused design: what you are when both are lived."
   ],
   "TABLE_H": "Three bodygraphs side by side",
-  "TABLE_INTRO": "Read the columns left to right: what you were issued, what you are ripening into, and what you are when both are lived. The fused column is not a different person. It is the same body with every current running.",
+  "TABLE_INTRO": "Read the columns left to right: what you were born with, what you are maturing into, and what you are when both are lived. The fused column is not a different person. It is the same body with every current running.",
   "ROWS": [
     "Type",
     "Strategy",
@@ -24,7 +24,7 @@
     "Dharma Design",
     "Fused"
   ],
-  "PROFILE_FUSED": "lived as {birth}, ripening toward {dharma}",
+  "PROFILE_FUSED": "lived as {birth}, maturing toward {dharma}",
   "CHANGE_H": "What fusion changes in you",
   "TYPE_SAME": "<b>Your type holds.</b> You are a {type} at birth and in the fused design. Fusion does not ask you to become something else; it asks you to be a {type} more completely. {how}",
   "TYPE_SHIFT": "<b>Your type changes in the fused design: {t1} → {t3}.</b> {why} This does not cancel your birth strategy. In daily life you still engage as a {t1}. In the matters your dharma completes, you will find yourself able to work as a {t3}, and that is the sign that the two designs have joined.",
@@ -81,11 +81,11 @@
     "open": "Open in every design"
   },
   "CENTRE_DO": {
-    "both": "Consistent in both designs: your fixed ground. You can rely on it in any company and at any stage of life.",
-    "birth": "Consistent at birth, open in the dharma. You keep the energy; as you mature it stops being the thing you lead with and becomes something you lend, used for others more than for yourself.",
-    "dharma": "Open at birth, so for now it takes its tone from the people around you. Your Dharma Design defines it: as you wake the dharma gates here, it becomes consistent. Its gates below are where to work.",
-    "fused": "Neither design defines it alone: it becomes consistent only when your birth gates and your dharma gates run together, through the channels listed below. It is the clearest functional mark of fusion in your chart.",
-    "open": "Open in every design, so it always takes its tone from your surroundings. Use it to read people and places, and choose them with that in mind; it is not something to make consistent."
+    "both": "You can rely on it in any company and at any stage of life: it is your fixed ground.",
+    "birth": "You keep this energy all your life, but as you get older it stops being what you lead with and becomes something you lend, used more for others than for yourself.",
+    "dharma": "For now it takes its tone from the people around you. As you live the dharma gates here, it becomes consistent. Its gates below are where to work.",
+    "fused": "It becomes consistent only when your birth gates and your dharma gates run together, through the channels listed below. It is the clearest practical sign of fusion in your chart.",
+    "open": "It always takes its tone from your surroundings. Use it to read people and places, and choose them with that in mind; it is not something to make consistent."
   },
   "CENTRE": {
     "Head": {
@@ -126,8 +126,8 @@
   "BRIDGES_NONE": "No channel needs both designs to close: your two designs run side by side rather than locking together. Fusion for you is less about new currents and more about living each design's own currents fully, the birth ones first.",
   "PROFILE_H": "Your profile: the role you play, and the role you grow into",
   "PROFILE": "Your Birth Design profile is <b>{p1}</b>: {r1}. Your Dharma Design profile is <b>{p2}</b>: {r2}. {join}",
-  "PROFILE_SAME": "The same profile in both: the role you play is the role you ripen into. Deepen it.",
-  "PROFILE_SHIFT": "Live the first; it is how you learn and meet people. The second is how the ripened you is seen and what others come to you for. You will notice the dharma lines first in how people start to treat you.",
+  "PROFILE_SAME": "The same profile in both: the role you play is the role you grow into. Deepen it.",
+  "PROFILE_SHIFT": "Live the first; it is how you learn and meet people. The second is how the matured you is seen and what others come to you for. You will notice the dharma lines first in how people start to treat you.",
   "LINES": {
     "1": "the Investigator, who needs a solid foundation of knowledge before feeling secure",
     "2": "the Hermit, with natural gifts that come out when someone calls them out",
@@ -179,8 +179,8 @@
   "P_TIME": "Your current period is {lord}'s ({from}–{to}). {lord} carries gate {gb} ({tb}) at birth and gate {gd} ({td}) in the dharma{bridge}. Work these two gates together this period: the birth gate as what you already do, the dharma gate as what you practise.",
   "P_TIME_BRIDGE": ", and that pair is part of a bridge, so this is a period when fusion comes easily",
   "ASK": "Where in your life are your birth design and your dharma already working together, and where are you still living only one of them?",
-  "CROSS_FUSED": "the {a1} cross, ripening as the {name}",
-  "CROSS_FUSED_SAME": "the {a1} cross, ripening as the {name}",
+  "CROSS_FUSED": "the {a1} cross, maturing as the {name}",
+  "CROSS_FUSED_SAME": "the {a1} cross, maturing as the {name}",
   "ANGLE": {
     "Right Angle": {
       "what": "a personal destiny",
@@ -198,22 +198,22 @@
   "CROSS_H": "The two crosses",
   "CROSS_BIRTH": "<b>Your birth cross:</b> gates {pS}/{pE} | {dS}/{dE}, led by gate {pS} ({tS}). Your profile {p1} makes it a <b>{a1}</b> cross, {w1}. {t1}",
   "CROSS_SAME": "The angle holds from birth to dharma: the way your purpose works stays the same as it matures; only its subject (the four gates) deepens.",
-  "CROSS_SHIFT": "The angle changes, {a1} → {a2}. You live your birth cross as {w1}; as your life ripens, its purpose comes to work as {w2}. Section {SEC:Fusing the Two Designs} shows how the two are lived together.",
+  "CROSS_SHIFT": "The angle changes, {a1} → {a2}. You live your birth cross as {w1}; as your life matures, its purpose comes to work as {w2}. Section {SEC:Fusing the Two Designs} shows how the two are lived together.",
   "DHARMA_ANGLE": {
     "Dharma Right Angle": {
-      "what": "a purpose that ripens forward",
+      "what": "a purpose that matures forward",
       "rule": "Your dharma Sun stands {n} gates ahead of your birth Sun on the gate wheel, in the direction the Sun travels.",
-      "text": "A Dharma Right Angle cross ripens forward. The fruit lies further along the road you are already on: you reach your dharma by continuing your own process, past where it is comfortable, rather than by turning toward anything new. Your maturity is self-made; other people witness it more than they cause it. In practice: when you are stuck, go further into what you already do, not sideways."
+      "text": "A Dharma Right Angle cross matures forward. What you are reaching for lies further along the road you are already on: you reach your dharma by continuing your own process, past where it is comfortable, rather than by turning toward anything new. Your maturity is self-made; other people witness it more than they cause it. In practice: when you are stuck, go further into what you already do, not sideways."
     },
     "Dharma Left Angle": {
-      "what": "a purpose that ripens by returning",
+      "what": "a purpose that matures by returning",
       "rule": "Your dharma Sun stands {n} gates behind your birth Sun on the gate wheel: a place the Sun has already passed.",
-      "text": "A Dharma Left Angle cross ripens by returning. The fruit lies on ground the wheel has already crossed: you reach your dharma by going back for something, through the people who carry it, through teachers, family, partners and the ones who came before you. Your maturity is made in company; encounters are not interruptions to it, they are how it happens. In practice: when you are stuck, look for the person, or the old thread, you have not yet gone back to."
+      "text": "A Dharma Left Angle cross matures by returning. What you are reaching for lies on ground you have already crossed: you reach your dharma by going back for something, through the people who carry it, through teachers, family, partners and the ones who came before you. Your maturity is made in company; encounters are not interruptions to it, they are how it happens. In practice: when you are stuck, look for the person, or the old thread, you have not yet gone back to."
     },
     "Dharma Juxtaposition": {
-      "what": "a purpose that ripens in place",
+      "what": "a purpose that matures in place",
       "rule": "Your dharma Sun falls on {where}: the same axis your life was born on.",
-      "text": "A Dharma Juxtaposition cross ripens in place. The fruit grows on the very axis you were born on, so the dharma does not lead you anywhere else: it asks you to live the same theme more and more completely. It is narrow, fixed and unusually strong. In practice: when you are stuck, do not look for a new direction; return to the oldest one."
+      "text": "A Dharma Juxtaposition cross matures in place. It grows on the very axis you were born on, so the dharma does not lead you anywhere else: it asks you to live the same theme more and more completely. It is narrow, fixed and unusually strong. In practice: when you are stuck, do not look for a new direction; return to the oldest one."
     }
   },
   "DHARMA_WHERE": {
@@ -224,11 +224,11 @@
   "CROSS_DHARMA2": "<b>Your dharma cross: the {name}</b>, gates {pS}/{pE} | {dS}/{dE}. {rule} That makes it {w2}. {t2}",
   "CROSS_TOGETHER": "Read together: your birth cross is {w1}, and your dharma cross is {w2}. Section {SEC:Fusing the Two Designs} shows how both run at once.",
   "CENTRE_SHORT": {
-    "both": "Consistent in both designs: fixed ground, as above.",
-    "birth": "Consistent at birth, open in the dharma: an energy you come to lend, as above.",
-    "dharma": "Open at birth, defined in the dharma: it becomes consistent as you wake its gates.",
+    "both": "Fixed ground, as above.",
+    "birth": "An energy you come to lend, as above.",
+    "dharma": "It becomes consistent as you live its gates.",
     "fused": "Consistent only when both designs run together, as above.",
-    "open": "Open in every design: read your surroundings through it, as above."
+    "open": "Read your surroundings through it, as above."
   },
   "CROSS_OWN": "<b>The {name}.</b> {text}"
 }

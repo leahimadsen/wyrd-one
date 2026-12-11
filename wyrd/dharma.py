@@ -160,7 +160,7 @@ def _gate(g, cs, have_n, have_d, C, dasha, activation, repair, already):
 
 def _passage(g, R, repair, already):
     """The gate's own passage from the register, read for the Dharma: its engine is the work, its light gift what
-    ripens, its dark gift the shadow it matures through, its distortion what the maturing clears. A gate the reading
+    shows it at its best, its dark gift its tougher side, its distortion what goes wrong and what helps. A gate the reading
     has already read in full points back there; its practice, other half and time follow in _gate()."""
     if not R: return ""
     where = already.get(g)

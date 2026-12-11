@@ -233,7 +233,7 @@ def nakshatra(base, s):
 
 <h2>What it's about</h2>
 <p>{e(g[6])}</p>
-<p>Its power (shakti) is <b>{e(g[1])}</b>, {e(g[2])}. What comes down through it is {e(g[3])}; what rises from it is {e(g[4])}; and the fruit it bears is {e(g[5])}.</p>
+<p>Its power (shakti) is <b>{e(g[1])}</b>, {e(g[2])}. In the old texts its two working parts are {e(g[3])} and {e(g[4])}, and together they bring about {e(g[5])}.</p>
 
 <h2>What it's good for</h2>
 <p>{e(d[12])}</p>
@@ -241,8 +241,8 @@ def nakshatra(base, s):
 
 <h2>Where it goes wrong</h2>
 <p>{e(d[13])}</p>
-<p><b>The dark gift</b> (a choice, made knowing): {e(g[8])}</p>
-<p><b>The distortion</b> (unconscious): {e(g[9])}</p>
+<p><b>Its tougher side</b> (a choice, made knowingly): {e(g[8])}</p>
+<p><b>When it goes wrong</b> (without your noticing): {e(g[9])}</p>
 
 <h2>What it rules, and what rules it</h2>
 <dl class="facts">
@@ -471,9 +471,9 @@ def dharma_gate(base, g):
 <h1>Gate {g} of dharma: {e(name)}</h1>
 <p class="lede">{e(r["t"])}</p>
 <p>{e(L["DHARMA_GATE"])}</p>
-<h2>The engine</h2><p>{e(first(r.get("e"), 2))}</p>
-<h2>What ripens</h2><p>{e(first(r.get("l")))}</p>
-<h2>The shadow it matures through</h2><p>{e(first(r.get("d")))}</p>
+<h2>What it is</h2><p>{e(first(r.get("e"), 2))}</p>
+<h2>At its best</h2><p>{e(first(r.get("l")))}</p>
+<h2>Its tougher side</h2><p>{e(first(r.get("d")))}</p>
 <p class="muted">The full passage for this gate, with how it breaks and how it is repaired, is in the paid reading when the gate is in your Dharma Design.</p>
 <h2>A question to carry</h2><p><i>{e(first(r.get("a")))}</i></p>
 {_dharma_wake(g)}

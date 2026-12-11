@@ -1,20 +1,20 @@
 {
  "_note": "DRAFT for The Völva to edit. The divisional charts and the thread from Rashi to Dharma. The free chart (static/vargas.js) and the paid reading (wyrd/vargas.py) both read from this file. {braces} are filled in for each chart; keep them.",
- "VIEW_INTRO": "The Rashi is the life as issued. Jyotish cuts every sign again, into two, three, four, up to sixty parts, and gives each part a sign of its own. Each cut is a separate body of the same moment: the dharma body, the public body, the ancestral body. Read a division for its one part of life, and always beside the Rashi. The divisions refine the life as issued; they never overrule it.",
+ "VIEW_INTRO": "The Rashi is the life you were born with. Jyotish cuts every sign again, into two, three, four, up to sixty parts, and gives each part a sign of its own. Each cut is a separate body of the same moment: the dharma body, the public body, the ancestral body. Read a division for its one part of life, and always beside the Rashi. The divisions refine the life you were born with; they never overrule it.",
  "VIEW_TIME": "The finer the cut, the more the birth time matters: the Ascendant crosses a sixtieth of a sign in a few minutes.",
  "VIEW_UNKNOWN": "Without a birth time there is no Ascendant in any of these bodies, and the Moon's may be off: she travels about 13° in a day.",
  "CYCLICAL": "Parashara gives no rule for this body, so its parts are counted straight round the zodiac. Read it lightly.",
  "KEPT": "Same sign as in your Rashi: {list}. What these are at birth, they stay in this body.",
- "KEPT_D9": "Vargottama, the same sign in the tree and the fruit: {list}.",
+ "KEPT_D9": "Vargottama, the same sign in the birth chart and the Navamsha: {list}.",
  "KEPT_NONE": "No planet keeps its Rashi sign in this body.",
  "STRONG": "Strong in this body, exalted or at home: {list}.",
  "STRONG_NONE": "No planet is exalted or at home in this body.",
  "KEY": "Bright glyphs are exalted, dim ones fallen.",
  "VARGAS": {
   "1": {
-   "domain": "The body and the life as issued",
+   "domain": "The body and the life you were born with",
    "read": "Everything else is cut from this. The Rashi is the chart you were handed whole: the signs as the sky held them, the houses as the horizon cut them. Every division divides this one, and none of them overrules it.",
-   "ask": "What were you issued, before you made anything of it?"
+   "ask": "What were you born with, before you made anything of it?"
   },
   "2": {
    "domain": "Wealth; what is kept",
@@ -52,9 +52,9 @@
    "ask": "What did you inherit that you did not sign for?"
   },
   "9": {
-   "domain": "The dharma body — marriage, maturity, the fruit",
-   "read": "Nine parts, and after the Rashi the body that matters most. The Rashi is the tree; the Navamsha is the fruit. It shows what each planet becomes once the life has worked on it, who you marry and why, and what you are by the end. Your Dharma Design is cast from these exact positions.",
-   "ask": "What are you ripening into, and are you letting it?"
+   "domain": "The dharma body — marriage, maturity and later life",
+   "read": "Nine parts, and after the Rashi the body that matters most. The Rashi is your birth chart as it stands; the Navamsha shows what it grows into. It shows what each planet becomes once the life has worked on it, who you marry and why, and what you are by the end. Your Dharma Design is cast from these exact positions.",
+   "ask": "What are you maturing into, and are you letting it?"
   },
   "10": {
    "domain": "The public body — career, contribution",
@@ -112,9 +112,9 @@
    "ask": "What did you bring with you that no one gave you here?"
   }
  },
- "THREAD_INTRO": "The Rashi is the life as issued, in the stars as they stand: the tree. Multiply every position by nine and you have the Navamsha: the fruit. Your Dharma Design is cast from exactly those nine-fold positions, laid on the gate wheel. So one thread runs from the life you were handed to the body you are growing into:",
- "THREAD_CHAIN": "a planet in your Rashi → the sign it ripens in → the gate that ripening lights in your Dharma Design → the centre that gate feeds.",
- "THREAD_NOTE": "The birth-moment planets. The design side of your Dharma Design runs the same thread from the design moment, about three months before birth. ↑ climbs the ladder of dignity in the fruit; ↓ steps down it, which is not the same as debilitation.",
+ "THREAD_INTRO": "The Rashi is the life you were born with, in the stars as they stand. Multiply every position by nine and you have the Navamsha, which shows what each planet grows into. Your Dharma Design is cast from exactly those nine-fold positions, laid on the gate wheel. So one thread runs from the life you were handed to the body you are growing into:",
+ "THREAD_CHAIN": "a planet in your Rashi → the sign it matures in → the gate that maturing lights in your Dharma Design → the centre that gate feeds.",
+ "THREAD_NOTE": "The birth-moment planets. The design side of your Dharma Design runs the same thread from the design moment, about three months before birth. ↑ climbs the ladder of dignity in the Navamsha; ↓ steps down it, which is not the same as debilitation.",
  "LADDER_H": "Why a planet can step down without being debilitated",
  "LADDER": "Dignity is a ladder, not a switch. Every sign is some planet's house, and a planet stands differently in each: at its height in its sign of exaltation, master of the house in its own sign, embraced in a great friend's, welcome in a friend's, a guest in a neutral's, on guard in an enemy's, besieged in a great enemy's, and at its lowest in its sign of debilitation. Who is a friend is Parashara's compound friendship: the natural friendships between the planets, joined with the temporary ones of your own chart, where a planet two, three, four, ten, eleven or twelve signs from another is its temporary friend and the rest its temporary enemies. Two friendships make a great friend, two enmities a great enemy, and one of each a neutral. The Navamsha moves every planet into a new sign, so it can lower a planet's standing a step or two without bringing it near the bottom. ↓ means a step down this ladder and ↑ a step up; only the sign of debilitation is debilitation.",
  "LADDER_EG": "Your {glyph} {planet} stands in {s1} in the Rashi, {p1}. In the Navamsha it stands in {s9}, {p9}. That is {steps} down the ladder, not a debilitation.",
@@ -150,30 +150,30 @@
   "Ketu": "what you already know, and are letting go"
  },
  "FRUIT": [
-  "it ripens into initiative: first in, unafraid, leading by moving.",
-  "it ripens into steadiness: building something that lasts, and keeping it.",
-  "it ripens into exchange: talking, teaching, connecting, in two directions at once.",
-  "it ripens into care: holding others, and making home wherever it goes.",
-  "it ripens into radiance: at the centre, giving warmth and answering for it.",
-  "it ripens into skill: precise, useful, quietly mending what it touches.",
-  "it ripens into balance: weighing, partnering, making things fair.",
-  "it ripens into depth: going where others will not, changed and changing.",
-  "it ripens into meaning: teaching, travelling, keeping faith.",
-  "it ripens into structure: carrying weight, building the frame others lean on.",
-  "it ripens into the many: inventive, a little apart, serving the collective.",
-  "it ripens into surrender: edges dissolving, compassionate, devotional, wide."
+  "it grows into initiative: first in, unafraid, leading by moving.",
+  "it grows into steadiness: building something that lasts, and keeping it.",
+  "it grows into exchange: talking, teaching, connecting, in two directions at once.",
+  "it grows into care: holding others, and making home wherever it goes.",
+  "it grows into radiance: at the centre, giving warmth and answering for it.",
+  "it grows into skill: precise, useful, quietly mending what it touches.",
+  "it grows into balance: weighing, partnering, making things fair.",
+  "it grows into depth: going where others will not, changed and changing.",
+  "it grows into meaning: teaching, travelling, keeping faith.",
+  "it grows into structure: carrying weight, building the frame others lean on.",
+  "it grows into the many: inventive, a little apart, serving the collective.",
+  "it grows into surrender: edges dissolving, compassionate, devotional, wide."
  ],
- "RIPEN_H": "How each planet ripens",
- "RIPEN": "{glyph} <b>{planet}</b>, {matter}: issued in {s1}, {fruit}",
- "INTERLOCK_H": "How the tree and the fruit interlock",
- "VARGOTTAMA": "<b>Holding steady (vargottama):</b> {list}. The same sign in the tree and in the fruit. What these planets are at birth is what they become: they do not change, they deepen. The gates they light in your Dharma Design are fed by one sign twice over, and that repetition is load-bearing.",
- "VARGOTTAMA_NONE": "<b>No planet holds its sign</b> from tree to fruit. Everything in you ripens into something it did not start as: your life is a translation, not a deepening.",
- "RISE": "<b>Ripening upward:</b> {list}. Ordinary or hard-won in the life, these mature into strength. Their best years are not their first.",
- "FALL": "<b>Ripening slowly:</b> {list}. Strong in the life, these take their time to fruit. What came easily early asks for work later; the fruit is there, but it is not free.",
- "KARAKAMSA": "<b>The soul's direction (karakamsa):</b> your Soul-Planet, {glyph} {planet}, ripens in <b>{sign}</b>. {wish}",
- "NAV_RISING": "<b>The fruit's own rising:</b> your Navamsha rises in <b>{sign}</b>. Its lord, {glyph} {lord}, stands in your Rashi's {house} house: {life}. That is where the ripening is worked out, in the life as it is lived.",
- "ELEMENT_HOLD": "<b>The element holds:</b> {el} leads in the tree and in the fruit. The life and its ripening speak one language. <small>({counts})</small>",
- "ELEMENT_SHIFT": "<b>The element turns:</b> the tree is {e1}, the fruit is {e9}. You live in one element and ripen into another; expect the second half of life to feel different underfoot. <small>({counts})</small>",
+ "RIPEN_H": "How each planet matures",
+ "RIPEN": "{glyph} <b>{planet}</b>, {matter}: born in {s1}, {fruit}",
+ "INTERLOCK_H": "How the birth chart and the Navamsha fit together",
+ "VARGOTTAMA": "<b>Holding steady (vargottama):</b> {list}. The same sign in the birth chart and in the Navamsha. What these planets are at birth is what they become: they do not change, they deepen. The gates they light in your Dharma Design are fed by one sign twice over, and that repetition is load-bearing.",
+ "VARGOTTAMA_NONE": "<b>No planet holds its sign</b> from birth chart to Navamsha. Everything in you grows into something it did not start as: your life is a translation, not a deepening.",
+ "RISE": "<b>Maturing upward:</b> {list}. Ordinary or hard-won in the life, these mature into strength. Their best years are not their first.",
+ "FALL": "<b>Maturing slowly:</b> {list}. Strong in the life, these take their time to pay off. What came easily early asks for work later; the reward is there, but it is not free.",
+ "KARAKAMSA": "<b>The soul's direction (karakamsa):</b> your Soul-Planet, {glyph} {planet}, is in <b>{sign}</b> in the Navamsha. {wish}",
+ "NAV_RISING": "<b>The Navamsha's rising sign:</b> your Navamsha rises in <b>{sign}</b>. Its lord, {glyph} {lord}, stands in your Rashi's {house} house: {life}. That is where the maturing is worked out, in the life as it is lived.",
+ "ELEMENT_HOLD": "<b>The element holds:</b> {el} leads in the birth chart and in the Navamsha. The life and its maturing speak one language. <small>({counts})</small>",
+ "ELEMENT_SHIFT": "<b>The element turns:</b> the birth chart is {e1}, the Navamsha is {e9}. You live in one element and grow into another; expect the second half of life to feel different underfoot. <small>({counts})</small>",
  "CULMINATE_H": "Where it comes to rest in the body",
  "CULMINATE": "Your Dharma Design defines {n} {centres}. Each is fed by planets whose Navamsha gates close a live channel there; “design” planets come from the design moment, read the same way. This is where the thread comes to rest.",
  "CULMINATE_NONE": "Your Dharma Design closes no channel. Its currents run through single gates, each one open-ended, met by other people and by the sky.",

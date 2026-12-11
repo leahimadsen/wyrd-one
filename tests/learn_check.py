@@ -21,7 +21,7 @@ check("every page has every section", all(all(h in p[2] for h in SECTIONS) for p
 check("no blank left unfilled", not any(re.search(r"\{[a-z_\[\]0-9\"']+\}", t) for t in text.values()))
 check("each page reads at length, not just placements", all(len(t.split()) > 450 for t in text.values()))
 check("the four padas, each with its navamsa sign and aim", all(p[2].count("<tr><td>") == 4 for p in pages.values()))
-check("the dark gift and the distortion are told apart", all("a choice, made knowing" in t and "(unconscious)" in t for t in text.values()))
+check("the dark gift and the distortion are told apart", all("a choice, made knowingly" in t and "(without your noticing)" in t for t in text.values()))
 gates = [g for p in pages.values() for g in re.findall(r'href="/learn/gates/(\d+)"', p[2])]
 check("every gate of the wheel is linked from the mansion it falls in", set(map(int, gates)) == set(P.GATES))
 idx = P.learn_index("https://example")[2]

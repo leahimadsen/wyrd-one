@@ -194,7 +194,7 @@ def sign_page(base, s):
     sun_list = f'<ul class="z-people">{"".join(_person(p, "sun") for p in suns)}</ul>' if suns else ""
     moon_list = (f'<h3>With the Moon in {e(name)}</h3><p class="muted">{e(Z["TEACH"]["MOON_NOTE"])}</p>'
                  f'<ul class="z-people">{"".join(_person(p, "moon") for p in moons)}</ul>') if moons else ""
-    fruit = VG["FRUIT"][i].replace("it ripens into", "ripens into", 1)
+    fruit = VG["FRUIT"][i].replace("it grows into", "grows into", 1)
     costume = ST["COSTUME"][name]
 
     body = f"""<p class="crumbs"><a href="/learn">Learn</a> › <a href="/learn/signs">The zodiac</a></p>

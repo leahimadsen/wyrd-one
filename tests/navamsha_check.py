@@ -17,8 +17,8 @@ def check(name, ok):
     bad += not ok
 
 W = NAV.W
-check("twelve houses of the fruit, twelve releases", len(W["HOUSE9"]) == len(W["HOUSE9_SHORT"]) == len(W["RELEASE"]) == 12)
-check("every way a planet can go from tree to fruit has its words", set(W["MOVE"]) == set(W["MOVE_SHORT"]) == {"rises", "falls", "holds", "level", "node"})
+check("twelve Navamsha houses, twelve releases", len(W["HOUSE9"]) == len(W["HOUSE9_SHORT"]) == len(W["RELEASE"]) == 12)
+check("every way a planet can go from birth chart to Navamsha has its words", set(W["MOVE"]) == set(W["MOVE_SHORT"]) == {"rises", "falls", "holds", "level", "node"})
 # the pushkara navamshas all fall in the signs of the natural benefics (Venus, the Moon, Mercury, Jupiter), two in each element
 push = {s for v in NAV.PUSHKARA.values() for s in v}
 check("pushkara navamshas only in Taurus, Cancer, Virgo, Libra, Sagittarius and Pisces", push == {1, 3, 5, 6, 8, 11})
@@ -42,9 +42,9 @@ for i in range(6):
     tag = f"chart {i + 1}{' (time unknown)' if unknown else ''}"
     steps = re.findall(r'<div class="rd-sn">Step (\d+)</div>', html)
     check(f"{tag}: the steps run in order, {7 if unknown else 8} of them", steps == [str(k) for k in range(1, (7 if unknown else 8) + 1)])
-    check(f"{tag}: no rising of the fruit without a birth time", ("The fruit's own frame" in html) != unknown)
+    check(f"{tag}: no Navamsha rising sign without a birth time", ("The Navamsha's rising sign" in html) != unknown)
     check(f"{tag}: nothing left unfilled", not re.search(r"\{\w+\}", txt) and not re.search(r"\bNone\b", txt))
-    check(f"{tag}: the Soul-Planet's own karakamsa", f'ripens in <b>{E.SIGNS[VG.sign(C["sid"][C["karaka"]["Atmakaraka"]], 9)]}</b>' in html)
+    check(f"{tag}: the Soul-Planet's own karakamsa", f'is in <b>{E.SIGNS[VG.sign(C["sid"][C["karaka"]["Atmakaraka"]], 9)]}</b> in the Navamsha' in html)
     ages = [int(a) for a in re.findall(r"<td>(\d+)–\d+</td><td>\w+ → ", html)]
     check(f"{tag}: the timeline stops at a long life", ages and max(ages) <= NAV.LONG_LIFE)
     check(f"{tag}: the period running now is read", "Now: " in txt and dasha["cur"]["lord"] in txt.split("Now: ")[1][:40])
