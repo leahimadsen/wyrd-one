@@ -3,7 +3,7 @@
     DATA_DIR=... python tests/members_check.py
 
 Nothing here talks to Stripe or sends email."""
-import json, os, sys, time, types
+import json, os, re, sys, time, types
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import config
 from wyrd import accounts, billing, jobs, mailer, pages, weather, engine, stripe_api
@@ -76,7 +76,11 @@ check("owner summary sent", any(m["to"] == "owner@x.co" for m in mailer.OUTBOX))
 
 # ---- pages for search ----
 sm = pages.sitemap("https://example")
-check("sitemap lists every learning page, the numbers too", sm.count("<url>") == 7 + 64 + 27 + 12 + 1 + 24 + 1 + 1 + 64)
+check("sitemap lists every learning page, the numbers too",
+      all(f"/learn/gates/{g}<" in sm and f"/learn/dharma/gates/{g}<" in sm for g in range(1, 65))
+      and sm.count("/learn/nakshatras/") == 27 and sm.count("/learn/signs/") == 12 and sm.count("/learn/runes/") == 24
+      and all(f"example{u}<" in sm for u in ("/", "/reports", "/membership", "/sample", "/learn", "/learn/numbers", "/learn/dharma", "/learn/runes"))
+      and sm.count("<url>") == len(set(re.findall(r"<loc>([^<]*)</loc>", sm))))
 t, d, body, ld = pages.reports("https://example", 4400, 3520)
 check("readings page says astrology and the price", "Astrology" in t and '"price": "44.00"' in ld)
 
