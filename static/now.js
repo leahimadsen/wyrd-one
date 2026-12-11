@@ -10,7 +10,7 @@
    The daily positions come from /api/calendar ("track"); today is the chart's own transits.
    Data only, like the rest of the free side. */
 (() => {
-const { GLYPH, HOUSES, GATE_TITLE, NAKSHATRA, norm, nakIndex, houseOf } = Wyrd.helpers;
+const { GLYPH, HOUSES, GATE_NAME, NAKSHATRA, norm, nakIndex, houseOf } = Wyrd.helpers;
 const { esc } = WyrdCommon;
 const g = (k, l) => Wyrd.gloss(k, l);
 
@@ -194,7 +194,7 @@ function moonPhase(rows){
 function lineOf(r){
   const h = HOUSES[r.house - 1];
   const bits = [`${SIGNS[Math.floor(norm(r.sid) / 30)]}, in your ${ORD(r.house)} house <span class="sw" style="background:${h.hex}"></span>${h.color.toLowerCase()}: ${h.phase.charAt(0).toLowerCase() + h.phase.slice(1)}`];
-  bits.push(`gate ${r.gate}.${r.line}, ${GATE_TITLE[r.gate] || ""}` + (r.carried.length ? `, a gate you carry in your ${r.carried.slice(0, 3).join(", ")}` : ""));
+  bits.push(`gate ${r.gate}.${r.line}, ${GATE_NAME[r.gate] || ""}` + (r.carried.length ? `, a gate you carry in your ${r.carried.slice(0, 3).join(", ")}` : ""));
   if (r.on.length) bits.push("sitting on your birth " + r.on.map(o => `${o.point} (${o.orb.toFixed(1)}°)`).join(" and "));
   if (r.inMoonMansion) bits.push("crossing your Moon's mansion");
   return bits.join("; ") + ".";

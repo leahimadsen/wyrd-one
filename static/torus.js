@@ -157,9 +157,9 @@ function mount(host, C, opts = {}){
       const u = norm(lon - cusp) / 360 * TAU, v = vOf(k * PER + PER / 2);
       const n = rot(Math.cos(v) * Math.cos(u), Math.cos(v) * Math.sin(u), Math.sin(v)); if (n[2] < .1) return;
       const p = proj(point(u, v, .004)), a = vis * Math.min(1, (n[2] - .1) * 3);
-      ctx.font = `${Math.round(fs)}px Texturina, serif`;
+      ctx.font = `${Math.round(fs)}px 'Space Grotesk', sans-serif`;
       if (rgb){                                    // a sign's glyph, in its house's colour, lit like neon
-        ctx.font = `bold ${Math.round(fs * 1.25)}px Texturina, serif`;
+        ctx.font = `bold ${Math.round(fs * 1.25)}px 'Space Grotesk', sans-serif`;
         ctx.shadowColor = `rgba(${rgb.join(",")},1)`; ctx.shadowBlur = 14; ctx.fillStyle = `rgba(${glow(rgb, .45).join(",")},${a})`;
         ctx.fillText(text, p[0], p[1]); ctx.shadowBlur = 4; ctx.fillStyle = `rgba(255,255,255,${a * .55})`; ctx.fillText(text, p[0], p[1]); return;
       }
@@ -187,7 +187,7 @@ function mount(host, C, opts = {}){
       g.addColorStop(0, `rgba(255,250,235,${.9 * a})`); g.addColorStop(.35, `rgba(240,225,190,${.35 * a})`); g.addColorStop(1, "rgba(200,180,255,0)");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rad * 2.6, 0, TAU); ctx.fill();
       ctx.globalCompositeOperation = "source-over";
-      if (m.front){ ctx.fillStyle = "rgba(5,8,10,.85)"; ctx.font = `${Math.round(rad * 1.2)}px Texturina, serif`; ctx.fillText(GLYPH[m.b], x, y + 1); }
+      if (m.front){ ctx.fillStyle = "rgba(5,8,10,.85)"; ctx.font = `${Math.round(rad * 1.2)}px 'Space Grotesk', sans-serif`; ctx.fillText(GLYPH[m.b], x, y + 1); }
     }
     if (pick){ const q = quads.find(q => q.i === pick.i && q.k === pick.k); if (q){ ctx.strokeStyle = "rgba(255,226,160,.95)"; ctx.lineWidth = 2;
       ctx.shadowColor = "rgba(255,210,140,.9)"; ctx.shadowBlur = 10;

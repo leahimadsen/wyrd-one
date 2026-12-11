@@ -1058,7 +1058,7 @@ function bodyGlossary(b){
         ${st ? `<div class="gr"><dt>Feeds</dt><dd>${st.station} · ${st.world} · ${
           st.bifrost}<br><span style="font-size:11.5px;color:rgba(217,212,196,.5)">${
           st.hz.toFixed(2)} Hz · ${st.operator}</span></dd></div>` : ""}
-        ${seatNum ? `<div class="gr"><dt>Stavefall</dt><dd>number ${seatNum}</dd></div>` : ""}
+        ${seatNum ? `<div class="gr"><dt>${window.Wyrd && Wyrd.gloss ? Wyrd.gloss("stavefall", "Stavefall") : "Stavefall"}</dt><dd>number ${seatNum}</dd></div>` : ""}
         ${(isMaha || isAntar) ? `<div class="gr"><dt>Running</dt><dd style="color:var(--jade)">${
           isMaha ? "mahadasha" : ""}${isMaha && isAntar ? " and " : ""}${
           isAntar ? "antardasha" : ""} now</dd></div>` : ""}
@@ -1659,6 +1659,10 @@ let mindTab = "chart";
 
 const BODY_ORDER = ["Sun","Moon","Mercury","Venus","Mars","Jupiter","Saturn","Rahu","Ketu",
                     "Uranus","Neptune","Pluto"];
+/* every channel's own name, from lib/dharma.json (tests/gates_check.py keeps the two in step) */
+const CHANNEL_NAME = {"1-8":"the maker's mark","2-14":"the keeper of direction","3-60":"the mutation","4-63":"the questioning mind","5-15":"the rhythm of life","6-59":"the closeness","7-31":"the guiding voice","9-52":"the steady focus","10-20":"the awakened self","10-34":"the power of being yourself","10-57":"the instinct to survive well","11-56":"the storyteller","12-22":"the voice of feeling","13-33":"the keeper of stories","16-48":"the craft","17-62":"the organiser of thought","18-58":"the refiner","19-49":"the bond and its terms","20-34":"the busy hands","20-57":"the quick knowing","21-45":"the steward of resources","23-43":"the insight","24-61":"the inspired mind","25-51":"the brave heart","26-44":"the trusted guide","27-50":"the guardian","28-38":"the meaningful struggle","29-46":"the commitment","30-41":"the longing","32-54":"the ambition that lasts","34-57":"the instinctive strength","35-36":"the hunger for experience","37-40":"the community","39-55":"the emotional depth","42-53":"the full cycle","47-64":"the making of sense"};
+const channelName = (a, b) => CHANNEL_NAME[`${Math.min(a, b)}-${Math.max(a, b)}`] || "";
+const channelLabel = (a, b) => `${a}–${b}` + (channelName(a, b) ? `, ${channelName(a, b)}` : "");
 const GATE_TITLE = {"1":"The Creative","2":"The Receptive","3":"Difficulty at the Beginning","4":"Youthful Folly","5":"Waiting","6":"Conflict","7":"The Army","8":"Holding Together","9":"The Taming Power of the Small","10":"Treading","11":"Peace","12":"Standstill","13":"The Fellowship of Man","14":"Possession in Great Measure","15":"Modesty","16":"Enthusiasm","17":"Following","18":"Work on What Has Been Spoilt","19":"Approach","20":"Contemplation","21":"Biting Through","22":"Grace","23":"Splitting Apart","24":"Return","25":"Innocence","26":"The Taming Power of the Great","27":"Nourishment","28":"The Preponderance of the Great","29":"The Abysmal","30":"The Clinging Fire","31":"Influence","32":"Duration","33":"Retreat","34":"The Power of the Great","35":"Progress","36":"The Darkening of the Light","37":"The Family","38":"Opposition","39":"Obstruction","40":"Deliverance","41":"Decrease","42":"Increase","43":"Breakthrough","44":"Coming to Meet","45":"Gathering Together","46":"Pushing Upward","47":"Oppression","48":"The Well","49":"Revolution","50":"The Cauldron","51":"The Arousing","52":"Keeping Still","53":"Development","54":"The Marrying Maiden","55":"Abundance","56":"The Wanderer","57":"The Gentle","58":"The Joyous","59":"Dispersion","60":"Limitation","61":"Inner Truth","62":"The Preponderance of the Small","63":"After Completion","64":"Before Completion"};
 
 /* ---------- wiring for the kept panels (branches carried over from the console) ---------- */
@@ -1780,5 +1784,5 @@ window.Wyrd = {
   armillary: armillaryPanel, colour: colourRoom, bench: resonanceGame,
   afterColour(){ paintLab(); paintHue(hueFocus || 1); },
   sky: HighSky, sound: Sound,
-  helpers: { signOf, degIn, nakIndex, houseOf, norm, GLYPH, BODY_ORDER, NAKSHATRA, GATE_NAME, GATE_TITLE, HOUSES }
+  helpers: { signOf, degIn, nakIndex, houseOf, norm, GLYPH, BODY_ORDER, NAKSHATRA, GATE_NAME, GATE_TITLE, HOUSES, CHANNEL_NAME, channelName, channelLabel }
 };

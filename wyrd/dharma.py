@@ -19,11 +19,12 @@ from . import reading_more as MORE
 HERE = os.path.dirname(__file__)
 T = json.load(open(os.path.join(HERE, "..", "lib", "dharma.json"), encoding="utf-8"))
 REG = json.load(open(os.path.join(HERE, "..", "lib", "corpus.json"), encoding="utf-8"))["REGISTER"]
+SHORT = json.load(open(os.path.join(HERE, "..", "lib", "gate_short.json"), encoding="utf-8"))["GATES"]
 GLYPH = MORE.GLYPH
 esc = html.escape
 ORDER = ["Sun", "Earth", "Moon", "Rahu", "Ketu", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto"]
 
-title = lambda g: REG.get(str(g), {}).get("t", "")
+title = MORE.gate_name          # a gate's one name, as everywhere on the site
 centre = lambda g: RV.CENTRES[RV.CENTRE_OF[g]][0]
 key = lambda a, b: f"{min(a, b)}-{max(a, b)}"
 
@@ -107,7 +108,9 @@ def body(C, dasha, activation, repair, already=None):
         out.append(f"<p>{T['CH_BRIDGE_NONE']}</p>")
 
     # ---- gate by gate, under each centre ----
-    out.append(f'<h3 class="rd-tier">{T["GATES_TITLE"]}</h3><p>{T["GATES_INTRO"]}</p>')
+    # the key gates are read in full: those that repeat the Birth Design and those that make a bridge; the rest briefly
+    key_gates = {g for g in have_d if g in have_n} | {g for ch in bridges for g in ch if g in have_d}
+    out.append(f'<h3 class="rd-tier">{T["GATES_TITLE"]}</h3><p>{T["GATES_INTRO"]}</p><p class="rd-note">{T["BRIEF_INTRO"]}</p>')
     for ck, (cname, gates) in RV.CENTRES.items():
         mine = [g for g in sorted(have_d, key=lambda g: (g not in have_n, g)) if RV.CENTRE_OF[g] == ck]
         if not mine: continue
@@ -116,7 +119,8 @@ def body(C, dasha, activation, repair, already=None):
                   else T["CENTRE_SAME_DEF"] if dd else T["CENTRE_SAME_OPEN"])
         out.append(f'<div class="dh-centre"><h4>{cname} <small>{"defined" if dd else "open"} in the Dharma</small></h4><p>{esc(status)}</p></div>')
         for g in mine:
-            out.append(_gate(g, cd[g], have_n, have_d, C, dasha, activation, repair, already))
+            out.append(_gate(g, cd[g], have_n, have_d, C, dasha, activation, repair, already) if g in key_gates
+                       else _brief(g, cd[g], have_n, C, dasha, activation))
     out.append(f'<p class="rd-note">{T["BW"]}</p>')
     return "".join(out)
 
@@ -145,7 +149,7 @@ def _gate(g, cs, have_n, have_d, C, dasha, activation, repair, already):
     week = sun_week(g)
     do = (f"""<div class="rd-body dh-do"><h5>{T["DO"]}</h5><p>{esc(G["do"])}</p><p class="rd-how">{" ".join(lines)}</p>
           <p>{esc(T["SIGN"].format(sign=G["sign"]))}</p></div>""" if G.get("ok") else "")
-    return f"""<div class="rd-entry dh-gate"><h3>Gate {g}.{line0} · {esc(title(g))}
+    return f"""<div class="rd-entry dh-gate"><h3>Gate {g}.{line0} · {esc(title(g))}{f' <span class="rd-ich">{MORE.gate_ich(g)}</span>' if MORE.gate_ich(g) else ''}
         <span class="rd-side {'d' if design_only else 'p'}">{T["REPEATS"] if repeats else T["NEW"]}</span></h3>
       <div class="rd-hdr">{T["CARRIED"].format(who=_who(cs))}</div>
       {f'<p class="dh-lead">{lead}</p>' if (lead := MORE.once(("dh-lead", repeats), T["REPEAT_LEAD"] if repeats else T["NEW_LEAD"])) else ""}
@@ -156,6 +160,24 @@ def _gate(g, cs, have_n, have_d, C, dasha, activation, repair, already):
       <div class="dh-foot"><p>{" ".join(halves)}</p>
       {f'<div class="rd-opens {act["state"].split()[0]}">{GLYPH.get(act["lord"], "⊕")} {act["text"]}</div>' if act else ""}
       {f'<p class="rd-how">{MORE.once(("dh-sun",), *T["SUN_WEEK"]).format(when=week)}</p>' if week else ""}</div></div>"""
+
+
+def _brief(g, cs, have_n, C, dasha, activation):
+    """A gate that neither repeats the Birth Design nor bridges to it: what it is, how to wake it, and when."""
+    G = T["GATES"].get(str(g), {})
+    side0, body0, line0 = next((c for c in cs if c[0] == "personality"), cs[0])
+    design_only = all(s == "design" for s, _, _ in cs)
+    act = activation(g, line0, C, dasha)
+    if act and act["state"] == "ahead" and _age(act, C, dasha) > 90:
+        act = dict(act, text=MORE.once(("dh-late", act["lord"]), T["LATE_SHORT"], T["LATE_AGAIN"]).format(lord=act["lord"]))
+    short = SHORT.get(str(g), {})
+    return f"""<div class="rd-entry dh-gate dh-brief"><h3>Gate {g}.{line0} · {esc(title(g))}{f' <span class="rd-ich">{MORE.gate_ich(g)}</span>' if MORE.gate_ich(g) else ''}
+        <span class="rd-side {'d' if design_only else 'p'}">{T["NEW"]}</span></h3>
+      <div class="rd-hdr">{T["CARRIED"].format(who=_who(cs))}</div>
+      {f'<p class="rd-short"><b>In short:</b> {esc(short["short"])}</p>' if short.get("ok") else ""}
+      {f'<p><b>{T["DO"]}:</b> {esc(G["do"])} {esc(T["SIGN"].format(sign=G["sign"]))}</p>' if G.get("ok") else ""}
+      {f'<div class="rd-opens {act["state"].split()[0]}">{GLYPH.get(act["lord"], "⊕")} {act["text"]}</div>' if act else ""}
+      <p class="rd-how"><a href="/learn/gates/{g}">{T["BRIEF_MORE"]}</a></p></div>"""
 
 
 def _passage(g, R, repair, already):

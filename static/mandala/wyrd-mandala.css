@@ -43,8 +43,8 @@
   --wm-brass: #f2c14e; --wm-rubric: #ffcf5a; --wm-verd: #5ee6c6; --wm-pl: #8fd8ff;
   --k-z: 58%; --k-za: 50%; --k-n: 45%; --k-na: 37%; --k-p: 34%; --k-pa: 27%; --k-t: 20%; --k-ta: 13%;
   --k-d: 38%; --k-da: 46%; --k-ts: 56%; --k-tsa: 48%; --k-sel: 72%;
-  --wm-display: "Texturina", "Iowan Old Style", Palatino, Georgia, serif;
-  --wm-serif: "Texturina", "Iowan Old Style", Palatino, Georgia, serif;
+  --wm-display: "IM Fell English", "Iowan Old Style", Palatino, Georgia, serif;
+  --wm-serif: "IM Fell English", "Iowan Old Style", Palatino, Georgia, serif;
   --wm-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   --wm-size: 15.5px; }
 

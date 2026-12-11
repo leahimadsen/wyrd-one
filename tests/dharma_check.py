@@ -36,8 +36,13 @@ for i in range(6):
     MORE.reset()
     html = DH.body(C, dasha, reading.activation, reading.repair)
     have_n, have_d = RV.gates(C["natal"]), RV.gates(C["dharma"])
-    shown = [int(g) for g in re.findall(r'<div class="rd-entry dh-gate"><h3>Gate (\d+)\.', html)]
+    shown = [int(g) for g in re.findall(r'<div class="rd-entry dh-gate(?: dh-brief)?"><h3>Gate (\d+)\.', html)]
     check(f"chart {i + 1}: every dharma gate read once", sorted(shown) == sorted(have_d))
+    full_g = {int(g) for g in re.findall(r'<div class="rd-entry dh-gate"><h3>Gate (\d+)\.', html)}
+    bridge_g = {g for a, b in RV.CHANNELS if (a, b) not in RV.defines(C["natal"])[0] and (a, b) not in RV.defines(C["dharma"])[0]
+                and {a, b} <= have_n | have_d and (a in have_d or b in have_d) and (a in have_n or b in have_n) for g in (a, b) if g in have_d}
+    check(f"chart {i + 1}: in full only the gates that repeat the birth design or make a bridge; the rest briefly, with a link",
+          full_g == (have_d & have_n) | bridge_g and html.count('href="/learn/gates/') == len(shown) - len(full_g))
     check(f"chart {i + 1}: gates in body order, from the Head down",
           [list(RV.CENTRES).index(RV.CENTRE_OF[g]) for g in shown] == sorted(list(RV.CENTRES).index(RV.CENTRE_OF[g]) for g in shown))
     live_d, _ = RV.defines(C["dharma"]); live_n, _ = RV.defines(C["natal"])

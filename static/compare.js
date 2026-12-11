@@ -107,7 +107,7 @@ function pairView(A, B){
       <div class="fact"><h3>${esc(B.name)} in ${esc(A.name)}'s houses</h3><table class="mini"><tr><th>Planet</th><th>Sign</th><th>House</th></tr>${rows(B, A)}</table></div>
       <div class="fact"><h3>${esc(A.name)} in ${esc(B.name)}'s houses</h3><table class="mini"><tr><th>Planet</th><th>Sign</th><th>House</th></tr>${rows(A, B)}</table></div>
       <div class="fact"><h3>Every contact</h3><ul class="kar asp">${cs.map(c => `<li><span>${GLYPH[c.p]} ${c.p} · ${GLYPH[c.q]} ${c.q}</span><span style="color:${c.x.col}">${c.x.name}</span><span>${c.x.orb.toFixed(1)}°</span></li>`).join("") || "<li>None within orb</li>"}</ul></div>
-      <div class="fact"><h3>${g("channel", "Channels you complete together")}</h3><p>${together.map(([p, q]) => `${p}–${q}`).join(", ") || "None"}</p>
+      <div class="fact"><h3>${g("channel", "Channels you complete together")}</h3><p>${together.map(([p, q]) => Wyrd.helpers.channelLabel(p, q)).join("; ") || "None"}</p>
         <h3 class="fact-h2">Gates you share</h3><p>${shared.join(", ") || "None"}</p></div></div></details></div>`;
 }
 
@@ -145,7 +145,7 @@ function unitView(P){
       .sort((a, b) => P.length > 4 ? b[0] - a[0] : 0).map(r => r[1]).join("")}</ul>` : ""}
     <h4 class="cp-h">What you complete together</h4>
     <p>${unitOnly.length ? `The unit completes <b>${unitOnly.length}</b> ${g("channel", unitOnly.length > 1 ? "channels" : "channel")} no one of you has alone:` : "No channel needs the whole unit: each one the group completes, someone already carries."}</p>
-    ${unitOnly.length ? `<ul class="ln-list">${unitOnly.map(ch => `<li>${ch[0]}–${ch[1]}: ${brings(ch)}${pairOnly.includes(ch) ? "" : " <small>(only with three or more of you)</small>"}</li>`).join("")}</ul>` : ""}
+    ${unitOnly.length ? `<ul class="ln-list">${unitOnly.map(ch => `<li>${Wyrd.helpers.channelLabel(ch[0], ch[1])}: ${brings(ch)}${pairOnly.includes(ch) ? "" : " <small>(only with three or more of you)</small>"}</li>`).join("")}</ul>` : ""}
     <p>Between you, these ${g("centre", "centres")} are defined: ${unitCentres.join(", ") || "none"}.</p>
     <h4 class="cp-h">The elements between you</h4>
     <div class="tw"><table class="mini"><tr><th></th><th>Sun</th><th>Moon</th><th>Rising</th></tr>${rowsE}</table></div>

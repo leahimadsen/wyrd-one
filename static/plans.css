@@ -114,6 +114,8 @@ body.pg { background: var(--void); color: var(--ivory); font-family: var(--serif
 .tc-line { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 17px; max-width: 22ch; color: #3a2e24; }
 .tc-price { font-family: 'IM Fell English', Georgia, serif; font-size: 24px; color: var(--arc-mid); }
 .tc-price small { font-size: 14px; opacity: .85; }
+.tc-gist { list-style: none; margin: 0; padding: 0; font-family: 'IM Fell English', Georgia, serif; font-size: 15px; line-height: 1.35; color: #2a2119; }
+.tc-gist li + li { margin-top: 3px; } .tc-gist li::before { content: "· "; color: var(--arc-mid); }
 /* the card's rune, set like a printer's mark */
 .tc-mark { width: 62px; height: auto; margin-top: auto; fill: none; stroke: var(--arc-mid); stroke-width: 2; stroke-linecap: round; }
 .tc-mark .tc-mark-rune { stroke: var(--ink); stroke-width: 3.6; stroke-linecap: square; stroke-linejoin: miter; }

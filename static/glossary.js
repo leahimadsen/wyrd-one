@@ -102,6 +102,13 @@ const G = {
   /* the console's own lands */
   station7: ["The seven stations", "The harmonic body's seven points from crown to root, each fed by one planet. Tap a station to wake it."],
   armillary: ["Armillary", "A model of the sky built from rings. Here each ring is a different frame of the chart: the two zodiacs, the gates, the runes and the mansions, tilted apart so you can see how they sit against each other."],
+  dharmacross: ["Dharma Angle Cross", "This console's own cross for your Dharma Design. It compares the gate of your dharma Sun with the gate of your birth Sun on the wheel of 64 gates. If the dharma Sun is ahead, it is a Dharma Right Angle Cross; if behind, a Dharma Left Angle Cross; if on the same axis, a Dharma Juxtaposition Cross. Each of the 192 has its own name. Your reading explains yours."],
+  odinseye: ["Odin's Eye", "A second way to see your chart on the console: the nine worlds of Norse myth stacked on an axis, with your planets on a ring around them. Odin's Eye is where he sees all nine worlds from."],
+  jotunheim: ["Jötunheim", "In Norse myth, the land of the giants. In Odin's Eye it is the flattened ring round the world tree that your planets and houses ride on."],
+  matrix: ["The Matrix", "The name this console gives to Saturn's sign and house: the rules, pressures and structures of the world you live inside, and how you learn to work with them."],
+  soulplanet: ["Soul-Planet", "Your Atmakaraka: the planet furthest through its sign. Vedic astrology reads it as the planet that carries your life's purpose."],
+  cabinet: ["Cabinet", "The seven karakas, ranked behind your Soul-Planet like ministers behind a ruler: each planet takes a role, such as mind, siblings, children or partner, by how far it is through its sign."],
+  harmonicbody: ["Harmonic Body", "An old anatomy engraving with the seven stations of the Planetary Ladder from crown to root, each fed by one of your planets. It is a different map from the nine centres of your design."],
   synastry: ["Synastry", "Comparing two charts by laying one over the other: where one person's planets fall in the other's houses, and the aspects and channels between them."],
 };
 

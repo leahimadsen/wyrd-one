@@ -29,5 +29,11 @@ if gate:
     check("an approved line appears at the top of its gate", R.SHORT[gate]["short"] in R.register_entry(int(gate), 1, "personality", "Sun", asks))
     R.SHORT[gate]["ok"] = False
 
+# every channel is named, on the page as in the reading
+import json as _j
+_names = {k: v["name"] for k, v in _j.load(open(os.path.join(ROOT, "lib", "dharma.json"), encoding="utf-8"))["CHANNELS"].items()}
+_viz = open(os.path.join(ROOT, "static", "viz.js"), encoding="utf-8").read()
+check("every one of the 36 channels has a name", len(_names) == 36 and all(_names.values()))
+check("the page carries the same channel names as the reading", "const CHANNEL_NAME = " + _j.dumps(_names, ensure_ascii=False, separators=(",", ":")) + ";" in _viz)
 print("GATES CHECK", "PASSED" if not bad else f"FAILED ({bad})")
 sys.exit(1 if bad else 0)

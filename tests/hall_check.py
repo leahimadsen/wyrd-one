@@ -165,7 +165,8 @@ check("client pages wait", c.get(f"/pro/clients/{cid}").headers["Location"] == "
 as_(None)
 check("share links wait", c.get(f"/r/{token}").status_code == 404)
 site.sample_weather = lambda: ""
-t = c.get("/order").get_data(as_text=True)
+check("the Order has one address", c.get("/order").headers.get("Location", "").endswith("/membership"))
+t = c.get("/membership").get_data(as_text=True)
 check("the join page promises only what's kept", "loved ones" not in t and "private link" not in t and "The Inner Circle" in t)
 os.environ.pop("RENDER")
 if saved_url: os.environ["DATABASE_URL"] = saved_url

@@ -101,7 +101,7 @@ function mount(host, opts){
       const t = a + yaw; ctx.beginPath(); ctx.ellipse(c[0] + Math.cos(t) * s * d, c[1] + Math.sin(t) * s * d * .7, s * w, s * w * .62, t, 0, TAU); ctx.fill();
     }
     ctx.restore();
-    ctx.fillStyle = "rgba(220,235,255,.85)"; ctx.font = `${Math.round(Math.max(10, s * .26))}px Texturina, serif`;
+    ctx.fillStyle = "rgba(220,235,255,.85)"; ctx.font = `${Math.round(Math.max(10, s * .26))}px 'Space Grotesk', sans-serif`;
     ctx.textAlign = "center"; ctx.textBaseline = "middle"; if (m < .5) ctx.fillText("Earth", c[0], c[1]);
   }
 
@@ -159,7 +159,7 @@ function mount(host, opts){
     const write = (k, lon, text, a0, rgb) => {
       const u = lon * D2R, v = vOf(k * PER + PER / 2), nz = m < .35 ? 1 : normal(u, v)[2]; if (nz < .05) return;
       const p = P3(u, v, .004), a = a0 * Math.min(1, (nz - .05) * 3);
-      ctx.font = `bold ${Math.round(fs * (k ? .66 : .78))}px Texturina, serif`; ctx.shadowColor = `rgba(${rgb.join(",")},1)`; ctx.shadowBlur = 12;
+      ctx.font = `bold ${Math.round(fs * (k ? .66 : .78))}px 'Space Grotesk', sans-serif`; ctx.shadowColor = `rgba(${rgb.join(",")},1)`; ctx.shadowBlur = 12;
       ctx.fillStyle = `rgba(${glow(rgb, .5).join(",")},${a})`; ctx.fillText(text, p[0], p[1]);
     };
     /* each sign named on both bands, sidereal on the outer and tropical on the inner, in the rainbow of the
@@ -182,7 +182,7 @@ function mount(host, opts){
       ctx.globalCompositeOperation = "source-over";
       ctx.fillStyle = "rgba(5,8,14,.85)"; ctx.beginPath(); ctx.arc(x, y, rad * .95, 0, TAU); ctx.fill();
       ctx.fillStyle = k.sky ? (k.retro ? "#9fe0cc" : `rgba(255,246,225,${a})`) : `rgba(140,235,205,${a})`;
-      ctx.font = `${Math.round(rad * 1.25)}px Texturina, serif`; ctx.fillText(GLYPH[k.b], x, y + 1);
+      ctx.font = `${Math.round(rad * 1.25)}px 'Space Grotesk', sans-serif`; ctx.fillText(GLYPH[k.b], x, y + 1);
     }
     if (pick){ const q = quads.find(q => q.i === pick.i && q.k === pick.k); if (q){ ctx.strokeStyle = "rgba(255,226,160,.95)"; ctx.lineWidth = 2;
       ctx.beginPath(); q.pts.forEach(([x, y], n) => n ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.stroke(); } }

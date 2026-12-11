@@ -8,7 +8,7 @@ from . import engine as E
 from . import numbers as NUM
 from . import rave as RV
 from .bodygraph import analyse as hd
-from .reading_more import X as REG_EXT, ORD, E_year, the
+from .reading_more import X as REG_EXT, ORD, E_year, the, channel_name
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = json.load(open(os.path.join(HERE, "lib", "together.json"), encoding="utf-8"))
@@ -239,7 +239,7 @@ def bodies(A, B):
         elif one(ga, c) and one(gb, c) and not (c[0] in ga and c[0] in gb) and not (c[1] in ga and c[1] in gb): kinds["em"].append((c, None))
     union = {"personality": {f"g{i}": {"gate": g, "line": 1} for i, g in enumerate(sorted(ga | gb))}, "design": {}}
     rc = hd(union)
-    ch = lambda c: fill(T["HD_CHANNEL"], g1=c[0], t1=GN.get(str(c[0]), ""), g2=c[1], t2=GN.get(str(c[1]), ""))
+    ch = lambda c: fill(T["HD_CHANNEL"], g1=c[0], t1=GN.get(str(c[0]), ""), g2=c[1], t2=GN.get(str(c[1]), ""), name=channel_name(*c))
     out = [f'<p>{T["HD_INTRO"]}</p><p>{fill(T["HD_TYPES"], a=A["name"], b=B["name"], ta=ra["type"], tb=rb["type"], aa=ra["authority"].lower(), ab=rb["authority"].lower(), tc=rc["type"])}</p>']
     for k in ("em", "comp", "dom", "promise"):
         if not kinds[k]: continue

@@ -67,8 +67,8 @@ for i in range(5):
     check(f"chart {i + 1}: nothing left unfilled", not re.search(r"\{\w+\}", txt) and not re.search(r"\bNone\b", txt))
     if i < 2:
         full = reading.build(C, dasha, {"name": "Test", "date": f"{y:04d}-{mo:02d}-{d:02d}"})
-        heads = re.findall(r"<h2>(.*?)</h2>", full)
-        check(f"chart {i + 1}: Fusing the Two Designs follows the Path of Dharma", heads.index(W["TITLE"]) == heads.index("The Path of Dharma") + 1)
+        path = full[full.index("<h2>The Path of Dharma</h2>"):]
+        check(f"chart {i + 1}: Fusing the Two Designs closes the Path of Dharma", f'<h3 class="rd-part-h">{W["TITLE"]}</h3>' in path.split("</section>")[0])
         check(f"chart {i + 1}: the Dharma Weave names both crosses", "Your dharma cross: the Dharma" in full and "Your birth cross:" in full
               and FU.dharma_cross(C)["text"] in full)
         body = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", full))

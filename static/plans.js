@@ -114,8 +114,9 @@ plans.forEach((plan, i) => {
     <span class="tc-name">${name ? name.textContent : ""}</span>
     <span class="tc-line">${plan.dataset.line || ""}</span>
     <span class="tc-price">${price ? price.innerHTML : ""}</span>
+    ${plan.dataset.gist ? `<ul class="tc-gist">${plan.dataset.gist.split("|").map(x => `<li>${x}</li>`).join("")}</ul>` : ""}
     ${mark}
-    <span class="tc-turn">Turn the card ↻</span>`;
+    <span class="tc-turn">Turn for the full list ↻</span>`;
   const inner = document.createElement("div"); inner.className = "tc-inner";
   inner.append(face, back);
   plan.appendChild(inner);

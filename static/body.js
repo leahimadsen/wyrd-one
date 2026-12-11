@@ -186,7 +186,7 @@ function flowSVG(){
     const nx = -(q.y - p.y) / len * off, ny = (q.x - p.x) / len * off;
     const cls = lr.includes(k) && ld.includes(k) ? "both" : lr.includes(k) ? "rave" : "dharma";
     const path = `M${(p.x + nx).toFixed(1)},${(p.y + ny).toFixed(1)} L${(q.x + nx).toFixed(1)},${(q.y + ny).toFixed(1)}`;
-    o += `<path class="hb-chan ${cls}" d="${path}"><title>Channel ${a}–${b}</title></path>`;
+    o += `<path class="hb-chan ${cls}" d="${path}"><title>Channel ${Wyrd.helpers && Wyrd.helpers.channelLabel ? Wyrd.helpers.channelLabel(a, b) : `${a}–${b}`}</title></path>`;
     if (!reduce) for (let j = 0; j < 2; j++)
       o += `<circle class="hb-spark ${cls}" r="2.6"><animateMotion dur="${(len / 30).toFixed(2)}s" begin="${(j * len / 60).toFixed(2)}s" repeatCount="indefinite" path="${path}"/></circle>`;
   }
@@ -477,7 +477,7 @@ function mount(host, chart, opts = {}){
     </div>
     <p class="hb-hint">Drag to turn the figure${matchMedia("(pointer:fine)").matches ? " and tip it back" : ""}. The rings, the body and the stations sit at different depths.</p>
     ${C.bodyMap && C.bodyMap.line ? `<p class="hb-gather">${C.bodyMap.line} <small>The glow round each station is how much of your chart lands there.</small></p>` : ""}
-    ${opts.intro != null ? opts.intro : `<p class="hb-intro">The same body seen another way. The Harmonic Body is an old anatomy engraving with seven stations from crown to root, each fed by one of your planets, standing beside it on its own thread; the label under each planet is the house it stands in, which gives that station its colour. Your design's centres and live channels sit on the figure too, switched on and off with the Birth Design and Dharma Design buttons (the switch at the top of this page sets them too). The seven stations and the nine design centres are different maps: the Heart station is not the Heart centre. Around the figure is its torus field, and the two zodiacs: tropical outside, sidereal inside, offset by the ayanamsa, with the twenty-seven mansions on the inner ring.</p>`}
+    ${opts.intro != null ? opts.intro : `<p class="hb-intro">The same body seen another way. The ${window.Wyrd && Wyrd.gloss ? Wyrd.gloss("harmonicbody", "Harmonic Body") : "Harmonic Body"} is an old anatomy engraving with seven stations from crown to root, each fed by one of your planets, standing beside it on its own thread; the label under each planet is the house it stands in, which gives that station its colour. Your design's centres and live channels sit on the figure too, switched on and off with the Birth Design and Dharma Design buttons (the switch at the top of this page sets them too). The seven stations and the nine design centres are different maps: the Heart station is not the Heart centre. Around the figure is its torus field, and the two zodiacs: tropical outside, sidereal inside, offset by the ayanamsa, with the twenty-seven mansions on the inner ring.</p>`}
     <p class="hb-credit">Engraving by J. Caldwall after John Brisbane, <i>The Anatomy of Painting</i>, 1769.</p>
     <div class="hb-strip" role="group" aria-label="The seven stations">${ST.map(s =>
       `<button class="hb-chipbtn" data-hb-station="${s.id}" style="--band:${s.band}"><i></i>${s.roman} · ${s.station}<span>${GLYPH[s.feeder]} ${s.feeder}</span></button>`).join("")}</div>

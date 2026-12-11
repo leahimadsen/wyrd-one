@@ -24,7 +24,7 @@ fill, GLYPH = VG.fill, VG.GLYPH
 LONG_LIFE = 90
 MOTORS = {"heart", "solar", "sacral", "root"}
 
-title = lambda g: REG.get(str(g), {}).get("t", "")
+title = MORE.gate_name
 cname = lambda k: RV.CENTRES[k][0]
 chname = lambda a, b: DHARMA.T["CHANNELS"].get(DHARMA.key(a, b), {}).get("name", "")
 
@@ -100,7 +100,7 @@ def body(C, dasha, asks=None):
 
     # ---- three bodygraphs side by side ----
     cents = lambda a: ", ".join(cname(k) for k in RV.CENTRES if k in a["defined"]) or "none"
-    chans = lambda a: ", ".join(f"{x}–{y}" for x, y in a["live"]) or "none"
+    chans = lambda a: "; ".join(MORE.channel_label(x, y) for x, y in a["live"]) or "none"
     X = dharma_cross(C)
     an = [angle(N["profile"]) + " cross", X["name"]]
     rows = [t, [W["STRATEGY_SHORT"][x] for x in t], au, df, [cents(a) for a in A], [chans(a) for a in A],
@@ -171,7 +171,7 @@ def body(C, dasha, asks=None):
         br.append("<li>" + fill(W["BRIDGE"], a=a, b=b, name=chname(a, b), c1=cname(RV.CENTRE_OF[a]), c2=cname(RV.CENTRE_OF[b]),
                                 gb=gb, tb=title(gb), wb=_who(cn.get(gb, [])), gd=gd, td=title(gd), wd=_who(cd.get(gd, [])),
                                 when=fill(W["BRIDGE_WHEN"], list="; ".join(when)) if when else W["BRIDGE_WHEN_NONE"], do=do) + "</li>")
-        practice.append(f"gate {gd} for the channel {a}–{b}")
+        practice.append(f"gate {gd} for the channel {a}–{b} ({chname(a, b)})")
     out.append(f'<h3 class="rd-tier">{W["BRIDGES_H"]}</h3>' + (f'<p>{W["BRIDGES_INTRO"]}</p><ul class="fu-b">{"".join(br)}</ul>' if br else f'<p>{W["BRIDGES_NONE"]}</p>'))
 
     # ---- profile ----

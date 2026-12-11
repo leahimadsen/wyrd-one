@@ -75,7 +75,7 @@ function graph(A, B){                          // A: birth, B: dharma (either ma
     /* the current runs toward the throat, by the circuit of the chart the channel is live in */
     let [x1, y1, x2, y2] = [g.x1, g.y1, g.x2, g.y2];
     if (!WyrdBody.runsFrom((a || !B ? A || B : B).dist, g.c1, g.c2)) [x1, y1, x2, y2] = [x2, y2, x1, y1];
-    lines += `<line class="dg-ch ${cls}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"><title>Channel ${g.ch[0]}–${g.ch[1]}</title></line>`;
+    lines += `<line class="dg-ch ${cls}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"><title>Channel ${Wyrd.helpers.channelLabel(g.ch[0], g.ch[1])}</title></line>`;
     if (cls !== "idle" && !reduce){
       const dur = (Math.hypot(x2 - x1, y2 - y1) / 38).toFixed(2);
       for (let i = 0; i < 3; i++)
@@ -179,7 +179,7 @@ function chanItem(R, [a, b]){
   /* the current runs from the centre farther from the throat toward the nearer */
   const ca = CENTRE_OF[a], cb = CENTRE_OF[b], fromA = WyrdBody.runsFrom(R.dist, ca, cb);
   const [g1, c1, g2, c2] = fromA ? [a, ca, b, cb] : [b, cb, a, ca];
-  return `<li><b>${a}–${b}</b> · ${CENTRES[c1].label} → ${CENTRES[c2].label}
+  return `<li><b>${a}–${b}${Wyrd.helpers.channelName(a, b) ? ` · ${Wyrd.helpers.channelName(a, b)}` : ""}</b> · ${CENTRES[c1].label} → ${CENTRES[c2].label}
     <p>${CHANNEL[`${Math.min(a, b)}-${Math.max(a, b)}`] || ""}</p>
     <p class="fine">The current leaves your ${CENTRES[c1].label} through gate ${g1}${gName(g1) ? ` (${gName(g1)})` : ""}, carried by your ${carriers(R, g1).join(" and ")},
     and arrives in your ${CENTRES[c2].label} through gate ${g2}${gName(g2) ? ` (${gName(g2)})` : ""}, carried by your ${carriers(R, g2).join(" and ")}.</p></li>`;
