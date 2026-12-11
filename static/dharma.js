@@ -60,7 +60,7 @@ function mount(host, X){
       <h3>What the Dharma Weave is</h3>
       <p>Your Birth Design reads two moments: your birth, and the design moment about three months before it, when the Sun stood exactly 88° earlier.
       The Dharma Weave takes those same two moments and passes every sidereal position through the ${g("navamsa", "navamsa")}, the ninth harmonic of Jyotish,
-      which is the chart of what a life ripens into. The result is a second design, laid over the first: your Dharma Design.</p>
+      which is the chart of what a life grows into. The result is a second design, laid over the first: your Dharma Design.</p>
     </div>
     <h3 class="vd-h">How your Dharma Design was made</h3>
     ${step(1, "Two moments", `<p>Your birth, and your design moment on <b>${day(C.jdDes)}</b>.
@@ -145,7 +145,7 @@ function what(host, X){
       <p><b>Svadharma</b> (also written swadharma) is <i>sva</i>, one's own, and dharma: your own dharma, the way of living that fits your own nature (<i>svabhava</i>), rather than one borrowed from someone else. The Bhagavad Gita says it twice, in almost the same words (3.35 and 18.47):</p>
       <blockquote class="wd-gita"><p lang="sa-Latn"><i>śreyān svadharmo viguṇaḥ paradharmāt svanuṣṭhitāt</i></p>
         <p>Better your own dharma, done imperfectly, than another's done well.</p></blockquote>
-      <p>Jyotish counts dharma first among the four aims of a life, with artha, kama and moksha, and gives each aim a triangle of houses. Dharma's are the 1st, 5th and 9th, and the 9th is called the house of dharma. Jyotish also reads the ${g("navamsa", "navamsa")}, the chart of the ninth division, as the chart of dharma. If your birth chart is what you are made of, the navamsa is what that material is for: what the life ripens into as it is lived.</p>
+      <p>Jyotish counts dharma first among the four aims of a life, with artha, kama and moksha, and gives each aim a triangle of houses. Dharma's are the 1st, 5th and 9th, and the 9th is called the house of dharma. Jyotish also reads the ${g("navamsa", "navamsa")}, the chart of the ninth division, as the chart of dharma. If your birth chart is what you are made of, the navamsa is what that material is for: what the life grows into as it is lived.</p>
       <p>Your <b>Dharma Design</b> is this system's own construction. It takes the navamsa and applies it to the two moments of your Birth Design, so the Birth Design shows how your energy runs and the Dharma Design shows what it runs toward. It is not a second, better self to climb up to. It is the same life, read for what it is for. Living your svadharma is living the one through the other: your own nature, toward its own purpose.</p>
     </div>
     <div class="wd-aims">

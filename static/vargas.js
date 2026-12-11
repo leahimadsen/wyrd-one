@@ -31,7 +31,7 @@ const VARGAS = [
   [6,  "Shashthamsha",    "health, illness and what you struggle against", "cyclical"],
   [7,  "Saptamsha",       "children, creation and what you pass on"],
   [8,  "Ashtamsha",       "sudden events, the hidden and long life", "cyclical"],
-  [9,  "Navamsha",        "dharma, partnership and what the life ripens into"],
+  [9,  "Navamsha",        "dharma, partnership and what the life grows into"],
   [10, "Dashamsha",        "work, career and action in the world"],
   [11, "Rudramsa",       "gains, and the endings that make room for them", "cyclical"],
   [12, "Dvadashamsha",     "parents and lineage"],
@@ -257,11 +257,11 @@ function thread(host, C, { unknown, full } = {}){
         <td>${r.g.gate}.${r.g.line}</td><td>${CEN[r.k].label}${r.live ? " <small>· in a channel</small>" : ""}</td><td class="des">${NP[r.b].gate}.${NP[r.b].line}</td></tr>`).join("")}</table></div>
     <p class="fine">${w.THREAD_NOTE || ""}</p>
     ${w.LADDER ? `<details class="vg-ladder"><summary>${w.LADDER_H}</summary><p>${w.LADDER}</p>${ladderEg ? `<p>${ladderEg}</p>` : ""}</details>` : ""}
-    ${full ? "" : `<p>${[rise.length && `${rise.length} of your planets ripen upward`, fall.length && `${fall.length} ripen${fall.length === 1 ? "s" : ""} slowly`, vargo.length && `${vargo.length} hold${vargo.length === 1 ? "s" : ""} steady`].filter(Boolean).join(", ") || "Your planets change sign as they ripen"}, and your Dharma Design gathers at ${DA.defined.size} centre${DA.defined.size === 1 ? "" : "s"}.</p>
-    <div class="dg-lock"><b>How the tree becomes the fruit</b>
-      <p>How each of your planets ripens, how the tree and the fruit interlock, where your soul is heading and what your Dharma Design gathers into are read in <a href="#reading">The Wyrd Reading</a>, in the Path of Dharma. Members of <a href="/membership">the Order</a> see it here in full.</p></div>`}
+    ${full ? "" : `<p>${[rise.length && `${rise.length} of your planets grow stronger later`, fall.length && `${fall.length} take${fall.length === 1 ? "s" : ""} work later`, vargo.length && `${vargo.length} hold${vargo.length === 1 ? "s" : ""} steady`].filter(Boolean).join(", ") || "Your planets change sign from birth chart to Navamsha"}, and your Dharma Design gathers at ${DA.defined.size} centre${DA.defined.size === 1 ? "" : "s"}.</p>
+    <div class="dg-lock"><b>How your birth chart grows into the Navamsha</b>
+      <p>How each of your planets matures, how the birth chart and the Navamsha fit together, where your soul is heading and what your Dharma Design gathers into are read in <a href="#reading">The Wyrd Reading</a>, in the Path of Dharma. Members of <a href="/membership">the Order</a> see it here in full.</p></div>`}
     ${full ? `<h4>${w.RIPEN_H || ""}</h4>
-    <ul class="vg-read">${rows.map(r => `<li>${fill(w.RIPEN, { glyph: GLYPH[r.b], planet: r.b, matter: (w.PLANET || {})[r.b] || "", s1: SIGNS[r.s1], fruit: (r.s1 === r.s9 ? `stays in ${SIGNS[r.s9]} and deepens into ` : `ripens in ${SIGNS[r.s9]}, into `) + ((w.FRUIT || [])[r.s9] || "").replace(/^it ripens into /, "") })}</li>`).join("")}</ul>
+    <ul class="vg-read">${rows.map(r => `<li>${fill(w.RIPEN, { glyph: GLYPH[r.b], planet: r.b, matter: (w.PLANET || {})[r.b] || "", s1: SIGNS[r.s1], fruit: (r.s1 === r.s9 ? `stays in ${SIGNS[r.s9]} and deepens into ` : `matures in ${SIGNS[r.s9]}, into `) + ((w.FRUIT || [])[r.s9] || "").replace(/^it (?:ripens|grows) into /, "") })}</li>`).join("")}</ul>
     <h4>${w.INTERLOCK_H || ""}</h4>
     <ul class="vg-read">
       <li>${vargo.length ? fill(w.VARGOTTAMA, { list: vargo.map(r => `${GLYPH[r.b]} ${r.b} in ${SIGNS[r.s1]}`).join(", ") }) : w.VARGOTTAMA_NONE || ""}</li>
