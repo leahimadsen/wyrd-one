@@ -1,0 +1,899 @@
+{
+ "_note": "DRAFT for The Völva to edit. This system's own crosses for the Dharma Design: 64 dharma Sun gates x 3 angles = 192 crosses. The angle comes from where the dharma Sun lands against the birth Sun on the gate wheel (see wyrd/fusion.py dharma_cross). Each has a name and a passage.",
+ "1": {
+  "Dharma Right Angle": {
+   "name": "the Daily Forge",
+   "text": "Your dharma ripens by making, and by making again. The fruit is a body of work built one finished piece at a time, each a little truer than the last, until the making itself becomes the devotion. Inspiration is not the engine of this cross; continuation is. Your maturity will show in what you have finished, not in what you meant to begin. Go further into your own craft than feels reasonable: that is where this cross bears fruit."
+  },
+  "Dharma Left Angle": {
+   "name": "the Inherited Chisel",
+   "text": "Your dharma ripens by taking up a craft that others carried before you. The fruit comes through makers: teachers, ancestors in the trade, the people whose finished work first showed you what was possible. Your own creations come of age in conversation with theirs, and they reach their full form when you hand the tool on to someone else. Seek out the old masters of what you make, and make for someone, not only for yourself."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Single Work",
+   "text": "Your dharma ripens on the axis your life began on: one creative thread, held for a lifetime. This cross does not scatter into many crafts. It asks for a single work, or a single way of working, deepened year after year until it holds your whole life in it. When you are tempted to start something new, go back to the thing you were always making; the fruit is there."
+  }
+ },
+ "2": {
+  "Dharma Right Angle": {
+   "name": "the Cleared Path",
+   "text": "Your dharma ripens by walking the direction you already know and keeping the path clear as you go. The fruit is a road so well tended that others begin to walk it without being asked. You do not find your way by searching; you find it by continuing, and by arranging your life, piece by piece, around what you already sense is right. Trust the direction before the reasons arrive."
+  },
+  "Dharma Left Angle": {
+   "name": "the Returning Wayfinder",
+   "text": "Your dharma ripens by going back along roads others opened. Your sense of direction matures through the people who walked ahead of you, and through the ones who walk beside you now, so the way is found together. The fruit is a path that belongs to more than one life: you inherit it, widen it and pass it on. When you are lost, ask who travelled this way before."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Fixed Star",
+   "text": "Your dharma ripens in place, around a direction that never changes. Like a navigator's star, it does not move; you move around it, and the whole life comes to be organised by it. This cross is narrow and steady: the same orientation, held from youth to age, growing only in how fully you live by it. Do not look for a new direction. Look up."
+  }
+ },
+ "3": {
+  "Dharma Right Angle": {
+   "name": "the First Furrow",
+   "text": "Your dharma ripens by bringing order to what is new while it is still raw. The fruit is the first shape of things: the name, the rule, the shelf where something begins to live. Each time you meet chaos and give it one simple form, you go further along this road. You mature by beginning well, again and again, in plain sight, until order follows you into every new field."
+  },
+  "Dharma Left Angle": {
+   "name": "the Mended Beginning",
+   "text": "Your dharma ripens by returning to beginnings that went wrong, yours and other people's, and giving them a second, better start. The fruit comes through others' unfinished projects, families' false starts and the messes handed to you. You mature by helping something new survive its difficult first season. When you are stuck, look for the beginning you walked away from."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Seed Rune",
+   "text": "Your dharma ripens on the same axis as your birth: the work of first order, held for life. You are the one who is always at the start of something, and that is not restlessness; it is the purpose itself. The cross deepens as your beginnings grow sturdier and more of them take root. Do not try to become the one who finishes. Become the one whose beginnings last."
+  }
+ },
+ "4": {
+  "Dharma Right Angle": {
+   "name": "the Open Question",
+   "text": "Your dharma ripens by asking further. The fruit is a mind that keeps offering its best guesses, enjoys being wrong and goes on, so each answer opens a better question. You mature by following your curiosity past the point where it is safe, saying what you think out loud and letting the world correct it. The road forward is paved with honest mistakes."
+  },
+  "Dharma Left Angle": {
+   "name": "the Riddle-Giver",
+   "text": "Your dharma ripens through the questions other people bring you, and the answers others left behind. The fruit comes in exchange: you pick up an unfinished puzzle from a teacher, a tradition or a friend, and you hand back a better guess. You mature by being asked. Gather the questions of the people around you; your answers come alive in their hands."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Lifelong Riddle",
+   "text": "Your dharma ripens in place, around one question you will carry all your life. It does not need solving; it needs living. Every answer you find returns you to it, a little wiser, and the fruit is the depth you reach in a single enquiry. When new questions tempt you, ask how they belong to the old one."
+  }
+ },
+ "5": {
+  "Dharma Right Angle": {
+   "name": "the Kept Hour",
+   "text": "Your dharma ripens by keeping a rhythm, and by keeping it longer than anyone expects. The fruit is a life whose days are fed by their pattern, built hour by hour, season by season, until the rhythm carries you instead of you carrying it. You mature not through leaps but through repetition that nourishes. Find the hour your body wants and keep it; that is the road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Ancestral Season",
+   "text": "Your dharma ripens by returning to rhythms older than you: the seasons, the family's way of keeping time, the habits of the people who raised you. The fruit comes when you take what fed them and let it feed you, keeping what still nourishes and dropping what was only endured. Others' timing teaches yours. Look back to how your people kept their days."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Tide-Keeper",
+   "text": "Your dharma ripens in place, inside a single rhythm. Like a tide, the pattern of your life returns, and the purpose is to keep faith with it rather than to escape it. This cross deepens through constancy: the same hours, the same seasons, more fully lived. When life pulls you off your rhythm, the work is to come back."
+  }
+ },
+ "6": {
+  "Dharma Right Angle": {
+   "name": "the Honest Threshold",
+   "text": "Your dharma ripens through the people you let close, one honest threshold at a time. The fruit is intimacy that has been tested by friction and grown stronger for it. You mature by saying the true thing before you open the door, and by staying for what follows. Each bond that survives your honesty takes you further down this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Reconciled Hearth",
+   "text": "Your dharma ripens by returning to old conflicts and the people inside them. The fruit comes through reconciliation: families, partners and friends where something was left unsaid, now said and mended. Others are the whole field of this cross. You mature by going back to the threshold you once slammed, and opening it on better terms."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Guarded Gate",
+   "text": "Your dharma ripens in place, at the one gate of your life where you decide who comes in. The purpose is not to open wider or to close tighter, but to keep that gate more wisely every year. This cross deepens through discernment: the same question of closeness, answered with more care. When in doubt, return to the gate."
+  }
+ },
+ "7": {
+  "Dharma Right Angle": {
+   "name": "the Banner-Bearer",
+   "text": "Your dharma ripens by carrying a role for others and carrying it further. The fruit is leadership that plants direction in people so they can move without you. You mature by stepping more fully into the role you were given, then letting it shape you until you lead by example rather than command. Pick up the banner and keep walking; others will find their own way behind it."
+  },
+  "Dharma Left Angle": {
+   "name": "the Elders' Council",
+   "text": "Your dharma ripens through those who led before you and those you will lead. The fruit comes in succession: you learn the role from elders, carry it for a season and hand it to someone you have prepared. Your direction matures by listening to the people it serves. Look to the ones who held your role before you; their mistakes and wisdom are your inheritance."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Standing Role",
+   "text": "Your dharma ripens in place, inside one role you are made for. It does not grow by promotion; it grows by depth. The same position of guidance, held for a lifetime, becomes more trusted and more quietly powerful as the years pass. When you are tempted to lead in some new way, return to the role that was always yours."
+  }
+ },
+ "8": {
+  "Dharma Right Angle": {
+   "name": "the Woven Place",
+   "text": "Your dharma ripens by finding where your work belongs and staying long enough to weave it in. The fruit is a contribution that has become part of something larger: a community, a field, a craft. You mature by carrying each thing you make to its rightful place, again and again, until belonging becomes your signature. Keep weaving; the pattern grows as you go."
+  },
+  "Dharma Left Angle": {
+   "name": "the Returned Thread",
+   "text": "Your dharma ripens by giving back to the whole that made you. The fruit comes through others: the community whose pattern you were woven from, and the people who need what you carry. You mature by returning your gifts to their source, adding your thread to a cloth older than you. Ask where you came from, and take your work there."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the One Loom",
+   "text": "Your dharma ripens in place, at one loom. The purpose is a single place of belonging: one community, one field, one tradition you are woven into for life. This cross deepens through staying. The longer your thread runs through the same cloth, the stronger both become. When you feel the pull to belong elsewhere, return to the loom."
+  }
+ },
+ "9": {
+  "Dharma Right Angle": {
+   "name": "the Whetstone",
+   "text": "Your dharma ripens by attention to the small thing that matters most. The fruit is mastery built from pieces: each day's one essential task, finished and sharpened, until the whole great work is done. You mature by narrowing your focus, again and again, to the single next detail. Go further into precision; that is where this cross bears fruit."
+  },
+  "Dharma Left Angle": {
+   "name": "the Patient Apprentice",
+   "text": "Your dharma ripens through the details others taught you to see. The fruit comes in apprenticeship: you learn focus from someone who had it, and you pass on the care for small things to someone who needs it. Others' unfinished work, broken into pieces, becomes your field. Look for the person whose patience you can learn, and later, lend."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Fine Grain",
+   "text": "Your dharma ripens in place, in one kind of detail you are made to see. The purpose is a lifetime of fine attention to the same grain, the same material, the same small essential thing. This cross deepens as your focus sharpens. When big plans pull at you, return to the detail; the whole lives there."
+  }
+ },
+ "10": {
+  "Dharma Right Angle": {
+   "name": "the True Measure",
+   "text": "Your dharma ripens by being your own size and growing into it. The fruit is a self that no longer performs: not bigger, not smaller, simply present and therefore hard to knock down. You mature step by step, by choosing your own behaviour over the behaviour expected of you, until your way of walking becomes your teaching. Keep walking as yourself; that is the road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Mirror of Elders",
+   "text": "Your dharma ripens by seeing yourself in others: the people who showed you how to be, and the ones who show you who you are not. The fruit comes through comparison outgrown. You mature by returning to the models of your youth, keeping what is truly yours and setting down what was borrowed. Those you love are the mirrors in which your self comes clear."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Unbent Stance",
+   "text": "Your dharma ripens in place, in a stance you were born with. The purpose is to stand as yourself on the same ground your whole life, and to let that steadiness deepen until nothing can move you off it. This cross does not ask you to change; it asks you to stop apologising. When pressured, return to how you stand."
+  }
+ },
+ "11": {
+  "Dharma Right Angle": {
+   "name": "the Seed-Scatterer",
+   "text": "Your dharma ripens by giving ideas away, more and more freely. The fruit is a mind that seeds other minds: you do not need to carry your ideas out, only to offer them, and you mature by letting go of whether they are used. Each idea released makes room for a better one. Keep scattering; the harvest grows in other people's fields."
+  },
+  "Dharma Left Angle": {
+   "name": "the Story-Keeper's Gift",
+   "text": "Your dharma ripens by gathering ideas from those before you and passing them to those after. The fruit comes in transmission: teachers, books and traditions hand you images, and you hand them on, clearer. You mature through others' thinking, which is not a weakness but the whole design. Look for the ideas you were given and never passed on."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Open Hand",
+   "text": "Your dharma ripens in place, with an open hand. The purpose is a lifelong generosity of mind: the same habit of offering ideas, deepened until it costs you nothing to give. This cross does not ask you to act on your visions, only to share them well. When you grip an idea too tightly, open your hand again."
+  }
+ },
+ "12": {
+  "Dharma Right Angle": {
+   "name": "the Waiting Word",
+   "text": "Your dharma ripens by learning when to speak, and speaking more truly each time. The fruit is a voice that lands because it waits for the listener to be ready. You mature through restraint followed by clarity: holding back, watching, then saying the thing plainly, once. Each word spoken at the right moment takes you further down this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Answering Voice",
+   "text": "Your dharma ripens through the voices of others: those who spoke for you before you could, and those who are waiting for words only you can give. The fruit comes in response. You mature by returning to conversations left unfinished, and by speaking for people who cannot yet speak for themselves. Listen for who is waiting to hear you."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Held Breath",
+   "text": "Your dharma ripens in place, in the pause before speech. The purpose is a lifetime of knowing when not to speak, which gives the few things you say their weight. This cross deepens through timing. When you feel you must speak now, return to the pause; your words will find their moment."
+  }
+ },
+ "13": {
+  "Dharma Right Angle": {
+   "name": "the Listening Fire",
+   "text": "Your dharma ripens by listening further than others do. The fruit is a presence people can tell their stories to, a fire they warm themselves at, and heal by. You mature by hearing more without fixing, and by making sure, as you go, that someone also listens to you. Each story received honestly takes you along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Keeper of Confidences",
+   "text": "Your dharma ripens through the stories of others, especially the old ones: what your family never said, what your people carried in silence. The fruit comes when those stories are heard at last and set down. You mature by returning to the voices of the past and listening for what they needed. The ones who confide in you are the way."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Fireside",
+   "text": "Your dharma ripens in place, at one fireside. The purpose is to be, for life, the person to whom others come to speak. It does not grow by reaching further; it grows as the circle around your fire deepens in trust. When you feel unheard, return to listening; and let one person sit by your fire for you."
+  }
+ },
+ "14": {
+  "Dharma Right Angle": {
+   "name": "the Full Granary",
+   "text": "Your dharma ripens by building resources and putting them to work. The fruit is abundance that serves: time, money and skill gathered, then spent on the people around you. You mature by working with what you have, then working with more, never for show. Keep filling the granary and keep opening it; that is the road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Ancestral Treasury",
+   "text": "Your dharma ripens through what was handed to you: wealth, skill, standing or simply the strength of the people who raised you. The fruit comes when inherited resources are turned to a purpose that serves others. You mature by returning to what you were given and asking what it is for. Others' gifts become yours to steward."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Steward's Key",
+   "text": "Your dharma ripens in place, as the keeper of one store. The purpose is to look after a resource for life, and to let your judgement in using it grow wiser every year. This cross does not need more; it needs better use. When you feel you lack, return to what you already hold."
+  }
+ },
+ "15": {
+  "Dharma Right Angle": {
+   "name": "the Wide Valley",
+   "text": "Your dharma ripens by making room. The fruit is a life wide enough to hold the fast and the slow, the extremes in others and in yourself, without forcing them into one pace. You mature by widening, year by year, the circle of what you can accept. Each person you make space for takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Kin of Every Rhythm",
+   "text": "Your dharma ripens through the people whose rhythms differ from yours. The fruit comes in encounter: the slow ones teach you patience, the fast ones teach you range, and your elders teach you the long view. You mature by returning to the people you once judged too much or too little. Humanity, in all its tempos, is your teacher."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Level Ground",
+   "text": "Your dharma ripens in place, on level ground. The purpose is a lifelong evenness: the same open-hearted acceptance of every extreme, held steadier as you age. This cross does not move toward one pole or the other. When life swings you, return to the level ground; your balance is the gift."
+  }
+ },
+ "16": {
+  "Dharma Right Angle": {
+   "name": "the Tuned String",
+   "text": "Your dharma ripens by practice, done with real enthusiasm and done again. The fruit is skill: the string tuned so many times it rings true of itself. You mature through repetition that delights you, and by noticing the moment you have got it before moving on. Keep practising; mastery is the road and the destination."
+  },
+  "Dharma Left Angle": {
+   "name": "the Master's Echo",
+   "text": "Your dharma ripens through the skills of others. The fruit comes in apprenticeship and in teaching: someone who practised before you shows you the way, and you pass your enthusiasm to someone who has not yet found theirs. You mature by returning to your teachers, and later by becoming one. Practice is a lineage."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the One Instrument",
+   "text": "Your dharma ripens in place, on one instrument. The purpose is a single skill, practised for a lifetime, until it carries everything you are. This cross does not collect talents; it deepens one. When new skills tempt you, return to your instrument; the fruit is in the next hour of practice."
+  }
+ },
+ "17": {
+  "Dharma Right Angle": {
+   "name": "the Surveyor's Line",
+   "text": "Your dharma ripens by seeing how things should be organised, and seeing further each time. The fruit is a clear view of the pattern behind things, offered only when it is wanted. You mature by refining your opinions until they are maps others can use, and by learning to ask before you show them. Keep surveying; the land comes clear as you walk it."
+  },
+  "Dharma Left Angle": {
+   "name": "the Asked Counsel",
+   "text": "Your dharma ripens through being asked. The fruit comes when other people bring you their muddle and you hand back its order. You mature by returning to the systems your elders built, understanding why they were made, and by waiting for the invitation before offering your view. Others' questions are the door through which your clarity enters the world."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Fixed Map",
+   "text": "Your dharma ripens in place, around one way of seeing. The purpose is a single framework you hold for life and come to understand completely: the map you were born with, drawn finer every year. When new systems tempt you, return to your map; it already holds more than you have read. In practice, keep one notebook for the framework and add to it whenever life confirms or corrects it."
+  }
+ },
+ "18": {
+  "Dharma Right Angle": {
+   "name": "the Mender's Bench",
+   "text": "Your dharma ripens by improving what you are given, and improving it with care. The fruit is a life of mending: habits, tools, systems and rules made better, one at a time. You mature by learning which things to repair and which to set down for good. Keep working at the bench; each careful fix takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Heirloom Restored",
+   "text": "Your dharma ripens by returning to what was handed down and correcting it with love. The fruit comes through your family and lineage: the patterns that hurt, mended; the ones that serve, honoured. You mature by going back to what your elders left unfinished or broken. The work is theirs and yours at once."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the One Repair",
+   "text": "Your dharma ripens in place, around one thing that needs mending all your life: a pattern, a craft or a wound in the family line. The purpose is not to find new things to correct but to complete this one, more deeply each year. When you are tempted to fix everything, return to the one repair that is yours. In practice, name the one repair out loud, and give it a little steady work each week rather than a rescue now and then."
+  }
+ },
+ "19": {
+  "Dharma Right Angle": {
+   "name": "the Provider's Table",
+   "text": "Your dharma ripens by sensing what people need and providing it, from a place where your own needs are met. The fruit is a table at which others are fed, and you with them. You mature by widening the circle you can care for, never by emptying yourself. Feed yourself first, then set the table further; that is the road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Returning Hand",
+   "text": "Your dharma ripens through the people who provided for you, and those you will provide for. The fruit comes in exchange: care received, care returned, care passed on. You mature by going back to where your needs were met, or not met, and making peace with both. The bond between giver and receiver is your teacher."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Tended Need",
+   "text": "Your dharma ripens in place, around one essential need you were born attuned to: belonging, food, shelter, touch. The purpose is to understand that need, in yourself and in others, more deeply all your life. When you are pulled toward meeting every need, return to the one you know best. In practice, notice where that need is unmet around you, and meet it once a week in a small, reliable way."
+  }
+ },
+ "20": {
+  "Dharma Right Angle": {
+   "name": "the Clear Word Now",
+   "text": "Your dharma ripens by saying what is true right now, more simply each time. The fruit is presence made into speech: plain words, spoken with full attention, that change the moment they land in. You mature by stopping, noticing and naming what is, again and again. Keep speaking the present; that is the road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Witness's Voice",
+   "text": "Your dharma ripens through bearing witness to others. The fruit comes when you say aloud what someone else is living but cannot name, or what your people saw and never spoke. You mature by returning to moments that went unsaid. Others' unspoken present is the field where your voice comes of age."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Standing Moment",
+   "text": "Your dharma ripens in place, in the present itself. The purpose is a lifelong practice of now: the same awareness, the same plain speech, deepened until you can be fully here in any circumstance. When your mind runs ahead or behind, return to this moment. It is the whole of the cross."
+  }
+ },
+ "21": {
+  "Dharma Right Angle": {
+   "name": "the Firm Hand",
+   "text": "Your dharma ripens by taking charge when something needs fixing, and doing it cleanly. The fruit is control used well: decisive when it is needed, released when the work is done. You mature by learning, step by step, to hold power without gripping it. Each clean handover takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Returned Reins",
+   "text": "Your dharma ripens through others' authority: those who controlled you, and those you will hold in charge for a time. The fruit comes when you learn to give control back. You mature by returning to the places where power was misused, by you or upon you, and using it fairly this time. The reins are always someone's to hand on."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Iron Ring",
+   "text": "Your dharma ripens in place, in one domain you are made to manage. The purpose is responsibility for a single sphere, held for life, until your stewardship of it is beyond question. When you are tempted to take charge of everything, return to your ring; the strength lies there. In practice, write down what lies inside your ring and what lies outside it, and let go of the outside."
+  }
+ },
+ "22": {
+  "Dharma Right Angle": {
+   "name": "the Open Hall",
+   "text": "Your dharma ripens by making rooms feel good, and making more of them. The fruit is grace in company: gatherings where each person is met in what they actually need. You mature by noticing further, giving more exactly and widening the hall over the years. Each person put at ease takes you along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Remembered Guest",
+   "text": "Your dharma ripens through those who welcomed you, and those you were not able to welcome in time. The fruit comes in hospitality that returns: you give others the grace you received, and you go back to tend the people you overlooked. Your gatherings are the field of this cross; the guests are its teachers. In practice, think of one person you once left out, and make them welcome now."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Hearth-Grace",
+   "text": "Your dharma ripens in place, at one hearth. The purpose is to be, all your life, the one who makes this home or this circle gracious. It deepens through constancy, not variety. When the world asks you to host everyone, return to the hearth that is yours to warm."
+  }
+ },
+ "23": {
+  "Dharma Right Angle": {
+   "name": "the Translator's Road",
+   "text": "Your dharma ripens by taking strange new ideas and putting them into words others can grow from. The fruit is insight made usable. You mature by rewriting, simplifying and saying it again until people can repeat it back to you. Each idea made clear takes you further along this road; keep translating."
+  },
+  "Dharma Left Angle": {
+   "name": "the Interpreter of Elders",
+   "text": "Your dharma ripens through ideas older than you. The fruit comes when you take what earlier thinkers saw, often misunderstood or forgotten, and make it plain for the people of now. You mature by returning to the strange teachers and translating them for others. Your clarity is a bridge between minds."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Plain Rune",
+   "text": "Your dharma ripens in place, around one insight you will spend your life making plain. The purpose is not many new ideas but one, said ever more simply until a child could grasp it. When new notions tempt you, return to the rune you were given to carve. In practice, write the insight in one sentence each year, and see how much simpler it has become."
+  }
+ },
+ "24": {
+  "Dharma Right Angle": {
+   "name": "the Spiral Stair",
+   "text": "Your dharma ripens by going over the same thoughts until you know what to keep. The fruit is understanding reached by return: each pass climbs a step higher on the same stair. You mature by trusting the circling instead of fighting it, and by letting what survives three passes grow. Keep climbing; the view widens."
+  },
+  "Dharma Left Angle": {
+   "name": "the Remembered Path",
+   "text": "Your dharma ripens by returning to old ideas, your own and other people's, and finding what in them still lives. The fruit comes through the thinkers and the memories of your people. You mature by revisiting what was set aside and giving it room. Others' unfinished thoughts are the soil of yours."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Turning Stone",
+   "text": "Your dharma ripens in place, around one thought turned over for a lifetime. The purpose is to know a single question completely, from every side. When the mind wants new subjects, return to the stone in your hand; it has more faces than you have seen. In practice, give the question a regular hour, and write down each new face of it as it turns."
+  }
+ },
+ "25": {
+  "Dharma Right Angle": {
+   "name": "the Unscored Heart",
+   "text": "Your dharma ripens by loving without keeping score, more freely each time. The fruit is a heart that passes through endings and beginnings without closing. You mature by doing loving things for their own sake, marking each ending, and starting fresh. Every unscored kindness takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Healed Beloved",
+   "text": "Your dharma ripens through the people you have loved and lost, and those who loved you imperfectly. The fruit comes when you return to them, in person or in memory, and love again without the old ledger. You mature through others' hearts. Grief and forgiveness are the paths of this cross."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Innocent Flame",
+   "text": "Your dharma ripens in place, in a love you were born with. The purpose is to keep it innocent through everything life does to it: the same open heart, burning steadier with age. When the world teaches you to guard it, return to the flame; it is the whole of the purpose. In practice, do one loving thing a week for no return, and notice the flame steady when you do."
+  }
+ },
+ "26": {
+  "Dharma Right Angle": {
+   "name": "the Honest Bargain",
+   "text": "Your dharma ripens by offering what you have honestly and showing people how to get from here to there. The fruit is trust built deal by deal: people who know you, buying what truly helps them. You mature by telling the truth about your offer and keeping your word, again and again. Each honest bargain takes you further."
+  },
+  "Dharma Left Angle": {
+   "name": "the Trader's Kin",
+   "text": "Your dharma ripens through your network: the people you know, the ones who taught you to persuade and the ones who trust you now. The fruit comes in reciprocity. You mature by returning to old contacts with something genuinely useful to give. Others' trust is the currency of this cross; spend it well."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Kept Word",
+   "text": "Your dharma ripens in place, around one promise you make to the world. The purpose is a lifetime of standing behind a single offer until your word on it is unshakeable. When you are tempted to sell everything, return to the one thing you truly vouch for. In practice, put your name only to what you would still defend in ten years."
+  }
+ },
+ "27": {
+  "Dharma Right Angle": {
+   "name": "the Strengthening Bowl",
+   "text": "Your dharma ripens by caring for people in ways that make them stronger. The fruit is nourishment that builds independence: the skill taught instead of the task done. You mature by caring further and more wisely, and by feeding yourself as you go. Each person left stronger takes you along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Ancestors' Table",
+   "text": "Your dharma ripens through those who fed you, and those whose care you will carry on. The fruit comes in lineage: recipes, remedies, ways of tending passed from hand to hand. You mature by returning to how your people cared for each other and choosing what to keep. Others' care is the root of yours."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Root Kitchen",
+   "text": "Your dharma ripens in place, in one kind of care you are made for. The purpose is a lifetime of nourishing the same people, the same place or the same need, deepening until your care becomes a home. When you are tempted to care for everyone, return to your kitchen. In practice, keep a regular time for that care, the same meal, visit or tending, and let it become a rhythm others can count on."
+  }
+ },
+ "28": {
+  "Dharma Right Angle": {
+   "name": "the Chosen Struggle",
+   "text": "Your dharma ripens by fighting for something that means something, and knowing what it is. The fruit is a life spent on a struggle worth losing for. You mature by choosing your battles more truly each time, and by giving yourself fully to the one that matters. Keep struggling for meaning; that is the road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Unfinished Battle",
+   "text": "Your dharma ripens by taking up struggles others began. The fruit comes through those who fought before you, for justice, for survival, for a cause, and whose fight you inherit. You mature by returning to what your people could not finish and carrying it a step further. The struggle is shared, and so is the meaning."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Lifelong Stand",
+   "text": "Your dharma ripens in place, on one hill you will hold for life. The purpose is a single meaning worth every risk, defended more wisely as you age. When smaller fights pull at you, return to your stand; the meaning there is the whole of your purpose. In practice, write down what your stand is for, and check each new fight against it before you join in."
+  }
+ },
+ "29": {
+  "Dharma Right Angle": {
+   "name": "the Whole Yes",
+   "text": "Your dharma ripens by saying yes with your whole self, but only to what you truly want, and on clear terms. The fruit is commitment that sees things through. You mature by asking your gut before each yes, naming your terms and then giving everything. Each wholehearted yes takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Honoured Vow",
+   "text": "Your dharma ripens through the commitments of others: promises made to you, vows your family kept or broke, and the people who depend on your word. The fruit comes when you return to old commitments and either keep them fully or release them honestly. Others' devotion teaches you yours. In practice, list the promises you are still carrying, and keep or release one of them this month."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Deep Water",
+   "text": "Your dharma ripens in place, in one commitment you dive into for life. The purpose is a single yes, lived all the way down: a person, a path or a practice. When new commitments tempt you, return to the deep water; the fruit lies at the bottom. In practice, check your yes against your gut once a season, and renew it out loud when it holds."
+  }
+ },
+ "30": {
+  "Dharma Right Angle": {
+   "name": "the Lit Torch",
+   "text": "Your dharma ripens by wanting deeply and pointing that wanting at something worth burning for. The fruit is desire turned to purpose: the flame aimed, not scattered. You mature by naming what you want most each season and feeding it on purpose. Carry the torch further; that is the road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Kindled Longing",
+   "text": "Your dharma ripens through others' longings: the dreams your elders never lived, and the hopes of the people you love. The fruit comes when you take up a wish handed to you and either fulfil it or set it free. You mature by returning to old fires. The longing is inherited, and its fulfilment is yours."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Undying Ember",
+   "text": "Your dharma ripens in place, around one desire you carry all your life. The purpose is not to have it satisfied but to tend it well, an ember that warms everything you do. When new wants flare, return to the ember; it is the true fire. In practice, name the desire plainly once a year, and give it one real hour every week."
+  }
+ },
+ "31": {
+  "Dharma Right Angle": {
+   "name": "the Speaking Lead",
+   "text": "Your dharma ripens by leading with your voice, and leading further each time. The fruit is influence that serves: you speak for a group and they move. You mature by stepping into the role, finding your own way of leading and listening as you go. Each time you speak for others well, you go further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Successor's Voice",
+   "text": "Your dharma ripens through those who held your role before you. The fruit comes in succession: you honour the voices that led, learn from their mistakes and speak for the people they could not reach. You mature by returning to your predecessors. Your voice is the newest in a long line."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Chosen Voice",
+   "text": "Your dharma ripens in place, as the voice of one group, held for life. The purpose is to speak for the same people, more truly every year, until your words and their needs are one. When you are tempted to speak for everyone, return to your people. In practice, ask your people each season what they need said, and say it for them."
+  }
+ },
+ "32": {
+  "Dharma Right Angle": {
+   "name": "the Lasting Root",
+   "text": "Your dharma ripens by sensing what will last and backing it through the lean years. The fruit is endurance: projects, bonds and values that are still standing long after others fail. You mature by asking, each time, what will still be worth it in seven years, and holding on to that. Keep backing what lasts; that is the road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Ancestral Root",
+   "text": "Your dharma ripens by returning to what has already lasted: the traditions, values and ways your people kept alive. The fruit comes through continuity. You mature by asking what your elders preserved and why, then carrying it through your own lean seasons. Others' endurance is your inheritance."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Unfelled Oak",
+   "text": "Your dharma ripens in place, as one thing that lasts. The purpose is continuity itself: the same value, the same commitment, the same root, held through every season of your life. When change tempts you, return to the oak; it is the purpose. In practice, every year, name what you are keeping alive and what it costs you, and choose it again."
+  }
+ },
+ "33": {
+  "Dharma Right Angle": {
+   "name": "the Saga-Writer",
+   "text": "Your dharma ripens by living through things, stepping back and telling what they taught you. The fruit is memory turned into wisdom: each chapter of your life written down once you understand it. You mature by retreating after every big season and returning with its lesson. Keep living and keep writing; the saga is the road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Keeper of Old Tales",
+   "text": "Your dharma ripens through the stories of others: the ones your elders told, the ones nobody wrote down, and the ones people bring you in confidence. The fruit comes when you gather those memories and give them back as wisdom. You mature by returning to the past of your people and listening before you speak. In practice, record one elder's story this year, and write down what it teaches before you pass it on."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Quiet Hall",
+   "text": "Your dharma ripens in place, in a single room of retreat. The purpose is a lifelong rhythm of withdrawing to remember and coming out to share, always around the same story. When the world wants you constantly present, return to the quiet hall; the wisdom grows there. In practice, keep a set retreat, a day a month or a week a year, and come back each time with one thing to share."
+  }
+ },
+ "34": {
+  "Dharma Right Angle": {
+   "name": "the Clearing Axe",
+   "text": "Your dharma ripens by putting your strength to work on what truly needs doing, and finishing it. The fruit is power well aimed: one clearing made, then the next. You mature by naming what owns your energy and redirecting it toward what you choose. Each finished clearing takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Strong Back for Others",
+   "text": "Your dharma ripens through those your strength serves, and those whose strength once carried you. The fruit comes when your power lifts what others cannot. You mature by returning to where you were helped and doing the same for someone else. Others' burdens are the measure of your strength."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Unbroken Arm",
+   "text": "Your dharma ripens in place, in one task your strength is made for. The purpose is a single labour carried all your life with steady, clean power. When restlessness pulls you toward every task in sight, return to the one your arm was made to lift. In practice, give that task your best hours, and keep the rest of your strength from scattering."
+  }
+ },
+ "35": {
+  "Dharma Right Angle": {
+   "name": "the Wayfarer's Tally",
+   "text": "Your dharma ripens by trying new things and living each one all the way through. The fruit is experience that adds up to something you can share. You mature by finishing each experience before reaching for the next, and by counting what each one taught you. Keep travelling, fully; the tally is the road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Traveller's Return",
+   "text": "Your dharma ripens through the experiences of others: the ones who went before you, and the ones who will come after and need your account. The fruit comes when you go back over where you have been and hand on what you found. You mature by turning your past journeys into guidance for others. In practice, write down one journey from your past each season, and hand the account to someone about to set out."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Deep Journey",
+   "text": "Your dharma ripens in place, through one experience lived to its depths. The purpose is not many roads but one, travelled so fully that it holds everything. When novelty calls, return to the journey you are already on; it is not finished. In practice, keep a log of the journey, and reread it before you start anything new."
+  }
+ },
+ "36": {
+  "Dharma Right Angle": {
+   "name": "the Lantern Through Dark",
+   "text": "Your dharma ripens by going through hard times fully, and coming out with a light for the next ones. The fruit is crisis turned into a map. You mature by letting each dark season be what it is, then naming what helped. Every crisis survived and understood takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Guide for the Grieving",
+   "text": "Your dharma ripens through other people's dark times. The fruit comes when you sit with someone still in their crisis and tell them what helped you through yours. You mature by returning to the hard seasons of your family and your own past, and finding their lessons. Others' darkness is where your lantern shines."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Night-Watch",
+   "text": "Your dharma ripens in place, around one darkness you know intimately. The purpose is to understand a single kind of crisis so deeply that you can stand watch for others through it, all your life. When you wish for an easier calling, return to the watch. In practice, write down what got you through, and keep it ready for the next person who needs it."
+  }
+ },
+ "37": {
+  "Dharma Right Angle": {
+   "name": "the Fair Table",
+   "text": "Your dharma ripens by making agreements that keep a family, home or group steady, and keeping your side warmly. The fruit is belonging built on fairness. You mature by speaking each agreement aloud and widening the table over the years. Each kept bargain of care takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Kin-Mender",
+   "text": "Your dharma ripens through your kin: those you were born to and those you choose. The fruit comes when you return to the old agreements in your family, some fair, some not, and renew them. You mature by tending others' bonds as well as your own. The family is the field of this cross."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Clan Hearth",
+   "text": "Your dharma ripens in place, in one family or community held for life. The purpose is to be its steady centre: the same warmth, the same fairness, given faithfully across the years. When you are pulled toward bigger circles, return to your clan; the purpose lives there. In practice, hold one regular gathering, a meal or a meeting, and keep its agreements spoken and fair."
+  }
+ },
+ "38": {
+  "Dharma Right Angle": {
+   "name": "the Worthy Fight",
+   "text": "Your dharma ripens by choosing what is worth standing up for, and standing up for it more wisely each time. The fruit is struggle that brings understanding, and allies where there were opponents. You mature by fighting to understand rather than to win. Each worthy fight takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Ancestor's Stand",
+   "text": "Your dharma ripens through those who stood up before you. The fruit comes when you take up the causes your people fought for, or failed to fight for, and stand for them now. You mature by returning to old conflicts and finding their meaning. Others' courage is your inheritance."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Shield-Wall",
+   "text": "Your dharma ripens in place, in one stand you hold your whole life. The purpose is opposition with purpose: the same thing defended, more cleanly every year. When you are tempted into every quarrel, return to the wall that is yours to hold. In practice, put your stand into a sentence, and measure every conflict against it before you step in."
+  }
+ },
+ "39": {
+  "Dharma Right Angle": {
+   "name": "the Waking Question",
+   "text": "Your dharma ripens by asking the questions that wake people up, and staying kind while they answer. The fruit is spirit stirred in others. You mature by learning which questions open people and which shut them, and by asking more truly each time. Each person woken gently takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Stirred Ember",
+   "text": "Your dharma ripens through the people who provoked you into life, and those you now provoke. The fruit comes when you return to old challenges, the ones that stung and the ones that woke you, and find what they gave. You mature through others' awakening. The stirring passes from hand to hand."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Constant Spark",
+   "text": "Your dharma ripens in place, around one question you ask all your life. The purpose is to keep a single spark alive in the people near you, to keep them from falling asleep to what matters. When you are tempted to provoke everything, return to the one question that is yours. In practice, ask that question once a week, gently, of someone who has gone quiet."
+  }
+ },
+ "40": {
+  "Dharma Right Angle": {
+   "name": "the Earned Rest",
+   "text": "Your dharma ripens by working fairly and then truly resting. The fruit is a life where work stays a gift and the rest is honestly earned. You mature by naming your terms, doing the work and taking the thanks. Each honest cycle of effort and rest takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Recognised Labour",
+   "text": "Your dharma ripens through the work of others: those who laboured for you unseen, and those who now labour alongside you. The fruit comes when you return to that labour and recognise it, and when you ask, without shame, for recognition of your own. You mature in the fair exchange between people. In practice, thank one person whose labour went unseen, and name, plainly, what your own work is worth."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Solitary Hall",
+   "text": "Your dharma ripens in place, in the rhythm of being alone and then giving. The purpose is a lifelong balance of solitude and service around one kind of work. When the world asks for all your time, return to the hall where you rest alone; the gift is made there. In practice, guard your time alone as part of the work, not as a break from it."
+  }
+ },
+ "41": {
+  "Dharma Right Angle": {
+   "name": "the First Step Taken",
+   "text": "Your dharma ripens by choosing one dream and taking the first real step toward it. The fruit is imagination turned into beginnings. You mature by choosing more wisely among your daydreams and stepping sooner each time. Every dream begun takes you further along this road; keep stepping."
+  },
+  "Dharma Left Angle": {
+   "name": "the Dream Inherited",
+   "text": "Your dharma ripens through the dreams of others: the hopes your elders never lived out, and the visions of the people you love. The fruit comes when you take up an inherited dream and give it a real beginning. You mature by returning to old longings and choosing which to start. In practice, ask an elder what they once hoped for, and take one step toward a piece of it."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Seed-Dream",
+   "text": "Your dharma ripens in place, around one dream you carry from beginning to end. The purpose is a single vision, held and begun again each season until it is real. When new fantasies tempt you, return to the seed-dream; it is the purpose. In practice, take one real step toward the dream every season, however small."
+  }
+ },
+ "42": {
+  "Dharma Right Angle": {
+   "name": "the Closed Circle",
+   "text": "Your dharma ripens by finishing things properly and carrying the lesson into the next cycle. The fruit is growth built on clean endings. You mature by closing, clearing up and writing down what each round taught you before beginning again. Each completed cycle takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Finished Inheritance",
+   "text": "Your dharma ripens by completing what others left undone. The fruit comes through the unfinished work of your family and teachers: the projects, promises and cycles they could not close. You mature by returning to those loose ends and finishing them with care. Others' beginnings meet your endings."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Full Year",
+   "text": "Your dharma ripens in place, in one cycle you will see all the way round. The purpose is a single long work, grown and completed across your whole life. When new cycles call, return to the one you are already in; it has not reached its harvest. In practice, mark each year's stage of the cycle with a short note of what has grown and what is still to come."
+  }
+ },
+ "43": {
+  "Dharma Right Angle": {
+   "name": "the Clear Knowing",
+   "text": "Your dharma ripens by trusting what you know deep down, and learning to explain it simply. The fruit is insight that lands with authority. You mature by writing it privately first, then saying it plainly when the time is right. Each insight made clear takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Heard Seer",
+   "text": "Your dharma ripens through those who did not understand you, and those who finally will. The fruit comes when you return to the insights you once said too soon, and find words others can take in. You mature through being heard. Others' understanding is the gate through which your knowing becomes useful."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Inner Ear",
+   "text": "Your dharma ripens in place, in one deep inner knowing you will listen to all your life. The purpose is to hear that voice ever more truly and say what it says ever more plainly. When outside noise grows loud, return to the inner ear. In practice, write down what the inner voice says, and wait until you can say it simply before you say it aloud."
+  }
+ },
+ "44": {
+  "Dharma Right Angle": {
+   "name": "the Talent-Finder",
+   "text": "Your dharma ripens by seeing the patterns in people and helping them land where they will thrive. The fruit is an instinct for people that others trust. You mature by noticing more truly and placing people more wisely each time. Each person well placed takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Pattern-Reader of the Line",
+   "text": "Your dharma ripens by recognising the patterns you inherited: the talents and the troubles that run through your people. The fruit comes when you return to those patterns and help others, your family first, to use the gifts and leave the rest. You mature by seeing in others what was handed down. In practice, name one gift and one trouble that run in your family, and help one relative use the first."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Keen Nose",
+   "text": "Your dharma ripens in place, in one instinct you hold all your life: a sense for people, for danger, for what will work. The purpose is to sharpen that one sense until it is unerring. When you are tempted to doubt it, return to what the nose already knows. In practice, write down your first read of a person or a situation, and check it later to see how often it was right."
+  }
+ },
+ "45": {
+  "Dharma Right Angle": {
+   "name": "the Open Storehouse",
+   "text": "Your dharma ripens by gathering resources and sharing them out fairly. The fruit is trust: people let you hold things because they see you give. You mature by gathering more and sharing better as your circle grows. Each fair sharing takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Kin-Keeper's Hoard",
+   "text": "Your dharma ripens through what was gathered for you and what you will pass on. The fruit comes in stewardship of an inheritance: land, money, knowledge or tools held by your people. You mature by returning to how resources were shared, or hoarded, in your family, and sharing them better now. In practice, take stock of what came to you from your people, and share part of it on purpose this year."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Gathering Hall",
+   "text": "Your dharma ripens in place, in one hall where people and resources come together. The purpose is to be its keeper for life, gathering and distributing with the same fairness every year. When larger halls beckon, return to the one in your keeping. In practice, keep an open account of what comes in and what goes out, so everyone can see the sharing is fair."
+  }
+ },
+ "46": {
+  "Dharma Right Angle": {
+   "name": "the Fortunate Step",
+   "text": "Your dharma ripens by trusting your body and arranging your life to suit it. The fruit is being in the right place at the right time, more often each year. You mature by asking the body what it needs, giving it that and following where it leads. Each step taken in the body takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Body's Ancestry",
+   "text": "Your dharma ripens through the bodies you came from: your inheritance of strength and weakness, gift and limit. The fruit comes when you return to that inheritance with love and care for it. You mature by learning from how your elders lived in their bodies. Others' flesh is the root of yours."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Home in the Bones",
+   "text": "Your dharma ripens in place, in your own body, inhabited for life. The purpose is to be fully at home in it, more completely every year. When the mind pulls you away from the flesh, return to the bones; the luck of this cross lives there. In practice, give your body one thing it asks for each day, and rearrange one part of your life around it each year."
+  }
+ },
+ "47": {
+  "Dharma Right Angle": {
+   "name": "the Slow Clearing",
+   "text": "Your dharma ripens by letting confusion settle one piece at a time until the meaning comes. The fruit is the past made sense of, slowly and truly. You mature by writing down each piece without forcing the answer. Each understanding that arrives on its own takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Ancestors' Riddle",
+   "text": "Your dharma ripens through what your people lived and never understood. The fruit comes when you return to old family confusions and let their meaning arrive in you. You mature by holding others' unsolved pieces patiently. The answers are theirs and yours at once."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Settling Pool",
+   "text": "Your dharma ripens in place, around one great confusion you will understand slowly over your whole life. The purpose is not to solve it quickly but to let it clear, year by year. When you are tempted to force an answer, return to the pool and wait. In practice, write down each piece as it comes, and reread the pieces once a year to see what has settled."
+  }
+ },
+ "48": {
+  "Dharma Right Angle": {
+   "name": "the Bucket Lowered",
+   "text": "Your dharma ripens by sharing what you know before you feel ready. The fruit is knowledge that deepens as you give it away. You mature by teaching imperfectly and learning as you go. Each bucket lowered and drawn up full takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Ancestral Well",
+   "text": "Your dharma ripens through the knowledge others dug before you. The fruit comes when you return to old learning, the traditions and teachers who filled the well, and draw from it for the people of now. You mature by honouring the diggers and sharing the water. In practice, study one old teacher or tradition this year, and teach one thing from it to someone younger."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Bottomless Well",
+   "text": "Your dharma ripens in place, in one depth of knowledge you sound all your life. The purpose is to go further down the same well rather than dig new ones. When shallower water tempts you, return to the depths you already know. In practice, keep studying the same subject, and teach a little of it each year as you go deeper."
+  }
+ },
+ "49": {
+  "Dharma Right Angle": {
+   "name": "the Fair Turning",
+   "text": "Your dharma ripens by changing the rules that have stopped working, fairly and in the open. The fruit is change on principle, not reaction. You mature by naming what must change, saying clearly who it serves and carrying it through. Each fair turning takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Renewed Law",
+   "text": "Your dharma ripens through the rules others made: the customs of your family, the laws of your community and the principles of your teachers. The fruit comes when you return to them and renew what is living, retire what is dead and honour both. You mature by reforming what you inherited rather than tearing it down. In practice, take one family or community rule, ask why it was made, and renew or retire it openly."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Standing Principle",
+   "text": "Your dharma ripens in place, around one principle you will hold all your life. The purpose is to live by it so steadily that it becomes a law others can lean on. When revolution tempts you, return to the principle; it is the purpose. In practice, check each big decision against the principle, and say so when you hold to it."
+  }
+ },
+ "50": {
+  "Dharma Right Angle": {
+   "name": "the Living Rule",
+   "text": "Your dharma ripens by keeping the values of a household or group alive, testing them and changing what no longer serves. The fruit is people who feel safe under your care. You mature by asking each season whether the rules still serve. Each value kept alive takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Guardian's Inheritance",
+   "text": "Your dharma ripens through the values handed down to you: the ways your people kept each other safe. The fruit comes when you return to those values, test them honestly and carry forward what is good. You mature as a guardian of what others built. Their care becomes yours."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Iron Cauldron",
+   "text": "Your dharma ripens in place, as the keeper of one set of values for life. The purpose is to hold the same pot over the same fire, tending what is cooked in it for your people. When other duties pull at you, return to the cauldron; the nourishment is there. In practice, test one value a season, does it still keep people well, and keep or change it in the open."
+  }
+ },
+ "51": {
+  "Dharma Right Angle": {
+   "name": "the Thunder Rung",
+   "text": "Your dharma ripens by shaking things up on purpose and staying for the aftershock. The fruit is shock that wakes people instead of wounding them. You mature by saying why you disrupt and by helping clear up afterwards. Each shock rung well takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Answered Shock",
+   "text": "Your dharma ripens through the shocks others brought you: the jolts, losses and surprises that woke you up. The fruit comes when you return to them, find what they taught and become steady ground for others in their own upheavals. You mature through the courage of meeting the unexpected. In practice, look back at one shock that changed you, name what it gave you, and be there for someone going through their own."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Storm-Born",
+   "text": "Your dharma ripens in place, in one great shock that shapes your whole life. The purpose is to understand that thunder from inside and to stand in it without falling. When you long for a quieter path, return to the storm; your courage was born there. In practice, tell the story of the shock to someone who needs to hear that people come through."
+  }
+ },
+ "52": {
+  "Dharma Right Angle": {
+   "name": "the Still Mountain",
+   "text": "Your dharma ripens by sitting still until you see the whole picture, then moving with focus. The fruit is stillness that becomes a resource instead of a stuckness. You mature by stopping daily and letting your attention widen. Each stillness kept takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Watchers' Peak",
+   "text": "Your dharma ripens through the patient ones who came before: elders who waited, watched and knew when to act. The fruit comes when you return to their way of keeping still and learn its timing. You mature through the stillness of others. Their patience steadies yours."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Unmoved Seat",
+   "text": "Your dharma ripens in place, in one seat of stillness held all your life. The purpose is a steady centre from which the whole can be seen. When restlessness pulls you, return to the seat; the clarity there is the purpose. In practice, keep ten still minutes a day, at the same time and in the same place."
+  }
+ },
+ "53": {
+  "Dharma Right Angle": {
+   "name": "the Followed-Through Start",
+   "text": "Your dharma ripens by beginning only what you mean to finish, and finishing it. The fruit is beginnings that become endings you are proud of. You mature by planning the first steps and keeping going. Each start carried through takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Second Beginning",
+   "text": "Your dharma ripens by returning to what others began and you could not leave alone. The fruit comes in carrying forward the starts of your family and teachers, giving their beginnings a second chance. You mature through others' unfinished starts. A beginning can belong to more than one life."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Rooted Sapling",
+   "text": "Your dharma ripens in place, in one beginning that grows all your life. The purpose is a single thing started once and tended to full height. When new starts tempt you, return to the sapling; it is still growing. In practice, give the one thing a little growth each season, and keep a record of how tall it has grown."
+  }
+ },
+ "54": {
+  "Dharma Right Angle": {
+   "name": "the Rising Road",
+   "text": "Your dharma ripens by naming your ambition without shame and climbing toward it. The fruit is rising through people rather than past them. You mature by asking those ahead of you what they did, listening and taking the next step. Each honest rise takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Lifted Lineage",
+   "text": "Your dharma ripens through the ambitions of those who came before you: the climbs your elders began and could not finish. The fruit comes when you carry your people's rise a step higher and then lift others behind you. You mature by honouring who opened the door. In practice, ask an elder what they were reaching for, and once you have climbed, reach back for someone behind you."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Single Summit",
+   "text": "Your dharma ripens in place, toward one summit you climb all your life. The purpose is a single ambition, pursued with patience until it is reached and then served. When other peaks tempt you, return to the summit that is yours. In practice, write the summit down, and take one step toward it each month."
+  }
+ },
+ "55": {
+  "Dharma Right Angle": {
+   "name": "the Tide of Feeling",
+   "text": "Your dharma ripens by feeling everything without being run by it. The fruit is a spirit that holds both the high and the low and finds the truth in each. You mature by writing the mood down and waiting a day before acting. Each wave ridden well takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Shared Weather",
+   "text": "Your dharma ripens through the moods of others: the feelings that run through your family and the people you love. The fruit comes when you return to that emotional weather, understand it and offer steadiness without denying any of it. You mature by holding others' highs and lows with yours. In practice, notice the mood that runs through your family, and meet it with steadiness rather than matching it."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Full Cup",
+   "text": "Your dharma ripens in place, in one deep feeling carried all your life. The purpose is to let that cup be full and to drink from it in every season. When you are tempted to empty it or to fear it, return to the cup; the abundance is there. In practice, give the feeling a form each week, a song, a page or a walk, so it moves instead of building up."
+  }
+ },
+ "56": {
+  "Dharma Right Angle": {
+   "name": "the Wandering Teller",
+   "text": "Your dharma ripens by gathering stories as you travel and telling them so they grow in meaning. The fruit is people gathered by your telling. You mature by noticing what each story means now that it didn't before. Each tale told truly takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Skald of the Line",
+   "text": "Your dharma ripens through the stories of your people. The fruit comes when you return to the tales your family told, or hid, and tell them again with new meaning. You mature by carrying others' stories forward. You are the newest voice in an old telling."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the One Tale",
+   "text": "Your dharma ripens in place, around one story you tell all your life. The purpose is to tell it so many times, so truly, that it becomes a teaching. When new stories tempt you, return to the one tale; it has more to say. In practice, tell the story again each year, and write down what it means to you this time."
+  }
+ },
+ "57": {
+  "Dharma Right Angle": {
+   "name": "the Quick Ear",
+   "text": "Your dharma ripens by acting on your gut in small ways, straight away. The fruit is intuition you trust because you have watched it be right. You mature by listening, acting within the hour and noticing what happens. Each instinct followed takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Inherited Sense",
+   "text": "Your dharma ripens through the intuition of others: the grandmother who knew, the teacher who sensed, the instincts that run in your people. The fruit comes when you return to that inherited knowing and trust it in yourself. You mature by listening to others' quiet warnings and your own. In practice, ask an elder about a time their instinct was right, and trust your own the next time it speaks."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Wind in the Ear",
+   "text": "Your dharma ripens in place, in one quiet inner voice listened to all your life. The purpose is to hear it more clearly every year and to follow it without needing proof. When reason drowns it out, return to the wind; it already knows. In practice, act on the voice within the hour in some small way, and keep a note of what follows."
+  }
+ },
+ "58": {
+  "Dharma Right Angle": {
+   "name": "the Joyful Mending",
+   "text": "Your dharma ripens by improving things in small, winnable steps and enjoying it. The fruit is improvement that feels like joy instead of correction. You mature by choosing one thing to make better each week and delighting in the work. Each joyful fix takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Gladdened Kin",
+   "text": "Your dharma ripens through the joy and vitality of others: the ones who delighted in you, and the ones whose lives you will make better. The fruit comes when you return to the joy you were given and pass it on as practical improvement. You mature in others' gladness. In practice, remember who once delighted in you, and give the same gladness to someone through one small improvement."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Unfading Delight",
+   "text": "Your dharma ripens in place, in one source of joy that never runs dry. The purpose is to keep that delight alive all your life and to let it feed every improvement you make. When duty dims it, return to the delight; it is the fuel. In practice, do one thing a day only because it delights you, and notice how it feeds the rest of your work."
+  }
+ },
+ "59": {
+  "Dharma Right Angle": {
+   "name": "the Honest Closeness",
+   "text": "Your dharma ripens by letting people close on honest terms. The fruit is intimacy that feels safe because it is plain. You mature by saying what you want from closeness, warmly and directly. Each wall softened honestly takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Bonds Remade",
+   "text": "Your dharma ripens through the closeness of others: the bonds you were born into, the ones that broke and the ones you will form. The fruit comes when you return to old intimacies and remake them on truer terms. You mature through others' trust. Closeness is the classroom."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Single Bond",
+   "text": "Your dharma ripens in place, in one deep bond held for life. The purpose is intimacy grown ever more honest with the same person or people. When other closeness tempts you, return to the bond; the purpose deepens there. In practice, say one honest thing each week that brings you closer."
+  }
+ },
+ "60": {
+  "Dharma Right Angle": {
+   "name": "the Shaped Vessel",
+   "text": "Your dharma ripens by accepting your limits and making something inside them. The fruit is limits that feel like a frame for creation. You mature by naming what you have been fighting and building within it. Each thing made inside a limit takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Ancestral Frame",
+   "text": "Your dharma ripens through the limits you inherited: the conditions, the circumstances, the rules your people lived inside. The fruit comes when you return to those frames, accept what is real and create within them. You mature by seeing how others built well within narrow walls. In practice, learn how an elder made something good within a hard limit, and try the same in your own."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Narrow Gate",
+   "text": "Your dharma ripens in place, through one limit you live with all your life. The purpose is to accept it so fully that it becomes the shape of your gift. When you are tempted to break it, return to the gate; your path runs through it. In practice, make one thing inside the limit each season, and notice what it lets you make that freedom would not."
+  }
+ },
+ "61": {
+  "Dharma Right Angle": {
+   "name": "the Listening Silence",
+   "text": "Your dharma ripens by listening daily for what is true and sharing what arrives. The fruit is inspiration that comes more easily and passes on. You mature by making room for silence and writing down what it brings. Each truth received and shared takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Mystics' Echo",
+   "text": "Your dharma ripens through those who listened before you: the seers, the faithful and the quiet ones of your line. The fruit comes when you return to their truths and let them speak through you again. You mature by honouring the knowing of others. In practice, read or listen to one voice from the old wisdom of your people, and write down what it stirs in you."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Inner Mystery",
+   "text": "Your dharma ripens in place, around one mystery you will contemplate all your life. The purpose is not to solve it but to know it ever more deeply. When answers tempt you, return to the mystery; the truth lives there. In practice, keep a daily time of silence with the mystery, and write down what comes."
+  }
+ },
+ "62": {
+  "Dharma Right Angle": {
+   "name": "the Exact Word",
+   "text": "Your dharma ripens by finding the right words for muddy feelings and ideas. The fruit is chaos turned into something people can work with. You mature by naming, listing and putting things on paper, more precisely each time. Each thing named truly takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Recorder of the Line",
+   "text": "Your dharma ripens through the details others left behind: records, names, facts and the small things your people knew. The fruit comes when you return to them and set them in order for those who come next. You mature by keeping accurate account of others' lives. In practice, gather the names, dates and facts of one branch of your family or community, and put them in order."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Careful Ledger",
+   "text": "Your dharma ripens in place, in one body of detail kept all your life. The purpose is precision about one thing, deepened until your account of it can be trusted completely. When the big picture tempts you away, return to the ledger. In practice, keep a running record of your subject, and correct it whenever you find a mistake."
+  }
+ },
+ "63": {
+  "Dharma Right Angle": {
+   "name": "the Fair Test",
+   "text": "Your dharma ripens by questioning your own beliefs as fairly as you would anyone else's, and keeping what holds. The fruit is doubt that becomes useful instead of anxious. You mature by testing one belief at a time. Each belief tested fairly takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Questioned Creed",
+   "text": "Your dharma ripens through the beliefs you were handed. The fruit comes when you return to the convictions of your family and teachers and test them honestly, keeping what holds and laying down what doesn't. You mature by questioning with respect. Others' certainties sharpen yours."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Lifelong Doubt",
+   "text": "Your dharma ripens in place, around one question you will test all your life. The purpose is to doubt it well, never cynically, until what remains is solid. When certainty tempts you to stop, return to the doubt; it is the work. In practice, test the question once a year as fairly as you can, and write down what still stands."
+  }
+ },
+ "64": {
+  "Dharma Right Angle": {
+   "name": "the Settling Swirl",
+   "text": "Your dharma ripens by letting ideas swirl, writing them down and coming back when they have settled. The fruit is confusion that clears on its own schedule. You mature by trusting the settling and not panicking in the swirl. Each clarity that arrives in its time takes you further along this road."
+  },
+  "Dharma Left Angle": {
+   "name": "the Ancestors' Images",
+   "text": "Your dharma ripens through the images and memories others left in you: the pictures of the past that will not let go. The fruit comes when you return to them, write them down and let their meaning come clear. You mature through the half-understood visions of those before you. In practice, write down one image from the past that will not leave you, and come back to it a week later."
+  },
+  "Dharma Juxtaposition": {
+   "name": "the Dusk Before Dawn",
+   "text": "Your dharma ripens in place, in one long confusion that clears slowly through your whole life. The purpose is to live in the not-yet-known with patience, trusting the dawn. When you wish to force the light, return to the dusk; it is already brightening. In practice, write the swirl down, leave it for a day, and read what has settled before you act."
+  }
+ }
+}

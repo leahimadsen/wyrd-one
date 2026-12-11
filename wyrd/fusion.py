@@ -18,6 +18,7 @@ from . import engine as E, rave as RV, bodygraph as BG, vargas as VG, reading_mo
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W = json.load(open(os.path.join(HERE, "lib", "fusion.json"), encoding="utf-8"))
+XC = json.load(open(os.path.join(HERE, "lib", "dharma_crosses.json"), encoding="utf-8"))
 REG = json.load(open(os.path.join(HERE, "lib", "corpus.json"), encoding="utf-8"))["REGISTER"]
 fill, GLYPH = VG.fill, VG.GLYPH
 LONG_LIFE = 90
@@ -49,11 +50,13 @@ STANDARD = {"1/3", "1/4", "2/4", "2/5", "3/5", "3/6", "4/6", "4/1", "5/1", "5/2"
 def dharma_cross(C):
     """This system's own crosses for the Dharma Design: the dharma Sun's gate against the birth Sun's on the gate wheel.
     1-31 gates ahead (the way the Sun travels): Dharma Right Angle; 1-31 behind: Dharma Left Angle; the same gate or the
-    birth Earth's gate (0 or 32): Dharma Juxtaposition. Named for the dharma Sun's gate."""
+    birth Earth's gate (0 or 32): Dharma Juxtaposition. Each of the 192 (gate x angle) has its own name, in lib/dharma_crosses.json."""
     g0, g1 = C["natal"]["personality"]["Sun"]["gate"], C["dharma"]["personality"]["Sun"]["gate"]
     n = (E.GATE_ORDER.index(g1) - E.GATE_ORDER.index(g0)) % 64
     kind = "Dharma Juxtaposition" if n in (0, 32) else "Dharma Right Angle" if n < 32 else "Dharma Left Angle"
-    return {"angle": kind, "n": n if n < 32 else 64 - n, "steps": n, "gate": g1, "name": f"{kind} Cross of {title(g1)}"}
+    own = XC[str(g1)][kind]
+    return {"angle": kind, "n": n if n < 32 else 64 - n, "steps": n, "gate": g1, "own": own["name"], "text": own["text"],
+            "name": f"{kind} Cross of {own['name']}"}
 
 
 def crosses(C):
@@ -67,6 +70,7 @@ def crosses(C):
     out = [W["CROSS_INTRO"],
            fill(W["CROSS_BIRTH"], p1=N["profile"], a1=a1, w1=A["what"], t1=A["text"], **g(N)),
            fill(W["CROSS_DHARMA2"], name=X["name"], rule=rule, w2=D["what"], t2=D["text"], **{k: v for k, v in g(Dh).items() if k != "tS"}),
+           fill(W["CROSS_OWN"], name=X["name"], text=X["text"]),
            fill(W["CROSS_TOGETHER"], w1=A["what"], w2=D["what"])]
     return f'<h3 class="rd-tier">{W["CROSS_H"]}</h3>' + "".join(f"<p>{x}</p>" for x in out)
 

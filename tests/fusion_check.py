@@ -38,7 +38,14 @@ check("same gate, or the birth Earth's gate: Dharma Juxtaposition",
 check("ahead on the wheel: Dharma Right Angle; behind: Dharma Left Angle",
       FU.dharma_cross(fake(O[10], O[11]))["angle"] == "Dharma Right Angle" and FU.dharma_cross(fake(O[10], O[9]))["angle"] == "Dharma Left Angle"
       and FU.dharma_cross(fake(O[0], O[63]))["n"] == 1 and FU.dharma_cross(fake(O[0], O[31]))["angle"] == "Dharma Right Angle")
-check("named for the dharma Sun's gate", FU.dharma_cross(fake(41, 12))["name"].endswith("Cross of Standstill"))
+XC = {k: v for k, v in FU.XC.items() if k != "_note"}
+kinds = ("Dharma Right Angle", "Dharma Left Angle", "Dharma Juxtaposition")
+allx = [XC[g][k] for g in XC for k in kinds]
+check("192 dharma crosses: every gate has all three angles", set(XC) == {str(g) for g in range(1, 65)} and all(set(v) == set(kinds) for v in XC.values()))
+check("every one of the 192 names is its own", len({x["name"] for x in allx}) == 192)
+check("every cross has a full passage, not a line", all(x["text"].count(". ") >= 3 and len(x["text"]) > 200 for x in allx))
+check("named from its own gate and angle", FU.dharma_cross(fake(O[10], O[11]))["name"] == f"Dharma Right Angle Cross of {XC[str(O[11])]['Dharma Right Angle']['name']}"
+      and FU.dharma_cross(fake(41, 41))["name"] == f"Dharma Juxtaposition Cross of {XC['41']['Dharma Juxtaposition']['name']}")
 check("words for all three dharma angles", set(W["DHARMA_ANGLE"]) == {"Dharma Right Angle", "Dharma Left Angle", "Dharma Juxtaposition"})
 
 eph = NodeEph()
@@ -62,7 +69,8 @@ for i in range(5):
         full = reading.build(C, dasha, {"name": "Test", "date": f"{y:04d}-{mo:02d}-{d:02d}"})
         heads = re.findall(r"<h2>(.*?)</h2>", full)
         check(f"chart {i + 1}: Fusing the Two Designs follows the Path of Dharma", heads.index(W["TITLE"]) == heads.index("The Path of Dharma") + 1)
-        check(f"chart {i + 1}: the Dharma Weave names both crosses", "Your dharma cross: the Dharma" in full and "Your birth cross:" in full)
+        check(f"chart {i + 1}: the Dharma Weave names both crosses", "Your dharma cross: the Dharma" in full and "Your birth cross:" in full
+              and FU.dharma_cross(C)["text"] in full)
         body = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", full))
         sents = Counter(s.strip() for s in re.split(r"(?<=[.!?])\s+", body) if len(s.strip()) > 60)
         thrice = [s for s, n in sents.items() if n >= 3]

@@ -220,7 +220,7 @@
     "0": "your birth Sun's own gate",
     "32": "your birth Earth's gate, opposite your Sun"
   },
-  "CROSS_INTRO": "Your birth cross is read the standard Human Design way, its angle set by your profile. Your Dharma Design has crosses of its own, found in this system and nowhere else: their angle is set by where the dharma Sun lands on the gate wheel against your birth Sun, ahead (Dharma Right Angle), behind (Dharma Left Angle) or on the same axis (Dharma Juxtaposition), and each is named for the gate that leads it.",
+  "CROSS_INTRO": "Your birth cross is read the standard Human Design way, its angle set by your profile. Your Dharma Design has crosses of its own, found in this system and nowhere else: their angle is set by where the dharma Sun lands on the gate wheel against your birth Sun, ahead (Dharma Right Angle), behind (Dharma Left Angle) or on the same axis (Dharma Juxtaposition), and each of the 192 (64 gates, three angles) has its own name and meaning, set by the gate that leads it.",
   "CROSS_DHARMA2": "<b>Your dharma cross: the {name}</b>, gates {pS}/{pE} | {dS}/{dE}. {rule} That makes it {w2}. {t2}",
   "CROSS_TOGETHER": "Read together: your birth cross is {w1}, and your dharma cross is {w2}. Section {SEC:Fusing the Two Designs} shows how both run at once.",
   "CENTRE_SHORT": {
@@ -229,5 +229,6 @@
     "dharma": "Open at birth, defined in the dharma: it becomes consistent as you wake its gates.",
     "fused": "Consistent only when both designs run together, as above.",
     "open": "Open in every design: read your surroundings through it, as above."
-  }
+  },
+  "CROSS_OWN": "<b>The {name}.</b> {text}"
 }
