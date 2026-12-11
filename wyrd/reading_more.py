@@ -51,7 +51,15 @@ def first(t, n=1):
     t = re.sub(r"<[^>]+>", "", t or "").strip()
     return " ".join(re.split(r"(?<=[.?!])\s+", t)[:n])
 def pair(k, v): return f'<div class="rd-pair"><em>{k}</em><span>{v}</span></div>'
-def gate_title(g): return REG.get(str(g), {}).get("t") or GATE_NAME.get(str(g), "")
+def gate_name(g):
+    """A gate's one name everywhere: the short name ("Power"). Its I Ching title is the subtitle, where there is room."""
+    return GATE_NAME.get(str(g)) or REG.get(str(g), {}).get("t", "")
+def gate_ich(g):
+    """The I Ching title, when it says something the short name does not."""
+    t = REG.get(str(g), {}).get("t", "")
+    return t if t and t != gate_name(g) else ""
+def gate_title(g):
+    return gate_name(g) + (f" ({gate_ich(g)})" if gate_ich(g) else "")
 
 
 MANDALA = json.load(open(os.path.join(HERE, "static", "mandala.json"), encoding="utf-8"))
@@ -210,7 +218,7 @@ def record(C):
     for b in ORDER:
         s, t = C["sid"][b], C["trop"][b]; r = rune_at(s, C["ascS"]); c = card_of(s, t)
         gp, gd = N["personality"].get(b), N["design"].get(b)
-        g = lambda v: f'{v["gate"]}.{v["line"]} {esc(gate_title(v["gate"]))}' if v else "—"
+        g = lambda v: f'{v["gate"]}.{v["line"]} {esc(gate_name(v["gate"]))}' if v else "—"
         rows.append(f'<tr><td>{GLYPH[b]} {b}</td><td>{lon(s)}<br><small>{lon(t)} tropical</small></td><td>{E.NAK[E.nak_index(s)]} {pada_of(s)}</td>'
                     f'<td>{r["glyph"]} {r["name"]}</td><td>{c["buddhist"]["minor"]} · {c["buddhist"]["trump"]}<br><small>{c["nordic"]["minor"]} · {c["nordic"]["trump"]}</small></td>'
                     f'<td>{g(gp)}<br><small>{g(gd)}</small></td></tr>')
@@ -334,7 +342,7 @@ def body(C):
                 feeds.append(f"""<li><b>Gate {g} {esc(gate_title(g))}</b>, carried by your {"design " if side == "design" else ""}{pl},
                   fed from <b>{n[0]} pada {pada_of(l)}</b> ({aim["aim"]}), which rules the {n[5].lower()}. {once(("nak", nk), n[6])}</li>""")
         out.append(f"""<div class="rd-entry"><h3>Channel {a}–{b} <span class="rd-side p">{ca} to {cb}</span></h3>
-          <div class="rd-hdr">{esc(gate_title(a))} · {esc(gate_title(b))}</div>
+          <div class="rd-hdr">{esc(gate_name(a))} · {esc(gate_name(b))}</div>
           <p>{first(REG.get(str(a), {}).get("e"))} {first(REG.get(str(b), {}).get("e"))}</p>
           <ul>{"".join(feeds)}</ul></div>""")
     aims = {}

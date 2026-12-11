@@ -140,7 +140,7 @@ def body(C, dasha, asks=None):
 
     # 8 · when it unfolds: every period, then the one running now
     DP = (C.get("dharma") or {}).get("personality", {})
-    gname = lambda g: REG.get(str(g), {}).get("t", "")
+    gname = MORE.gate_name
     born = C["jd"]
     def h9text(b): return f", in the {ordinal(h9(s9[b]))} Navamsha house ({life9(h9(s9[b]))})"
     gate_of = lambda b: f'{DP[b]["gate"]}.{DP[b]["line"]} {gname(DP[b]["gate"])}' if b in DP else ""
@@ -221,7 +221,7 @@ def pattern_map(C, dasha):
         house = "" if unknown else f" · {ordinal((s1[b] - a1) % 12 + 1)} house"
         cls = " ".join(c for c in ("soul" if b == ak else "", "now" if b == now else "") if c)
         N_.append(node(X[0], y, f"{GLYPH[b]} {b} · {SIGNS[s1[b]]}", _cut((VG.dignity_in(b, s1[b], C) or "shadow planet").replace("'s sign", "'s") + house, 28), cls))
-        N_.append(node(X[2], y, f"Gate {g['gate']}.{g['line']}", _cut(REG.get(str(g["gate"]), {}).get("t", ""), 24), cls))
+        N_.append(node(X[2], y, f"Gate {g['gate']}.{g['line']}", _cut(MORE.gate_name(g["gate"]), 24), cls))
     for s in groups:
         who = [b for b in rows if s9[b] == s]
         sub = (f"{ordinal((s - a9) % 12 + 1)} Navamsha house · " if not unknown else "") + " ".join(GLYPH[b] for b in who)

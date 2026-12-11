@@ -53,8 +53,9 @@ for i in range(6):
         full = reading.build(C, dasha, {"name": "Test", "date": f"{y:04d}-{mo:02d}-{d:02d}"})
         heads = re.findall(r"<h2>(.*?)</h2>", full)
         check("the whole reading builds, with every section numbered", "{{N}}" not in full and full.count('<section class="rd-sec"') == len(re.findall(r'class="rd-num">[IVXL]+<', full)))
-        check("it stands after the Dharma Weave and before the Dharma Gates",
-              heads.index("The Dharma Weave") + 1 == heads.index(W["TITLE"]) and heads.index(W["TITLE"]) + 1 == heads.index("The Dharma Gates"))
+        check("it stands after the Dharma Weave, which now holds the Dharma Gates, and before the Path of Dharma",
+              heads.index("The Dharma Weave") + 1 == heads.index(W["TITLE"]) and heads.index(W["TITLE"]) + 1 == heads.index("The Path of Dharma")
+              and full.index('<h3 class="rd-part-h">The Dharma Gates</h3>') < full.index(f"<h2>{W['TITLE']}</h2>"))
 
 print("NAVAMSHA CHECK PASSED" if not bad else f"NAVAMSHA CHECK FAILED ({bad})")
 sys.exit(1 if bad else 0)

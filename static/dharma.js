@@ -81,6 +81,7 @@ function mount(host, X){
       <div class="tw"><table class="dw-table"><tr><th scope="col">Body</th><th scope="col">Birth</th><th scope="col">Dharma</th><th scope="col">Design</th><th scope="col">Dharma design</th></tr>${rows}</table></div>
       <p class="fine">${reps.length ? `Repeating across both designs: ${reps.join(", ")}.` : "No gate repeats between your Birth and Dharma Designs."}</p>`)}
     ${step(6, "What the Dharma Design defines", `<dl class="ln-dl">
+      ${C.crosses ? `<dt>Dharma cross</dt><dd>${C.crosses.dharma} <small>(birth: ${C.crosses.birth})</small></dd>` : ""}
       <dt>${g("type")}</dt><dd>${rD.type} <small>(birth: ${rB.type})</small></dd>
       <dt>${g("authority")}</dt><dd>${rD.authority} <small>(birth: ${rB.authority})</small></dd>
       <dt>${g("definition")}</dt><dd>${rD.definition}</dd>

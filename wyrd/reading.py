@@ -3,8 +3,9 @@ The paid reading, assembled in story order from The Völva's own register.
 Every interpretive sentence comes from corpus.json; this file only chooses
 which passages a chart calls for and lays them out.
 
+  At a Glance      the reading on one page, and the chart drawn flat and as a torus (lib/reading_guide.json;
+                   drawn in the page by static/reading-figs.js)
   Prologue         a silly story of how you got here (wyrd/story.py, lib/story.json)
-  0    The Chart           the whole chart drawn, flat and as a torus (drawn in the page by static/reading-figs.js)
   I    The Seat            rising sign and mansion: frame, bearing, features
   II   The Engine          the Moon's mansion, worked in full
   III  The Matrix          Saturn as the builder of your reality, and the world seen from the Moon
@@ -12,18 +13,19 @@ which passages a chart calls for and lays them out.
   V    The Soul-Planet     the Atmakaraka and its cabinet of seven
   VI   The Clock           the periods running now, and the whole life by period
   VII  The Runes           the runes the chart lights, ranked, and the periods that wake them
-  VIII The Work            personality and design Suns and Earths, from the register
+  VIII The Work            personality and design Suns and Earths, from the register; then Where You Thrive
   IX   The Body            centres, channels, the mansions and padas that feed them, and the Harmonic Body
   X    The Body's Old Map  medical astrology: every map of the body on the ladder's seven stations (wyrd/medical.py)
-  XI   Where You Thrive    culture, places and work
-  XII  The Dharma Weave    the Pentagram Cross, the band, the dharma Suns
-       Walking the Navamsha  how the D9 unfolds beside the Rashi, in order, and the Dharma Design as a way of walking (wyrd/navamsha.py)
-  XIII The Dharma Gates   every gate the Dharma Design holds, and how to wake it (wyrd/dharma.py, lib/dharma.json)
-  XIV  The Path of Dharma  Mission, Illuminations, the Diamond
-       Fusing the Two Designs  the Birth and Dharma Designs as one bodygraph, and how to live them together (wyrd/fusion.py)
-  XV   The Numbers         life path, birthday, personal year, and the name's numbers, each on two planets
-  XVI  The Questions       every question the chart asked, gathered
-  XVII For the Record      the reference table: positions, mansions, runes, cards and gates
+  XI   The Dharma Weave    the Pentagram Cross, the band, the dharma Suns; then The Dharma Gates: the key
+                           gates in full, the rest briefly (wyrd/dharma.py, lib/dharma.json)
+  XII  Walking the Navamsha  how the D9 unfolds beside the Rashi, in order (wyrd/navamsha.py)
+  XIII The Path of Dharma  Mission, Illuminations, the Diamond; then Fusing the Two Designs (wyrd/fusion.py)
+  XIV  The Numbers         life path, birthday, personal year, and the name's numbers, each on two planets
+  XV   The Questions       every question the chart asked, gathered
+  XVI  For the Record      the reference table: positions, mansions, runes, cards and gates
+
+A section folded into a neighbour (FOLDED) keeps its own heading as a part, and references to it by name
+point to the section that holds it. The contents give each section a plain line (lib/reading_guide.json).
 
 Sections refer to each other by name ({{SEC:The Work}}, or {SEC:The Work} once an f-string has halved the braces); the numbers are filled in last.
 
@@ -44,7 +46,9 @@ from . import medical as MEDICAL
 from . import dharma as DHARMA
 from . import navamsha as NAV
 from . import fusion as FUSION
+from . import bodygraph as BG
 
+GUIDE = json.load(open(os.path.join(os.path.dirname(__file__), "..", "lib", "reading_guide.json"), encoding="utf-8"))
 CORPUS = json.load(open(os.path.join(os.path.dirname(__file__), "..", "lib", "corpus.json"), encoding="utf-8"))
 REG, ENG, NAKS, DEEP = CORPUS["REGISTER"], CORPUS["ENGINE"], CORPUS["NAKSHATRA"], CORPUS["NAK_DEEP"]
 FRAME, HOUSES, SPHERES, WALK = CORPUS["SIGN_FRAME"], CORPUS["HOUSES"], CORPUS["SPHERES"], CORPUS["SPHERE_WALK"]
@@ -106,13 +110,19 @@ def contents(body):
     import re
     items = []
     for sid, num, title in re.findall(r'<section class="rd-sec[^"]*" id="([^"]+)">\s*(?:<div class="rd-num">([^<]*)</div>)?\s*<h2>(.*?)</h2>', body):
-        items.append(f'<li><a href="#{sid}">{f"<span>{num}</span> " if num else ""}{title}</a></li>')
+        plain = GUIDE["PLAIN"].get(html.unescape(title))
+        items.append(f'<li><a href="#{sid}">{f"<span>{num}</span> " if num else ""}{title}</a>'
+                     f'{f"<small>{plain}</small>" if plain else ""}</li>')
     return (f'<nav class="rd-toc" id="contents" aria-label="Contents"><h2>Contents</h2><ol>{"".join(items)}</ol></nav>'
             '<a class="rd-totop" href="#contents" aria-label="Back to the contents">Contents ↑</a>')
 
 def section(n, title, sub, body):
     return f"""<section class="rd-sec" id="{anchor(title)}"><div class="rd-num">{{{{N}}}}</div>
       <h2>{title}</h2><div class="rd-sub">{sub}</div>{body}</section>"""
+
+def part(title, sub, body):
+    """A former section folded into its neighbour: its own heading and line, under the section's."""
+    return f"""<div class="rd-part" id="{anchor(title)}"><h3 class="rd-part-h">{title}</h3><div class="rd-sub">{sub}</div>{body}</div>"""
 
 def pair(k, v):
     return f'<div class="rd-pair"><em>{k}</em><span>{v}</span></div>'
@@ -152,7 +162,7 @@ def register_entry(gate, line, side, label, asks):
     held = MORE.once(("held",), '<div class="rd-held">This is an unconscious placement: you tend to live it before you notice it. '
                      'Its question is kept for the end of the reading.</div>', '<div class="rd-held">Its question waits at the end.</div>') if design else f'<div class="rd-ask">{R["a"]}</div>'
     return f"""<div class="rd-entry">
-      <h3>{esc(label)} · {gate}.{line} · {R['t']}
+      <h3>{esc(label)} · {gate}.{line} · {esc(MORE.gate_name(gate))}{f' <span class="rd-ich">{MORE.gate_ich(gate)}</span>' if MORE.gate_ich(gate) else ''}
         <span class="rd-side {'d' if design else 'p'}">{'design · unconscious' if design else 'personality · conscious'}</span></h3>
       {f'<p class="rd-short"><b>In short:</b> {esc(SHORT[str(gate)]["short"])}</p>' if SHORT.get(str(gate), {}).get("ok") else ""}
       <div class="rd-hdr">{R['h']} {flags}</div>
@@ -166,7 +176,7 @@ def register_brief(gate, line, side, label, where):
     """A gate the reading has already read in full: its name, its side, and where to find it. Its question is asked once, there."""
     R = REG.get(str(gate), {})
     design = side == "design"
-    return f"""<div class="rd-entry rd-brief"><h3>{esc(label)} · {gate}.{line} · {R.get('t', GATE_NAME.get(str(gate), ''))}
+    return f"""<div class="rd-entry rd-brief"><h3>{esc(label)} · {gate}.{line} · {esc(MORE.gate_name(gate))}{f' <span class="rd-ich">{MORE.gate_ich(gate)}</span>' if MORE.gate_ich(gate) else ''}
         <span class="rd-side {'d' if design else 'p'}">{'design · unconscious' if design else 'personality · conscious'}</span></h3>
       {f'<p class="rd-short"><b>In short:</b> {esc(SHORT[str(gate)]["short"])}</p>' if SHORT.get(str(gate), {}).get("ok") else ""}
       <p class="rd-note">The same gate as your {where[1]}, read in full in section {{SEC:{where[0]}}}. In the Dharma it is not a new gift
@@ -176,7 +186,7 @@ def dharma_defines(N, Dh):
     """What the dharma rave completes, beside the birth rave: channels and centres, named from the register."""
     live_d, cen_d = RV.defines(Dh)
     live_n, cen_n = RV.defines(N)
-    title = lambda g: REG.get(str(g), {}).get("t", GATE_NAME.get(str(g), ""))
+    title = MORE.gate_name
     rows = "".join(f"<tr{' class=hi' if c in live_n else ''}><td>{c[0]}–{c[1]}</td><td>{title(c[0])} · {title(c[1])}</td>"
                    f"<td>{'also at birth' if c in live_n else 'dharma only'}</td></tr>" for c in live_d)
     return f"""<h3 class="rd-tier">What the dharma defines</h3>
@@ -188,7 +198,7 @@ def dharma_defines(N, Dh):
 def dharma_table(N, Dh):
     """Every body, birth beside dharma, with the register's name for each dharma gate."""
     order = ["Sun", "Earth", "Moon", "Rahu", "Ketu", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto"]
-    title = lambda g: REG.get(str(g), {}).get("t", GATE_NAME.get(str(g), ""))
+    title = MORE.gate_name
     rows = []
     for b in order:
         for side, lab in (("personality", ""), ("design", "design ")):
@@ -242,6 +252,63 @@ def harmonic_body():
       <p>Tap a station, or the planet beside it, to wake it, and drag to turn the figure. The buttons lay your Birth Design
       and your Dharma Design over the body, and the Descent scan wakes the stations one by one from the crown.</p>
       <div class="rd-plate rd-hb"><div data-fig="harmonic"></div></div>"""
+
+
+# sections folded into a neighbour: a reference to the old name points to the section that now holds it
+FOLDED = {"Fusing the Two Designs": "The Path of Dharma", "The Dharma Gates": "The Dharma Weave", "Where You Thrive": "The Work"}
+
+
+def steps_now(C, dasha, N, seq):
+    """The first step of the incarnate path whose period is running now, if any: (sphere, gate)."""
+    for names in seq.values():
+        for n in names:
+            _, col, body, _ = next(s for s in SPHERES if s[0] == n)
+            g = N[col].get(body)
+            act = g and activation(g["gate"], g["line"], C, dasha, n)
+            if act and act["state"] == "running now":
+                return n, g["gate"]
+    return None
+
+
+def glance(C, dasha, N, Dh, e, step):
+    """The whole reading on one page: who, how to work, when, the two crosses, three things to start with, and the chart."""
+    G = GUIDE
+    def f(k, **kw):                                 # fill the named slots; {SEC:...} is left for the numbering
+        t = G[k]
+        for n, v in kw.items(): t = t.replace("{" + n + "}", str(v))
+        return t
+    A = BG.analyse(N)
+    unknown = bool(C.get("unknownTime"))
+    sign = lambda b: E.SIGNS[math.floor(E.norm(C["sid"][b]) / 30)]
+    moon_nak = NAKS[E.nak_index(C["sid"]["Moon"])][0]
+    signs = (f"{sign('Sun')} Sun · {sign('Moon')} Moon ({moon_nak})" +
+             ("" if unknown else f" · {E.SIGNS[math.floor(E.norm(C['ascS']) / 30)]} rising"))
+    cur, a = dasha["cur"], dasha["curA"]
+    X = FUSION.dharma_cross(C)
+    P = N["personality"]; Dd = N["design"]
+    cross_g = f"{P['Sun']['gate']}, {P['Earth']['gate']}, {Dd['Sun']['gate']}, {Dd['Earth']['gate']}"
+    sun = P["Sun"]["gate"]
+    short = lambda g: SHORT.get(str(g), {}).get("short", "") if SHORT.get(str(g), {}).get("ok") else ""
+    three = [(f("THREE_MIND", nak=e[0]), e[7], "The Engine"),
+             (f("THREE_SUN", gate=sun, name=MORE.gate_name(sun)), short(sun), "The Work")]
+    if step and step[1] != sun:
+        three.append((f("THREE_STEP", sphere=step[0], gate=step[1], name=MORE.gate_name(step[1])), short(step[1]), "The Path of Dharma"))
+    else:
+        ds = Dh["personality"]["Sun"]["gate"]
+        three.append((f("THREE_DHARMA", gate=ds, name=MORE.gate_name(ds)), short(ds), "The Dharma Weave"))
+    lis = "".join(f"<li><b>{lab}</b> {txt} <span class=\"rd-note\">Section {{SEC:{sec}}}.</span></li>" for lab, txt, sec in three if txt)
+    return f"""<section class="rd-sec rd-glance" id="{anchor(G['GLANCE_TITLE'])}">
+      <h2>{G['GLANCE_TITLE']}</h2><div class="rd-sub">{G['GLANCE_SUB']}</div>
+      <p>{G['GLANCE_INTRO']}</p>
+      {pair(G['ROW_SIGNS_UNKNOWN' if unknown else 'ROW_SIGNS'], signs)}
+      {pair(G['ROW_TYPE'], f"<b>{A['type']}</b>, with {A['authority']} authority. {G['STRATEGY'].get(A['type'], '')} {f('TYPE_MORE')}")}
+      {pair(G['ROW_PROFILE'], f"{N['profile']}")}
+      {pair(G['ROW_NOW'], f("NOW_TEXT_SAME" if a['lord'] == cur['lord'] else "NOW_TEXT", maha=cur['lord'], antar=a['lord'], **{'from': jd_date(cur['from'])[-4:], 'to': jd_date(cur['to'])[-4:], 'antar_to': jd_date(a['to'])}))}
+      {pair(G['ROW_CROSSES'], f("CROSSES_TEXT", birth=FUSION.angle(N['profile']) + " Cross", gates=cross_g, dharma=X['name']))}
+      <h3 class="rd-tier">{G['THREE_TITLE']}</h3><ol class="rd-three">{lis}</ol>
+      <p class="rd-note">{f("QUESTIONS")}</p>
+      <h3 class="rd-tier">{G['HOW_TITLE']}</h3><p>{f("HOW")}</p>
+      <h3 class="rd-tier">{G['DRAWN_TITLE']}</h3>{chart_drawn(C)}</section>"""
 
 
 def build(chart, dasha, who):
@@ -346,12 +413,12 @@ def build(chart, dasha, who):
     out.append(section(3, "The Work", f"profile {N['profile']} · what you were born with", f"""
       <p class="rd-kenning">Personality placements are the ones you know you have. Design placements work underneath,
       out of view, and tend to show up in their difficult form until you recognise them. So the design entries give the
-      full description and keep their question for the end.</p>{work}"""))
+      full description and keep their question for the end.</p>{work}
+      {part("Where You Thrive", "culture, places and work", MORE.thrive(C))}"""))
 
     # ---------- the body ----------
     out.append(section(0, "The Body", "your centres and channels, the mansions that feed them, and the Harmonic Body", MORE.body(C) + harmonic_body()))
     out.append(section(0, MEDICAL.T["TITLE"], MEDICAL.T["SUB"], MEDICAL.body(C, dasha, asks)))
-    out.append(section(0, "Where You Thrive", "culture, places and work", MORE.thrive(C)))
 
     # ---------- V · the dharma weave ----------
     Dh = C["dharma"]
@@ -387,10 +454,9 @@ def build(chart, dasha, who):
       {cross}
       {FUSION.crosses(C)}
       {dharma_defines(N, Dh)}
-      {dharma_table(N, Dh)}"""))
+      {dharma_table(N, Dh)}
+      {part(DHARMA.T["TITLE"], DHARMA.T["SUB"], DHARMA.body(C, dasha, activation, repair, {g: w[0] for g, w in work_gates.items()}))}"""))
     out.append(section(0, NAV.W["TITLE"], NAV.W["SUB"], NAV.body(C, dasha, asks)))
-    already = {g: where[0] for g, where in work_gates.items()}     # where each gate was read in full
-    out.append(section(0, DHARMA.T["TITLE"], DHARMA.T["SUB"], DHARMA.body(C, dasha, activation, repair, already)))
 
     # ---------- VI · the Path of Dharma ----------
     def steps(rave):
@@ -404,7 +470,7 @@ def build(chart, dasha, who):
                 if not g: continue
                 k += 1
                 w = WALK.get(n, {}); R = REG.get(str(g["gate"]), {})
-                t = R.get("t", GATE_NAME.get(str(g["gate"]), ""))
+                t = MORE.gate_name(g["gate"])
                 act = activation(g["gate"], g["line"], C, dasha, n)
                 if col == "design":
                     q = MORE.once(("step-held",), '<p class="rd-step-q held">This is design-side. Read the gate\'s engine in section {{SEC:The Work}} or {{SEC:The Dharma Weave}} first; its question waits in section {{SEC:The Questions}}.</p>', '<p class="rd-step-q held">Design-side: its question waits at the end.</p>')
@@ -426,7 +492,7 @@ def build(chart, dasha, who):
             a, b = rave_n[col].get(body), rave_d[col].get(body)
             if not (a and b): continue
             same = a["gate"] == b["gate"]
-            t = REG.get(str(b["gate"]), {}).get("t", GATE_NAME.get(str(b["gate"]), ""))
+            t = MORE.gate_name(b["gate"])
             rows.append(f"<tr{' class=hi' if same else ''}><td>{n}</td><td>{a['gate']}.{a['line']}</td>"
                         f"<td>{b['gate']}.{b['line']} {t}</td><td>{'holds' if same else 'matures'}</td></tr>")
         return f'<div class="rd-tw"><table><tr><th>Sphere</th><th>Incarnate</th><th>Mature</th><th></th></tr>{"".join(rows)}</table></div>'
@@ -446,10 +512,8 @@ def build(chart, dasha, who):
       <h3 class="rd-tier">The Path of Dharma · mature</h3>
       <p>The same eleven positions read on the Dharma Design. Where a sphere repeats a gate across both paths the
       repetition is load-bearing. Where they differ, the difference is the maturation: the same spectrum, walked further.</p>{mature(N, Dh)}
-      {pair("Load-bearing", " · ".join(shared) + " repeat across both paths" if shared else "no sphere repeats — every one matures")}"""))
-
-    # ---------- fusing the two designs: the dharma sections' last word ----------
-    out.append(section(0, FUSION.W["TITLE"], FUSION.W["SUB"], FUSION.body(C, dasha, asks)))
+      {pair("Load-bearing", " · ".join(shared) + " repeat across both paths" if shared else "no sphere repeats — every one matures")}
+      {part(FUSION.W["TITLE"], FUSION.W["SUB"], FUSION.body(C, dasha, asks))}"""))
 
     # ---------- the numbers ----------
     out.append(section(0, NUMBERS.T["TITLE"], NUMBERS.T["SUB"], NUMBERS.body(C, dasha, who, asks)))
@@ -463,12 +527,14 @@ def build(chart, dasha, who):
     # ---------- for the record: the look-it-up details, kept out of the story's way ----------
     out.append(section(0, "For the Record", "every planet's position, mansion, rune, cards and gates", MORE.record(C)))
 
-    # ---------- the chart itself, drawn: first, before the Seat ----------
-    out.insert(0, section(0, "The Chart", "your whole chart, flat and as a torus", chart_drawn(C)))
+    # ---------- at a glance, with the chart drawn: first, before the prologue ----------
+    head = glance(C, dasha, N, Dh, e, steps_now(C, dasha, N, SEQ))
 
+    import re
     for i in range(len(out)):                       # number the sections in the order they stand
         out[i] = out[i].replace("{{N}}", ROMAN[i], 1)
-    import re
     num = {re.search(r"<h2>(.*?)</h2>", s).group(1): ROMAN[i] for i, s in enumerate(out)}
-    out = [re.sub(r"\{\{?SEC:(.*?)\}\}?", lambda m: num[m.group(1)], s) for s in out]
-    return STORY.tell(C, dasha, (who or {}).get("name"), ENG) + "".join(out) + chart_data(C)     # the prologue opens it, unnumbered
+    num.update({k: num[v] for k, v in FOLDED.items()})
+    body = [head, STORY.tell(C, dasha, (who or {}).get("name"), ENG)] + out
+    body = [re.sub(r"\{\{?SEC:(.*?)\}\}?", lambda m: num[m.group(1)], s) for s in body]
+    return "".join(body) + chart_data(C)     # the glance and the prologue open it, unnumbered

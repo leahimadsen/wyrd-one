@@ -93,7 +93,7 @@ check("each station in its chakra colour, violet crown to red root", [z for z in
 
 # the full reading carries it
 src = open(os.path.join(ROOT, "wyrd", "reading.py"), encoding="utf-8").read()
-check("the reading has the section, right after The Body", src.index("MEDICAL.body") > src.index("MORE.body(C)") and src.index("MEDICAL.body") < src.index("Where You Thrive\", \"culture"))
+check("the reading has the section, right after The Body", src.index("MEDICAL.body") > src.index("MORE.body(C)") and src.index("MEDICAL.body") < src.index("# ---------- V · the dharma weave"))
 
 print("MEDICAL CHECK", "PASSED" if not bad else f"FAILED ({bad})")
 sys.exit(1 if bad else 0)

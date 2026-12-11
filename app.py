@@ -380,6 +380,7 @@ def chart():
     c["extras"] = extras(EPH, c, b)
     if c.get("unknownTime"): c["extras"]["placidus"] = None     # house cusps need a birth time
     c["lex"] = lexicon(c)
+    c["crosses"] = crosses_of(c)
     from wyrd import story, reading
     c["teaser"] = story.opening(c, c["dashaTree"], d.get("name", ""), reading.ENG)     # the reading's opening, as a taste
     from wyrd import medical
@@ -1109,11 +1110,22 @@ def months_free(m, y):
     n = round((12 * m - y) / m) if m else 0
     return f", {['', 'one', 'two', 'three', 'four', 'five', 'six'][n]} month{'s' if n > 1 else ''} free" if 0 < n <= 6 else ""
 
+def crosses_of(c):
+    """The two crosses by name, for the chart page: the birth cross's angle, and this system's own Dharma Angle Cross.
+    What the dharma cross means stays in the reading."""
+    from wyrd import fusion
+    try:
+        X = fusion.dharma_cross(c)
+        return {"birth": f'{fusion.angle(c["natal"]["profile"])} Cross', "dharma": X["name"], "dharmaAngle": X["angle"], "dharmaGate": X["gate"]}
+    except Exception as e:
+        app.logger.error("crosses: %s", e); return None
+
+
 @app.get("/order")
-def order_page(): return membership_page()          # the Order's own address; /membership still works
+def order_page(): return redirect("/membership", 301)    # one address for the Order: /membership
 
 @app.get("/inner-circle")
-def inner_circle(): return redirect("/order#pro")
+def inner_circle(): return redirect("/membership#pro", 301)
 
 _SAMPLE_WEATHER = {}
 
@@ -1130,7 +1142,7 @@ def sample_weather():
 def membership_page():
     on = selling()
     def buy(plan, label, lead=False):
-        if not on: return '<p class="muted">Opening soon.</p>'
+        if not on: return '<p class="muted"><b>Joining opens soon.</b> Everything below is what you will receive.</p>' if lead == "hero" else ""
         return (f'<form method="post" action="/api/subscribe"><input type="hidden" name="plan" value="{plan}">'
                 f'<button class="{"btn-buy" if lead else "btn-cast"}" type="submit">{label}</button></form>')
     m, y, pr = config.MEMBER_MONTHLY_CENTS, config.MEMBER_YEARLY_CENTS, config.PRO_MONTHLY_CENTS
@@ -1140,7 +1152,7 @@ def membership_page():
     body = f"""<div class="order-hero"><p class="hall-kicker">Join</p><h1>The Order</h1>
 <p class="lede">Your design's weather, every week. A letter each Monday on how the planets move through your Birth Design and your Dharma Design,
 written in The Völva's words, and a Hall of your own on the site to keep it all in.</p>
-{buy("member-month", f"Join the Order for {money(m)} a month", True)}</div>
+{buy("member-month", f"Join the Order for {money(m)} a month", "hero")}</div>
 
 <h2>What you receive</h2>
 <ul class="order-gifts">
@@ -1168,7 +1180,7 @@ written in The Völva's words, and a Hall of your own on the site to keep it all
 
 <h2>Choose your place</h2>
 <div class="plans">
-  <section class="plan lead" data-arcanum="order" data-line="Your weather, every week."><h2>The Order</h2><div class="price">{money(m)}<small> a month</small></div>
+  <section class="plan lead" data-arcanum="order" data-gist="A letter every Monday|Your chart opened up|Readings for less" data-line="Your weather, every week."><h2>The Order</h2><div class="price">{money(m)}<small> a month</small></div>
     <p class="muted">or {money(y)} a year{months_free(m, y)}</p>
     <ul><li>Body Weather by email every Monday, for your Birth Design and your Dharma Design</li>
       <li>Your chart opened up: every rune in full, your Dharma Design read, and the planets on your body map</li>
@@ -1177,7 +1189,7 @@ written in The Völva's words, and a Hall of your own on the site to keep it all
       <li>Learning the Mandala, included when it opens</li></ul>
     {buy("member-month", f"Join the Order for {money(m)} a month", True)}
     {buy("member-year", f"Or {money(y)} a year") if on else ""}</section>
-  <section class="plan" id="pro" data-arcanum="circle" data-line="For those who read for others."><h2>The Inner Circle</h2><div class="price">{money(pr)}<small> a month</small></div>
+  <section class="plan" id="pro" data-arcanum="circle" data-gist="For astrologers and practitioners|{config.PRO_READINGS_A_MONTH} client readings a month|Everything in the Order" data-line="For those who read for others."><h2>The Inner Circle</h2><div class="price">{money(pr)}<small> a month</small></div>
     <ul><li>For astrologers, coaches and practitioners working with clients</li>
       {"<li>A practice desk: keep your clients, their birth details and your private notes in one place</li>" if db else ""}
       <li>The Wyrd Reading for your clients, {config.PRO_READINGS_A_MONTH} a month{", each kept in your history to reopen free" if db else ""}</li>
@@ -1191,7 +1203,7 @@ written in The Völva's words, and a Hall of your own on the site to keep it all
 <h2>Questions</h2>
 <div class="order-faq">
   <details><summary>Do I need to know my birth time?</summary><p>Yes, for Body Weather: the centres and gates it reads depend on the time. If you only know it roughly, cast your best guess; you can change the chart your letter is written for at any time in the Hall.</p></details>
-  <details><summary>What are the Birth Design and the Dharma Design?</summary><p>Your Birth Design is your bodygraph as you were issued it: the planets at your birth and about eighty-eight days before. Your Dharma Design is those same moments in the sidereal zodiac, passed through the navamsa, the ninth harmonic of dharma: the shape your life matures toward. The Order's letter reads the week through both.</p></details>
+  <details><summary>What are the Birth Design and the Dharma Design?</summary><p>Your Birth Design is your bodygraph as you were born with it: the planets at your birth and about eighty-eight days before. Your Dharma Design is those same moments in the sidereal zodiac, passed through the navamsa, the ninth harmonic of dharma: the shape your life matures toward. The Order's letter reads the week through both.</p></details>
   <details><summary>Can I cancel?</summary><p>Any time, from the Hall. You keep your place until the end of the month or year you've paid for, and the free chart stays yours either way.</p></details>
   <details><summary>Can I change from the Order to the Inner Circle?</summary><p>Yes. Press the Inner Circle's button while signed in and Stripe moves your plan across, charging only the difference.</p></details>
   <details><summary>Who writes the letters?</summary><p>The Völva. Every line of interpretation in the Wyrd Console is hers; the console sets it to your chart and the week's sky.</p></details>

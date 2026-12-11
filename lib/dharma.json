@@ -1,10 +1,10 @@
 {
  "_note": "DRAFT for The Völva to rewrite in her own words. The Dharma Gates section of the reading (wyrd/dharma.py): how to wake each gate (the gates' own passages come from the register in corpus.json), channel and centre the Dharma Design holds. To hide a gate's practice, set its \"ok\" to false; to change one, edit its text.",
  "TITLE": "The Dharma Gates",
- "SUB": "every gate your Dharma Design holds, and how to wake it",
+ "SUB": "the gates your Dharma Design holds, and how to wake them",
  "INTRO": [
-  "Your Birth Design is the equipment you were born with. Your Dharma Design is what that equipment is for: a second set of gates, the shape your life grows into. None of them arrives switched on. A dharma gate is a direction, and it wakes when you walk in it.",
-  "Below is every gate your Dharma Design holds, read one by one, gathered under the centre it belongs to. Each one says which of your planets carries it, whether it repeats your Birth Design, and how to wake it."
+  "Your Birth Design is what you were born with. Your Dharma Design is what that is for: a second set of gates, the shape your life grows into. None of them arrives switched on. A dharma gate is a direction, and it wakes when you walk in it.",
+  "Below is every gate your Dharma Design holds, gathered under the centre it belongs to. Each one says which of your planets carries it, whether it repeats your Birth Design, and how to wake it."
  ],
  "WAYS_TITLE": "Four ways a gate wakes",
  "WAYS": [
@@ -660,9 +660,11 @@
  "ASK": "A question to carry",
  "READ_FULL": "Its full passage, gifts and repair included, is in section {sec}; here is only what is new for your Dharma: how to wake it.",
  "REPEAT_LEAD": "You were born with this gate, and the Dharma asks for it again. It is a thread your life will not outgrow: what you were given here is also what you are for.",
- "NEW_LEAD": "Your Birth Design doesn't hold this gate. It isn't equipment you were handed but a direction you grow into, which is why it can feel unfamiliar, even unlike you, until you walk in it.",
+ "NEW_LEAD": "Your Birth Design doesn't hold this gate. It isn't something you were handed but a direction you grow into, which is why it can feel unfamiliar, even unlike you, until you walk in it.",
  "LATE_SHORT": "Its period, your {lord} mahadasha, also falls past a long life: practice alone.",
  "READ_FULL_SHORT": "Read in full in section {sec}.",
  "LATE_AGAIN": "By practice alone, as above.",
- "PARTNER_DHARMA_AGAIN": "The other half of channel {a}–{b}, {name}, read above."
+ "PARTNER_DHARMA_AGAIN": "The other half of channel {a}–{b}, {name}, read above.",
+ "BRIEF_INTRO": "The gates that repeat your Birth Design, and the ones that bridge your two designs, are read in full. They carry most of the weight. The others are new to you and stand on their own, so each gets a short entry: what it is, how to wake it, and when it opens.",
+ "BRIEF_MORE": "Read this gate in full on its Learn page →"
 }

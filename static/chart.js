@@ -55,13 +55,13 @@ const pada = l => Math.floor((norm(l) % (360/27)) / (360/108)) + 1;
    how it meets other people. The reading comes after the path; three rooms to explore sit beside it. */
 const designType = (() => { try { return WyrdDesign.analyse(C.natal).type; } catch (_) { return ""; } })();
 const LEARN = { id: "learn", name: "Learn your chart", short: "Learn", mark: "✧", path: true,
-  teaser: "The parts of a chart, taught on yours, in short steps", why: "Start here if charts are new to you." };
+  teaser: "The parts of a chart, taught on yours, in short steps", why: "" };
 const LANDS = [
   { id: "chart",     name: "Your chart",             short: "Chart", mark: "☉", path: true,
     teaser: unknown ? `Sun in ${signOf(C.sid.Sun)} · Moon in ${signOf(C.sid.Moon)}` : `${signOf(C.ascS)} rising · Moon in ${NAKSHATRA[nakIndex(C.sid.Moon)][0]}`,
     why: "Where everything was when you were born, in both zodiacs, and every divisional chart from D1 to D60.",
     terms: ["sidereal", "tropical", "house", "nakshatra", "pada", "rune", "gate", "design", "retro", "dignity", "navamsa"],
-    prompt: "Your reading reads these placements together: the Seat you rise from, the engine of your Moon, your Soul-Planet and its cabinet." },
+    prompt: `Your reading reads these placements together: the Seat you rise from, the engine of your Moon, your ${g("soulplanet", "Soul-Planet")} and its ${g("cabinet", "cabinet")}.` },
   { id: "clock",     name: "The Vimshottari Clock",  short: "Clock", mark: "◷", path: true,
     teaser: `${T.cur.lord} era · ${T.curA.lord} chapter, running now`, why: "Your Moon sets a clock of planetary eras. Which one you're in now.",
     terms: ["vimshottari", "mahadasha", "antardasha", "pratyantar", "moonmansion"], prompt: "Your reading reads every era of your life, and what this era and this chapter ask of you." },
@@ -78,7 +78,7 @@ const LANDS = [
     teaser: "You and up to eight others", why: "How your chart meets someone else's.",
     terms: [], prompt: "The reading together writes your bond out in full: your story at one table, the old match, and the next thirty years." },
   { id: "reading",   name: "The Wyrd Reading",           short: "Reading", mark: "✦", gold: true,
-    teaser: "Your story, then twenty sections that explain it, written for you", terms: [] },
+    teaser: "Your chart at a glance, your story, then sixteen sections that explain it, written for you", terms: [] },
   { id: "card",      name: "Your card",              short: "Card", mark: "❖", explore: true, teaser: "The card your Moon draws from the Wyrd deck, to keep and to share",
     terms: ["nakshatra", "pada"] },
   { id: "mandala",   name: "The Wyrd Mandala",       short: "Mandala", mark: "✺", explore: true, teaser: "The 108 stations, a card for each, your planets among them",
@@ -88,7 +88,7 @@ const LANDS = [
   { id: "colour",    name: "The colour room",        short: "Colour", mark: "◐", explore: true, teaser: "Your planets in colour, and a lesson in the wheel",
     terms: ["house", "sign", "aspect", "graha"], prompt: "Your reading reads the houses your planets light, one by one." },
   { id: "bench",     name: "The bench",              short: "Bench", mark: "♪", explore: true, teaser: "Your life's eras as music, and why each chapter sounds as it does",
-    terms: ["graha", "mahadasha", "antardasha"], prompt: "Your reading reads how your planets work together, as a cabinet around your Soul-Planet." },
+    terms: ["graha", "mahadasha", "antardasha"], prompt: `Your reading reads how your planets work together, as a ${g("cabinet", "cabinet")} around your ${g("soulplanet", "Soul-Planet")}.` },
 ];
 const ORDER = [LEARN, ...LANDS];
 const PATH = ORDER.filter(l => l.path);
@@ -99,6 +99,17 @@ const ALIAS = { body: "design/harmonic", dharma: "design/weave", calendar: "sky/
 $("who").textContent = birth.name ? `${birth.name}'s chart` : "Your chart";
 const castDay = (J.born && J.born.date) || (birth.cal === "J" ? WyrdCommon.newStyle(birth.date) : birth.date);   // an Old Style birth is cast for its New Style day (the numbers count the date as given)
 $("chartMeta").textContent = `${birth.cal === "J" ? `${birth.date} Old Style (${castDay})` : birth.date}${unknown ? " · time unknown" : ` at ${birth.time} (${J.utc})`} · ${J.place.label}`;
+/* the chart in three lines, before anything else: the signs, the design, the period running now */
+(() => {
+  let rv = null; try { rv = WyrdWheel.rave(C); } catch (_) {}
+  const yr = jd => { const t = new Date((jd - 2440587.5) * 864e5); return isNaN(t) ? "" : t.getFullYear(); };
+  const rows = [
+    ["Sun · Moon" + (unknown ? "" : " · rising"), `${signOf(C.sid.Sun)} Sun · ${signOf(C.sid.Moon)} Moon, in ${NAKSHATRA[nakIndex(C.sid.Moon)][0]}${unknown ? "" : ` · ${signOf(C.ascS)} rising`} <small>(sidereal)</small>`],
+    rv ? ["Your design", `${rv.type}, ${rv.authority.toLowerCase()} authority · profile ${rv.profile}`] : null,
+    C.crosses ? [g("dharmacross", "Your crosses"), `${C.crosses.birth} at birth · the <b>${C.crosses.dharma}</b> in your Dharma Design`] : null,
+    T && T.cur ? ["Now", `${GLYPH[T.cur.lord] || ""} ${T.cur.lord}'s period${yr(T.cur.to) ? `, until ${yr(T.cur.to)}` : ""}, in its ${T.curA.lord} sub-period`] : null];
+  $("hubSum").innerHTML = rows.filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+})();
 if (J.offlineSince){
   const when = typeof J.offlineSince === "number" ? ` on ${new Date(J.offlineSince).toLocaleDateString()}` : "";
   $("unknownNote").hidden = false;
@@ -133,25 +144,27 @@ document.addEventListener("click", async e => {
     catch (_) { prompt("Copy this link. Anyone with it can open this chart:", url); }
   }
 });
+/* the path's first step is the one way in: learning the chart, on this chart; it remembers how far you got */
 function drawStart(){
+  const a = document.querySelector("#map .path-start"); if (!a) return;
   const p = WyrdLearn.progress();
-  $("startHere").innerHTML = p && p.max > 0
-    ? `<b>Continue learning your chart</b><span>Step ${p.step + 1} of ${p.total} · ${Math.round((p.max + 1) / p.total * 100)}% walked</span>`
-    : `<b>New to charts? Start here</b><span>Walk through your own chart in ${WyrdLearn.count} short steps, one ring at a time</span>`;
-  $("startHere").href = p ? `#learn/${p.step + 1}` : "#learn/1";
+  a.querySelector("b").textContent = p && p.max > 0 ? "Continue learning your chart" : "Start here: learn your chart";
+  a.querySelector("small").textContent = p && p.max > 0
+    ? `Step ${p.step + 1} of ${p.total} · ${Math.round((p.max + 1) / p.total * 100)}% walked`
+    : `New to charts? Walk through your own in ${WyrdLearn.count} short steps, one ring at a time`;
+  a.href = p ? `#learn/${p.step + 1}` : "#learn/1";
 }
-drawStart();
 
 /* ---------- the map: the path, the reading, the rooms beside it ---------- */
 function drawMap(){
-  const step = (l, i) => `<a class="path-step" href="#${l.id}"><span class="path-n">${i + 1}</span>
-    <span class="land-mark" aria-hidden="true">${l.mark}</span><b>${l.name}</b><small>${l.teaser}</small><em>${l.why}</em></a>`;
+  const step = (l, i) => `<a class="path-step${l === LEARN ? " path-start" : ""}" href="#${l.id}"><span class="path-n">${i + 1}</span>
+    <span class="land-mark" aria-hidden="true">${l.mark}</span><b>${l.name}</b><small>${l.teaser}</small>${l.why ? `<em>${l.why}</em>` : ""}</a>`;
   const R = LANDS.find(l => l.gold), ex = LANDS.filter(l => l.explore);
   $("map").innerHTML = `
     <h2 class="path-h">Your chart, step by step</h2>
     <ol class="path-list">${PATH.map((l, i) => `<li>${step(l, i)}</li>`).join("")}</ol>
     <a class="path-reading" href="#reading"><span class="land-mark" aria-hidden="true">${R.mark}</span><b>${R.name}</b><small>${R.teaser}</small></a>
-    <h2 class="path-h">Rooms to explore</h2>
+    <h2 class="path-h">More to explore</h2>
     <div class="path-explore">${ex.map(l => `<a class="land" href="#${l.id}"><span class="land-mark" aria-hidden="true">${l.mark}</span><b>${l.name}</b><small>${l.teaser}</small></a>`).join("")}</div>`;
   $("tabsIn").innerHTML = `<a href="#" class="tab tab-map">◎ Map</a>` +
     ORDER.map(l => `<a href="#${l.id}" class="tab${l.gold ? " gold" : ""}${l.explore ? " ex" : ""}" data-tab="${l.id}">${l.path ? PATH.indexOf(l) + 1 + " · " : ""}${l.short}</a>`).join("");
@@ -283,6 +296,7 @@ function chartLand(){
     <div class="fact"><h3>Your Birth Design</h3>
       <dl><dt>${g("type")}</dt><dd>${rv.type}</dd><dt>${g("strategy")}</dt><dd>${rv.strategy}</dd><dt>${g("authority")}</dt><dd>${rv.authority}</dd>
       <dt>${g("definition")}</dt><dd>${rv.definition}</dd><dt>${g("profile")}</dt><dd>${rv.profile}</dd><dt>${g("cross", "Cross gates")}</dt><dd>${rv.cross}</dd>
+      ${C.crosses ? `<dt>Birth cross</dt><dd>${C.crosses.birth}</dd><dt>${g("dharmacross", "Dharma cross")}</dt><dd>${C.crosses.dharma}</dd>` : ""}
       <dt>${g("centre", "Defined")}</dt><dd>${rv.centres.join(", ") || "—"}</dd><dt>Open</dt><dd>${rv.open.join(", ") || "—"}</dd>
       <dt>${g("channel", "Channels")}</dt><dd>${rv.channels.join(", ") || "—"}</dd></dl>
       <p class="fine">Drawn on your body and explained in <a href="#design">Your design →</a></p></div>

@@ -37,21 +37,12 @@
 </div>
 <header class="seat" id="skyHost">
   <div class="seat-in">
-    <h1><span class="seat-old" lang="non">Hliðskjálf</span><span class="seat-mark">The High Seat</span><span class="seat-h">Your free birth chart, read in every frame</span></h1>
-    <p class="seat-sub" id="seatSub">Odin's seat, from which all nine worlds can be seen. Give the moment and place of your birth and the console will cast your chart.</p>
-    <ul class="seat-what" aria-label="What your chart shows">
-      <li><b>Astrology</b> in both zodiacs: sidereal for what life hands you, tropical for how it feels</li>
-      <li><b>Your design</b>: how energy moves through your body (Human Design), and your Dharma Design</li>
-      <li><b>Runes and timing</b>: the runes your planets light, and the Vimshottari Clock of your life's eras</li>
-    </ul>
-    <p class="seat-how">Free, no sign-up. Your chart opens as a short path, one layer at a time.</p>
+    <p class="seat-kicker" title="Odin's high seat, from which all nine worlds can be seen"><span lang="non">Hliðskjálf</span> · The High Seat</p>
+    <h1>Your free birth chart</h1>
+    <p class="seat-sub" id="seatSub">Give the date, time and place of your birth. It's free, with no sign-up, and your chart opens one layer at a time.</p>
 
     <form id="castForm" class="cast" autocomplete="off" novalidate>
       <div class="win-bar" aria-hidden="true"><video poster="/static/look/torus-poster.jpg" autoplay muted loop playsinline><source src="/static/look/torus.webm" type="video/webm"><source src="/static/look/torus.mp4" type="video/mp4"></video><span>cast your chart</span><video poster="/static/look/torus-poster.jpg" autoplay muted loop playsinline><source src="/static/look/torus.webm" type="video/webm"><source src="/static/look/torus.mp4" type="video/mp4"></video></div>
-      <label class="f-name">Name <span id="nameNote">optional — it goes on your reading</span>
-        <input name="name" maxlength="80" placeholder="As you'd like it written"></label>
-      <label class="f-name">Full name at birth <span>optional — for your name's numbers</span>
-        <input name="full_name" maxlength="80" placeholder="Every name, as first written on your birth certificate" autocomplete="off"></label>
       <label>Date of birth <input name="date" type="date" required min="1850-01-01" max="2149-12-31"></label>
       <label>Time of birth <input name="time" type="time" required></label>
       <label class="f-unknown"><input type="checkbox" name="unknown" id="unknownTime"> I don't know my birth time</label>
@@ -60,10 +51,20 @@
                role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="placeList">
         <ul id="placeList" role="listbox" hidden></ul>
       </label>
+      <label class="f-name">Name <span id="nameNote">optional — it goes on your reading</span>
+        <input name="name" maxlength="80" placeholder="As you'd like it written"></label>
+      <label class="f-name">Full name at birth <span>optional — for your name's numbers</span>
+        <input name="full_name" maxlength="80" placeholder="Every name, as first written on your birth certificate" autocomplete="off"></label>
       <p class="hint">Use the time from your birth certificate if you can. If you don't know it, 12:00 will do, but the rising sign, houses and Moon's mansion may be wrong.</p>
       <button type="submit" class="btn-cast">Cast my chart</button>
       <p class="err" id="castErr" role="alert"></p>
     </form>
+    <h2 class="seat-what-h">What your chart shows</h2>
+    <ul class="seat-what">
+      <li><b>Astrology</b> in both zodiacs: sidereal for what life hands you, tropical for how it feels</li>
+      <li><b>Your design</b>: how energy moves through your body (Human Design), and your Dharma Design</li>
+      <li><b>Runes and timing</b>: the runes your planets light, and the Vimshottari Clock of your life's eras</li>
+    </ul>
     <section class="saved" id="savedBox" hidden aria-labelledby="savedH">
       <h2 id="savedH">Charts saved in this browser</h2>
       <ul id="savedList"></ul>

@@ -8,9 +8,8 @@
 <meta name="robots" content="noindex, nofollow">
 <title>{{WHO}} · {{TITLE}}</title>
 <style>
-@import url('/static/fonts/texturina.css');
 :root{--void:#05080a;--ivory:#d9d4c4;--dim:rgba(217,212,196,.55);--celadon:#9cb4a6;--jade:#5f9c86;--gold:#b8924a;--rule:rgba(156,180,166,.14);
-  --serif:'Texturina','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  --serif:'IM Fell English','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--void);color:var(--ivory);font-family:var(--serif);font-size:17px;line-height:1.72}
@@ -43,6 +42,13 @@ header .born{color:var(--dim);margin:0 0 30px}
 .rd-toc a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
 .rd-toc a:hover,.rd-toc a:focus{border-bottom-color:var(--gold)}
 .rd-toc span{display:inline-block;min-width:2.6em;color:var(--gold)}
+.rd-toc small{display:block;margin:-2px 0 4px 2.6em;color:var(--dim);font-size:14px;line-height:1.35}
+.rd-part{margin-top:56px;padding-top:26px;border-top:1px dashed var(--rule)}
+body.paper .rd-sec h3.rd-part-h,.rd-sec h3.rd-part-h{font-family:var(--black,inherit);color:#14100c;font-size:clamp(24px,5vw,31px);margin:0 0 4px}
+.rd-ich{font-size:.72em;color:var(--dim);margin-left:6px;font-style:italic}
+.rd-glance{break-before:auto}.rd-glance .rd-pair{grid-template-columns:minmax(0,11em) 1fr}
+.rd-three{padding-left:1.4em}.rd-three li{margin:0 0 12px}.rd-three em{color:var(--celadon)}
+.dh-brief{margin:22px 0}.dh-brief .rd-how a{color:var(--gold)}
 .rd-totop{position:fixed;right:14px;bottom:14px;z-index:5;padding:8px 14px;border:1px solid var(--rule);border-radius:20px;background:rgba(8,8,18,.92);color:var(--gold);font-size:14px;text-decoration:none}
 .rd-sec{scroll-margin-top:16px}
 .rd-story{break-before:auto}.rd-story>p:first-of-type::first-letter{float:left;font-size:3.4em;line-height:.9;margin:4px 8px 0 0;color:var(--gold)}

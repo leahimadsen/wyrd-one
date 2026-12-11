@@ -20,7 +20,8 @@ read = lambda *p: open(os.path.join(ROOT, *p), encoding="utf-8").read()
 
 page = A.app.test_client().get("/sample").get_data(as_text=True)
 ids = re.findall(r'<section class="rd-sec[^"]*" id="([^"]+)"', page)
-check("the chart comes first, drawn, before the Seat", ids[:3] == ["s-story", "s-the-chart", "s-the-seat"])
+check("the reading opens at a glance, with the chart drawn, before the story and the Seat", ids[:3] == ["s-at-a-glance", "s-story", "s-the-seat"]
+      and page.index('data-fig="wheel"') < page.index('id="s-story"'))
 check("flat and as a torus, each on its night plate", 'data-fig="wheel"' in page and 'data-fig="torus"' in page and page.count('class="rd-plate') >= 3)
 check("the torus can be read in either zodiac and its layers switched", "data-tz-zodiac" in page and "data-tz-layers" in page and "data-tz-cap" in page)
 body = page[page.index('id="s-the-body"'):page.index('id="s-the-body-s-old-map"')]

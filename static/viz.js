@@ -1058,7 +1058,7 @@ function bodyGlossary(b){
         ${st ? `<div class="gr"><dt>Feeds</dt><dd>${st.station} · ${st.world} · ${
           st.bifrost}<br><span style="font-size:11.5px;color:rgba(217,212,196,.5)">${
           st.hz.toFixed(2)} Hz · ${st.operator}</span></dd></div>` : ""}
-        ${seatNum ? `<div class="gr"><dt>Stavefall</dt><dd>number ${seatNum}</dd></div>` : ""}
+        ${seatNum ? `<div class="gr"><dt>${window.Wyrd && Wyrd.gloss ? Wyrd.gloss("stavefall", "Stavefall") : "Stavefall"}</dt><dd>number ${seatNum}</dd></div>` : ""}
         ${(isMaha || isAntar) ? `<div class="gr"><dt>Running</dt><dd style="color:var(--jade)">${
           isMaha ? "mahadasha" : ""}${isMaha && isAntar ? " and " : ""}${
           isAntar ? "antardasha" : ""} now</dd></div>` : ""}

@@ -24,7 +24,7 @@ fill, GLYPH = VG.fill, VG.GLYPH
 LONG_LIFE = 90
 MOTORS = {"heart", "solar", "sacral", "root"}
 
-title = lambda g: REG.get(str(g), {}).get("t", "")
+title = MORE.gate_name
 cname = lambda k: RV.CENTRES[k][0]
 chname = lambda a, b: DHARMA.T["CHANNELS"].get(DHARMA.key(a, b), {}).get("name", "")
 
