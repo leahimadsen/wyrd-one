@@ -3,7 +3,7 @@
  "TITLE": "The Dharma Gates",
  "SUB": "every gate your Dharma Design holds, and how to wake it",
  "INTRO": [
-  "Your Birth Design is the equipment you were issued. Your Dharma Design is what that equipment is for: a second set of gates, the shape your life grows into. None of them arrives switched on. A dharma gate is a direction, and it wakes when you walk in it.",
+  "Your Birth Design is the equipment you were born with. Your Dharma Design is what that equipment is for: a second set of gates, the shape your life grows into. None of them arrives switched on. A dharma gate is a direction, and it wakes when you walk in it.",
   "Below is every gate your Dharma Design holds, read one by one, gathered under the centre it belongs to. Each one says which of your planets carries it, whether it repeats your Birth Design, and how to wake it."
  ],
  "WAYS_TITLE": "Four ways a gate wakes",
@@ -29,10 +29,10 @@
  "CH_DHARMA_INTRO": "These channels are whole in your Dharma Design: both of their gates are there. They're the steady currents your life matures into.",
  "CH_DHARMA_NONE": "Your Dharma Design completes no channel on its own. It works through single gates, each one reaching for its other half. That's what makes the bridges below so important.",
  "CH_BRIDGE_TITLE": "Channels your two designs make together",
- "CH_BRIDGE_INTRO": "Neither design completes these alone. One gate is in your Birth Design and the other in your Dharma Design. They're the bridges between who you were issued as and who you're becoming: live the birth half on purpose while you practise the dharma half, and the channel comes on.",
+ "CH_BRIDGE_INTRO": "Neither design completes these alone. One gate is in your Birth Design and the other in your Dharma Design. They're the bridges between who you were born as and who you're becoming: live the birth half on purpose while you practise the dharma half, and the channel comes on.",
  "CH_BRIDGE_NONE": "No channel is completed by your two designs together. Your Dharma gates find their other halves in other people and in the sky, so the company you keep matters more than most.",
  "GATES_TITLE": "Gate by gate",
- "GATES_INTRO": "Read these in body order, from the Head down. Start with the gates that repeat your Birth Design: they're load-bearing, the ones your life won't outgrow. Each gate's engine is the work, its light gift is what ripens, and its distortion is what the maturing has to clear.",
+ "GATES_INTRO": "Read these in body order, from the Head down. Start with the gates that repeat your Birth Design: they're load-bearing, the ones your life won't outgrow. Each gate's opening paragraph describes what it does, 'At its best' says where it is heading, and 'When it goes wrong' says what tends to get in the way.",
  "LIVE": "How to live it",
  "DO": "How to wake it",
  "SIGN": "You'll know it's waking when {sign}",
@@ -63,7 +63,7 @@
   "3": "Line 3, the experimenter: you wake this gate by trial and error. What doesn't work teaches you what does.",
   "4": "Line 4, the network: you wake this gate through the people you know. Share it with friends, and it spreads.",
   "5": "Line 5, the problem-solver: you wake this gate by offering a practical answer to a real problem. Keep it practical, then step back.",
-  "6": "Line 6, the example: you wake this gate by living it over time. It ripens slowly; let others watch you become it."
+  "6": "Line 6, the example: you wake this gate by living it over time. It matures slowly; let others watch you become it."
  },
  "LINE_SHORT": {
   "1": "Line 1: by study.",
@@ -654,9 +654,9 @@
  "LATE": "Its period, your {lord} mahadasha, falls beyond a usual lifespan, so it wakes by practice alone.",
  "SHADOW": "When it goes wrong",
  "WORK": "The work it asks",
- "RIPENS": "What ripens",
- "MATURES": "The shadow it matures through",
- "CLEARS": "What the maturing clears",
+ "RIPENS": "At its best",
+ "MATURES": "Its tougher side",
+ "CLEARS": "When it goes wrong, and what helps",
  "ASK": "A question to carry",
  "READ_FULL": "Its full passage, gifts and repair included, is in section {sec}; here is only what is new for your Dharma: how to wake it.",
  "REPEAT_LEAD": "You were born with this gate, and the Dharma asks for it again. It is a thread your life will not outgrow: what you were given here is also what you are for.",

@@ -36,7 +36,7 @@ def body(C, dasha, who, asks, year=None):
         if kind not in nums or kind == "personal_year": continue
         n = nums[kind]; m = T["NUMBER"][str(n)]
         meanings.append(f"""<h3 class="rd-tier">{LABEL[kind]} {n} · {m["name"]}</h3><p class="rd-kenning">{fill(T["KIND"][kind], year=year)}</p>
-          <div class="rd-gifts"><div class="light"><h5>Light wield</h5><p>{m["light"]}</p></div>
+          <div class="rd-gifts"><div class="light"><h5>At its best</h5><p>{m["light"]}</p></div>
           <div class="dark"><h5>Shadow</h5><p>{m["shadow"]}</p></div></div>""")
 
     # the life path's planets, in the chart and on the clock

@@ -1,11 +1,11 @@
 {
   "_note": "DRAFT for The Völva to edit. The seven chara karakas in depth: each role, each planet in each role, the Karakamsa (the soul-planet's navamsa sign), the partner from the Darakaraka and the work from the Amatyakaraka.",
   "INTRO": "Seven planets are ranked by how far each has travelled through its sign. The one furthest along becomes the Atmakaraka, the soul's own planet; the others become its cabinet, each with a portfolio. These roles are personal: no one else with your planets in the same signs need have the same cabinet. Read each karaka as a person in your life and a part of you at once.",
-  "WIELDS": "Each karaka has a light wield, a dark wield and a distortion. The dark wield is a choice, made knowing: you see what you're doing and do it anyway. The distortion is unconscious: it runs until it's seen.",
-  "DARK_LABEL": "Dark wield · a choice, made knowing",
-  "DISTORTION_LABEL": "Distortion · unconscious",
+  "WIELDS": "Each karaka is described three ways: at its best; its tougher side, which is a choice you make knowingly (you see what you are doing and do it anyway); and how it goes wrong, which happens without your noticing until you see it.",
+  "DARK_LABEL": "Its tougher side · a choice, made knowingly",
+  "DISTORTION_LABEL": "When it goes wrong · without your noticing",
   "CAB_PLACE": "It sits in your {house} house, the house of {life}.",
-  "CAB_RIPEN": "It ripens in {sign}.",
+  "CAB_RIPEN": "In the Navamsha it falls in {sign}.",
   "ROLES": {
     "Atmakaraka": {
       "rules": "The soul and what it came here to learn.",
@@ -287,7 +287,7 @@
     "nav_down": "In the navamsa it falls: this part of life starts well and asks more of you later.",
     "plain": "It stands in neither strength nor weakness: an ordinary officer, as good as the use you make of it."
   },
-  "RIPEN": "In the navamsa, the fruit, it ripens in {sign}.",
+  "RIPEN": "In the Navamsha it falls in {sign}.",
   "CABINET_H": "The cabinet at work",
   "CABINET_INTRO": "Seven ministers, one king. Read them together and the chart becomes a court: who answers to whom, who is quarrelling, and who holds the floor this year.",
   "NOW_MAHA": "<b>Holding the floor now:</b> your {era} era belongs to {glyph} {planet}, your {role}. For these years, {domain} is the cabinet's business in hand.",

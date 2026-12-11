@@ -121,21 +121,20 @@ SHORT = json.load(open(os.path.join(os.path.dirname(__file__), "..", "lib", "gat
 
 
 def repair(r):
-    """The register's distortion and repair, laid out to read, word for word: each flood or freeze starts its own
-    paragraph, and each medicine stands on its own line."""
+    """What goes wrong and what helps, laid out to read: each labelled part ("Too much:", "Too little:", ...) starts its
+    own paragraph with its label in bold, and each "What helps:" stands on its own line."""
     import re
-    paras, cur = [], []
-    for sen in re.split(r"(?<=[.!?])\s+(?=[A-Z<])", r.strip()):
-        bare = re.sub(r"<[^>]+>", "", sen)
-        if bare.startswith("Medicine"):
-            if cur: paras.append(("p", " ".join(cur))); cur = []
-            paras.append(("med", re.sub(r"^((?:<[^>]+>)*)Medicine", r"\1<b>Medicine</b>", sen, 1)))
-            continue
-        m = re.match(r"(Flood|Freeze)", bare)
-        if m and cur: paras.append(("p", " ".join(cur))); cur = []
-        cur.append(re.sub(r"^((?:<[^>]+>)*)(Flood|Freeze)", r"\1<b>\2</b>", sen, 1) if m else sen)
-    if cur: paras.append(("p", " ".join(cur)))
-    return "".join(f'<p class="rd-med">{t}</p>' if k == "med" else f"<p>{t}</p>" for k, t in paras)
+    parts = re.split(r"(?:^|(?<=[.!?]) )(?=[A-Z][\w' ,-]{0,50}: )", r.strip())
+    out = []
+    for part in filter(None, (x.strip() for x in parts)):
+        m = re.match(r"([A-Z][\w' ,-]{0,50}): (.*)", part, re.S)
+        if not m:
+            out.append(f"<p>{part}</p>")
+        elif m.group(1) == "What helps":
+            out.append(f'<p class="rd-med"><b>What helps:</b> {m.group(2)}</p>')
+        else:
+            out.append(f"<p><b>{m.group(1)}:</b> {m.group(2)}</p>")
+    return "".join(out)
 
 
 def register_entry(gate, line, side, label, asks):
@@ -146,21 +145,21 @@ def register_entry(gate, line, side, label, asks):
     design = side == "design"
     flags = ""
     if R.get("janus"):
-        flags += '<span class="rd-flag">⟡ janus — two engines' + (", and this line is the seam" if m and m["seam"] else "") + "</span>"
+        flags += '<span class="rd-flag">⟡ spans two stars' + (", and this line sits where they meet" if m and m["seam"] else "") + "</span>"
     if R.get("gandanta"):
-        flags += '<span class="rd-flag gand">⟁ gandanta — read gently</span>'
+        flags += '<span class="rd-flag gand">⟁ sits where water meets fire (gandanta), a sensitive point</span>'
     asks.append((f"{label} · gate {gate}.{line}", R["a"], design))
-    held = MORE.once(("held",), '<div class="rd-held">The question is held — design-side runs unnamed until it is spoken. '
-                     'It waits for you at the end.</div>', '<div class="rd-held">Its question waits at the end.</div>') if design else f'<div class="rd-ask">{R["a"]}</div>'
+    held = MORE.once(("held",), '<div class="rd-held">This is an unconscious placement: you tend to live it before you notice it. '
+                     'Its question is kept for the end of the reading.</div>', '<div class="rd-held">Its question waits at the end.</div>') if design else f'<div class="rd-ask">{R["a"]}</div>'
     return f"""<div class="rd-entry">
       <h3>{esc(label)} · {gate}.{line} · {R['t']}
         <span class="rd-side {'d' if design else 'p'}">{'design · unconscious' if design else 'personality · conscious'}</span></h3>
       {f'<p class="rd-short"><b>In short:</b> {esc(SHORT[str(gate)]["short"])}</p>' if SHORT.get(str(gate), {}).get("ok") else ""}
       <div class="rd-hdr">{R['h']} {flags}</div>
       <p>{R['e']}</p>
-      <div class="rd-gifts"><div class="light"><h5>Light gift</h5><p>{R['l']}</p></div>
-        <div class="dark"><h5>Dark gift</h5><p>{R['d']}</p></div></div>
-      <div class="rd-repair"><h5>Distortion &amp; repair</h5>{repair(R['r'])}</div>
+      <div class="rd-gifts"><div class="light"><h5>At its best</h5><p>{R['l']}</p></div>
+        <div class="dark"><h5>Its tougher side</h5><p>{R['d']}</p></div></div>
+      <div class="rd-repair"><h5>When it goes wrong, and what helps</h5>{repair(R['r'])}</div>
       {held}</div>"""
 
 def register_brief(gate, line, side, label, where):
@@ -271,15 +270,14 @@ def build(chart, dasha, who):
     mi = E.nak_index(C["sid"]["Moon"]); e = ENG[mi]; nkm = NAKS[mi]; Dm = DEEP[mi]
     asks.append((f"The Moon in {e[0]}", e[10], False))
     out.append(section(1, "The Engine", f"☽ Moon in {e[0]} · {fmt_lon(C['sid']['Moon'])} · pada {pada(C['sid']['Moon'])}", f"""
-      <p class="rd-kenning">A keyword says what a placement is about; an engine says what it does, what its two
-      moving parts are, and therefore exactly where it breaks.</p>
-      {pair("Shakti", f"{e[1]} — {e[2]}")}
-      <div class="rd-triad"><div><span>Above</span><em>{e[3]}</em></div>
-        <div><span>Below</span><em>{e[4]}</em></div><div><span>Result</span><em>{e[5]}</em></div></div>
+      <p class="rd-kenning">Your Moon's star (nakshatra) describes how your mind works: what it is for, what it
+      needs, and where it tends to go wrong.</p>
+      {pair("Its power (shakti)", f"{e[1]}: {e[2]}")}
+      <p>In the old texts its two working parts are {e[3]} and {e[4]}, and together they bring about {e[5]}.</p>
       <p>{e[6]}</p>
-      <div class="rd-gifts"><div class="light"><h5>Light wield</h5><p>{e[7]}</p></div>
-        <div class="dark"><h5>Dark wield</h5><p>{e[8]}</p></div></div>
-      <div class="rd-repair"><h5>Distortion</h5><p>{e[9]}</p></div>
+      <div class="rd-gifts"><div class="light"><h5>At its best</h5><p>{e[7]}</p></div>
+        <div class="dark"><h5>Its tougher side</h5><p>{e[8]}</p></div></div>
+      <div class="rd-repair"><h5>When it goes wrong</h5><p>{e[9]}</p></div>
       {pair("Lord · deity · symbol", f"{nkm[1]} · {nkm[2]} · {nkm[3]}")}
       {pair("Does well", Dm[12])}{pair("Goes wrong", Dm[13])}
       {MORE.engine_more(C, dasha)}
@@ -345,10 +343,10 @@ def build(chart, dasha, who):
         register_entry(N["personality"]["Earth"]["gate"], N["personality"]["Earth"]["line"], "personality", "Personality Earth", asks),
         register_entry(N["design"]["Sun"]["gate"], N["design"]["Sun"]["line"], "design", "Design Sun", asks),
         register_entry(N["design"]["Earth"]["gate"], N["design"]["Earth"]["line"], "design", "Design Earth", asks)])
-    out.append(section(3, "The Work", f"profile {N['profile']} · the equipment as issued", f"""
-      <p class="rd-kenning">Personality is what you know you carry. Design runs underneath, and a design-side
-      activation stays in distortion until it is named. So the design entries open on the engine and keep their
-      question for the end.</p>{work}"""))
+    out.append(section(3, "The Work", f"profile {N['profile']} · what you were born with", f"""
+      <p class="rd-kenning">Personality placements are the ones you know you have. Design placements work underneath,
+      out of view, and tend to show up in their difficult form until you recognise them. So the design entries give the
+      full description and keep their question for the end.</p>{work}"""))
 
     # ---------- the body ----------
     out.append(section(0, "The Body", "your centres and channels, the mansions that feed them, and the Harmonic Body", MORE.body(C) + harmonic_body()))
@@ -379,7 +377,7 @@ def build(chart, dasha, who):
       multiplies too: 792, less two full circles, leaves exactly 72. Every dharma chart ever cast carries its two
       Suns one fifth of the wheel apart. That is the Pentagram Cross.</p>
       {pair("Dharma profile", f"{Dh['profile']} · {Dh['band']}")}{pair("Band", band)}
-      {pair("Birth Design profile", f"{N['profile']} · the equipment as issued")}
+      {pair("Birth Design profile", f"{N['profile']} · what you were born with")}
       {pair("The law", f"{Dh['suns']['gap']:.6f}° {'✓' if Dh['suns']['holds'] else '✗'}")}
       <p class="rd-kenning">The body is written under the messenger's number, the dharma under the lover's.</p>
       {f'<p class="rd-kenning">The dharma repeats {" and ".join(repeats)} of the birth chart. The repetition is load-bearing — that is a thing the life does not get to outgrow.</p>' if repeats else ''}
@@ -439,8 +437,8 @@ def build(chart, dasha, who):
       and fourth — each is drawn from a Sun or Earth, and Earth is always the exact opposite of its Sun, so you are
       reading a thing and its ground together.</p>
       <p>Work down the list in order. The Diamond Self comes last because it is a by-product; read first, it turns the
-      whole path into a fortune. Design-side spheres are marked — those run unnamed until spoken, so read the engine
-      before you ask the question.</p>
+      whole path into a fortune. Design-side spheres are marked: they work out of view until you recognise
+      them, so read the gate's description before you ask its question.</p>
       <h3 class="rd-tier">Walking the path</h3>
       <p>Each step names when it opens in your life. A sphere's gate sits in one of the twenty-seven mansions, and
       that mansion's lord rules the sphere; the step opens when that lord's mahadasha arrives. Work the steps in
