@@ -1,0 +1,27 @@
+/* The two crosses, drawn (static/crosses.js). Text takes the page's colour, so the figure reads on the
+   night pages and on the reading's paper alike; the birth cross is gold and the dharma cross violet, as on the bodygraphs. */
+.xc-pair { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; margin: 18px 0 6px; }
+.xc { margin: 0; flex: 1 1 300px; max-width: 420px; --xc: #c9a35a; }
+.xc-dharma { --xc: #9b84f0; }
+.xc figcaption { text-align: center; line-height: 1.3; }
+.xc-kind { display: block; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+.xc figcaption b { display: block; font-size: 19px; font-weight: 600; margin: 4px 0 2px; color: inherit; }
+.xc-q { display: block; font-size: 14px; opacity: .75; }
+.xc svg { width: 100%; height: auto; display: block; overflow: visible; }
+.xc-cell { fill: none; stroke: currentColor; stroke-opacity: .22; stroke-width: .8; }
+.xc-cell.on { fill: var(--xc); fill-opacity: .9; stroke: var(--xc); stroke-opacity: 1; }
+.xc-cell.on.d { fill-opacity: .45; }
+.xc-hub { fill: var(--xc); fill-opacity: .06; stroke: currentColor; stroke-opacity: .15; }
+.xc-axis { stroke: var(--xc); stroke-width: 3.2; stroke-linecap: round; }
+.xc-axis.d { stroke-dasharray: 7 6; stroke-width: 2.4; }
+.xc-dot { fill: var(--xc); }
+.xc-n { font-size: 11px; font-weight: 700; text-anchor: middle; fill: #14101e; }
+.xc-lead { stroke: var(--xc); stroke-width: 1; }
+.xc-l { font-size: 15.5px; fill: currentColor; }
+.xc-pl { font-weight: 700; fill: var(--xc); }
+.xc-gn { fill: currentColor; }
+.xc-key { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; font-size: 13.5px; opacity: .8; margin: 0 0 10px; }
+.xc-key i { display: inline-block; width: 26px; vertical-align: middle; margin-right: 6px; border-top: 3px solid currentColor; }
+.xc-key i.d { border-top-style: dashed; border-top-width: 2px; }
+body.paper .xc-birth { --xc: #a2731a; }
+body.paper .xc-dharma { --xc: #6d4fd6; }

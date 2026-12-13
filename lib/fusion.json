@@ -179,8 +179,8 @@
   "P_TIME": "Your current period is {lord}'s ({from}–{to}). {lord} carries gate {gb} ({tb}) at birth and gate {gd} ({td}) in the dharma{bridge}. Work these two gates together this period: the birth gate as what you already do, the dharma gate as what you practise.",
   "P_TIME_BRIDGE": ", and that pair is part of a bridge, so this is a period when fusion comes easily",
   "ASK": "Where in your life are your birth design and your dharma already working together, and where are you still living only one of them?",
-  "CROSS_FUSED": "the {a1} cross, maturing as the {name}",
-  "CROSS_FUSED_SAME": "the {a1} cross, maturing as the {name}",
+  "CROSS_FUSED": "the {a1}, maturing as the {name}",
+  "CROSS_FUSED_SAME": "the {a1}, maturing as the {name}",
   "ANGLE": {
     "Right Angle": {
       "what": "a personal destiny",
@@ -196,7 +196,7 @@
     }
   },
   "CROSS_H": "The two crosses",
-  "CROSS_BIRTH": "<b>Your birth cross:</b> gates {pS}/{pE} | {dS}/{dE}, led by gate {pS} ({tS}). Your profile {p1} makes it a <b>{a1}</b> cross, {w1}. {t1}",
+  "CROSS_BIRTH": "<b>Your birth cross: the {name}</b>, gates {pS}/{pE} | {dS}/{dE}, led by gate {pS} ({tS}). Your profile {p1} makes it a {a1} cross, {w1}. {t1}",
   "CROSS_SAME": "The angle holds from birth to dharma: the way your purpose works stays the same as it matures; only its subject (the four gates) deepens.",
   "CROSS_SHIFT": "The angle changes, {a1} → {a2}. You live your birth cross as {w1}; as your life matures, its purpose comes to work as {w2}. Section {SEC:Fusing the Two Designs} shows how the two are lived together.",
   "DHARMA_ANGLE": {

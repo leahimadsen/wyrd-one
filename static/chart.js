@@ -106,7 +106,7 @@ $("chartMeta").textContent = `${birth.cal === "J" ? `${birth.date} Old Style (${
   const rows = [
     ["Sun · Moon" + (unknown ? "" : " · rising"), `${signOf(C.sid.Sun)} Sun · ${signOf(C.sid.Moon)} Moon, in ${NAKSHATRA[nakIndex(C.sid.Moon)][0]}${unknown ? "" : ` · ${signOf(C.ascS)} rising`} <small>(sidereal)</small>`],
     rv ? ["Your design", `${rv.type}, ${rv.authority.toLowerCase()} authority · profile ${rv.profile}`] : null,
-    C.crosses ? [g("dharmacross", "Your crosses"), `${C.crosses.birth} at birth · the <b>${C.crosses.dharma}</b> in your Dharma Design`] : null,
+    C.crosses ? [g("dharmacross", "Your crosses"), `the <b>${C.crosses.birth}</b> at birth · the <b>${C.crosses.dharma}</b> in your Dharma Design · <a href="#design/crosses">see them drawn</a>`] : null,
     T && T.cur ? ["Now", `${GLYPH[T.cur.lord] || ""} ${T.cur.lord}'s period${yr(T.cur.to) ? `, until ${yr(T.cur.to)}` : ""}, in its ${T.curA.lord} sub-period`] : null];
   $("hubSum").innerHTML = rows.filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
 })();
@@ -267,7 +267,7 @@ function chartLand(){
   const ROLES = ["Atmakaraka", "Amatyakaraka", "Bhratrikaraka", "Matrikaraka", "Putrakaraka", "Gnatikaraka", "Darakaraka"];
   const KT = rank(C.trop), the = b => b === "Sun" || b === "Moon" ? "the " + b : b;
   const kar = ROLES.map((k, i) => { const b = C.karaka[k]; return `<tr${b !== KT[i] ? ' class="kar-diff"' : ""}><th>${k === "Atmakaraka" ? g("atmakaraka", "Atma") : k.replace("karaka", "")}</th>
-    <td>${GLYPH[b]} ${b}</td><td>${GLYPH[KT[i]]} ${KT[i]}</td></tr>`; }).join("");
+    <td>${GLYPH[b]} ${b} <small class="kar-deg">${dm(C.sid[b])} ${signOf(C.sid[b])}</small></td><td>${GLYPH[KT[i]]} ${KT[i]} <small class="kar-deg">${dm(C.trop[KT[i]])} ${signOf(C.trop[KT[i]])}</small></td></tr>`; }).join("");
   const karNote = C.karaka.Atmakaraka === KT[0] ? `${the(KT[0])[0].toUpperCase() + the(KT[0]).slice(1)} leads in both zodiacs.`
     : `The soul-planet is ${the(C.karaka.Atmakaraka)} among the stars and ${the(KT[0])} among the seasons. The sidereal order is the Jyotish reading.`;
   /* the body map: the stations on the body, sized; which planets land where, and what it means, is in the reading */
@@ -296,7 +296,7 @@ function chartLand(){
     <div class="fact"><h3>Your Birth Design</h3>
       <dl><dt>${g("type")}</dt><dd>${rv.type}</dd><dt>${g("strategy")}</dt><dd>${rv.strategy}</dd><dt>${g("authority")}</dt><dd>${rv.authority}</dd>
       <dt>${g("definition")}</dt><dd>${rv.definition}</dd><dt>${g("profile")}</dt><dd>${rv.profile}</dd><dt>${g("cross", "Cross gates")}</dt><dd>${rv.cross}</dd>
-      ${C.crosses ? `<dt>Birth cross</dt><dd>${C.crosses.birth}</dd><dt>${g("dharmacross", "Dharma cross")}</dt><dd>${C.crosses.dharma}</dd>` : ""}
+      ${C.crosses ? `<dt>Birth cross</dt><dd>${C.crosses.birth} <a href="#design/crosses">drawn →</a></dd><dt>${g("dharmacross", "Dharma cross")}</dt><dd>${C.crosses.dharma}</dd>` : ""}
       <dt>${g("centre", "Defined")}</dt><dd>${rv.centres.join(", ") || "—"}</dd><dt>Open</dt><dd>${rv.open.join(", ") || "—"}</dd>
       <dt>${g("channel", "Channels")}</dt><dd>${rv.channels.join("; ") || "—"}</dd></dl>
       <p class="fine">Drawn on your body and explained in <a href="#design">Your design →</a></p></div>
@@ -345,6 +345,10 @@ function designLand(){
       <button class="hb-btn" data-dgv="birth" aria-pressed="true">Birth Design</button><button class="hb-btn" data-dgv="dharma" aria-pressed="false">Dharma Design</button><button class="hb-btn" data-dgv="both" aria-pressed="false">Both together</button></div>` : ""}`;
   const D = DESIGN = WyrdDesign.mount($("designHost"), { C, full: () => MEMBER });
   if (window.WyrdBody) WyrdBody.mount($("bodyHost"), C);
+  if (window.WyrdCross){
+    $("crossHost").innerHTML = WyrdCross.pair(C)
+      + `<p class="fine">Your birth cross is the Human Design incarnation cross, named from your Sun's gate and the angle your profile sets. Your dharma cross is this system's own: its angle comes from where your dharma Sun lands against your birth Sun on the gate wheel. What they mean together is read in <a href="#reading">The Wyrd Reading</a>.</p>`;
+  } else { $("crosses").hidden = true; }
   WyrdDharma.what($("whatDharmaHost"), { C, unknown });
   if (has) WyrdDharma.mount($("dharmaHost"), { C, unknown }); else $("weave").hidden = true;
   if (has) WyrdVargas.thread($("threadHost"), C, { unknown, full: MEMBER }); else { $("thread").hidden = true; }

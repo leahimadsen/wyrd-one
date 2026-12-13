@@ -6,6 +6,7 @@
      [data-fig="wheel"]     the chart flat (wheel.js), tap a planet to follow it
      [data-fig="torus"]     the chart as a torus (torus.js), in either zodiac
      [data-fig="harmonic"]  the Harmonic Body (body.js)
+     [data-fig="crosses"]   the birth and dharma crosses on the gate wheel (crosses.js)
    A reading without the data (the reading together) draws nothing.
    Depends on viz.js, body.js, wheel.js and torus.js.
    ============================================================ */
@@ -16,6 +17,11 @@ let C;
 try { C = JSON.parse(el.textContent); } catch (_) { return; }
 const unknown = !!C.unknownTime;
 const fail = (host, x) => { console.error(x); host.closest(".rd-plate") && (host.closest(".rd-plate").hidden = true); };
+
+/* the two crosses, birth and dharma, each on the gate wheel */
+if (window.WyrdCross) document.querySelectorAll('[data-fig="crosses"]').forEach(host => {
+  try { host.innerHTML = WyrdCross.pair(C); } catch (x) { fail(host, x); }
+});
 
 /* the chart flat */
 const wheel = document.querySelector('[data-fig="wheel"]');

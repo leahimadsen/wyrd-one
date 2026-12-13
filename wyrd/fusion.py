@@ -19,6 +19,7 @@ from . import engine as E, rave as RV, bodygraph as BG, vargas as VG, reading_mo
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W = json.load(open(os.path.join(HERE, "lib", "fusion.json"), encoding="utf-8"))
 XC = json.load(open(os.path.join(HERE, "lib", "dharma_crosses.json"), encoding="utf-8"))
+HDX = json.load(open(os.path.join(HERE, "lib", "hd_crosses.json"), encoding="utf-8"))["CROSSES"]
 REG = json.load(open(os.path.join(HERE, "lib", "corpus.json"), encoding="utf-8"))["REGISTER"]
 fill, GLYPH = VG.fill, VG.GLYPH
 LONG_LIFE = 90
@@ -47,6 +48,19 @@ def angle(profile):
 STANDARD = {"1/3", "1/4", "2/4", "2/5", "3/5", "3/6", "4/6", "4/1", "5/1", "5/2", "6/2", "6/3"}
 
 
+def quartet(R):
+    """A cross's four gates: personality Sun, personality Earth, design Sun, design Earth."""
+    return [R.get(side, {}).get(b, {}).get("gate") for side in ("personality", "design") for b in ("Sun", "Earth")]
+
+
+def birth_cross(C):
+    """The Human Design incarnation cross by its full name, from the personality Sun's gate and the profile's angle."""
+    N = C["natal"]; a = angle(N["profile"]); g = N["personality"]["Sun"]["gate"]
+    own = HDX[str(g)][{"Right Angle": 0, "Juxtaposition": 1, "Left Angle": 2}[a]]
+    own = "the " + own[4:] if own.startswith("The ") else own
+    return {"angle": a, "own": own, "name": f"{a} Cross of {own}", "gates": quartet(N)}
+
+
 def dharma_cross(C):
     """This system's own crosses for the Dharma Design: the dharma Sun's gate against the birth Sun's on the gate wheel.
     1-31 gates ahead (the way the Sun travels): Dharma Right Angle; 1-31 behind: Dharma Left Angle; the same gate or the
@@ -56,7 +70,7 @@ def dharma_cross(C):
     kind = "Dharma Juxtaposition" if n in (0, 32) else "Dharma Right Angle" if n < 32 else "Dharma Left Angle"
     own = XC[str(g1)][kind]
     return {"angle": kind, "n": n if n < 32 else 64 - n, "steps": n, "gate": g1, "own": own["name"], "text": own["text"],
-            "name": f"{kind} Cross of {own['name']}"}
+            "name": f"{kind} Cross of {own['name']}", "gates": quartet(C["dharma"])}
 
 
 def crosses(C):
@@ -68,11 +82,20 @@ def crosses(C):
     A, D = W["ANGLE"][a1], W["DHARMA_ANGLE"][X["angle"]]
     rule = fill(D["rule"], n=X["n"], where=W["DHARMA_WHERE"].get(str(X["steps"]), ""))
     out = [W["CROSS_INTRO"],
-           fill(W["CROSS_BIRTH"], p1=N["profile"], a1=a1, w1=A["what"], t1=A["text"], **g(N)),
+           fill(W["CROSS_BIRTH"], name=birth_cross(C)["name"], p1=N["profile"], a1=a1, w1=A["what"], t1=A["text"], **g(N)),
            fill(W["CROSS_DHARMA2"], name=X["name"], rule=rule, w2=D["what"], t2=D["text"], **{k: v for k, v in g(Dh).items() if k != "tS"}),
            fill(W["CROSS_OWN"], name=X["name"], text=X["text"]),
            fill(W["CROSS_TOGETHER"], w1=A["what"], w2=D["what"])]
-    return f'<h3 class="rd-tier">{W["CROSS_H"]}</h3>' + "".join(f"<p>{x}</p>" for x in out)
+    return (f'<h3 class="rd-tier">{W["CROSS_H"]}</h3><div class="rd-crosses" data-fig="crosses"></div>'
+            + "".join(f"<p>{x}</p>" for x in out))
+
+
+def brief(C):
+    """Both crosses by name and gates, for the drawings (static/crosses.js) on the chart page and in the reading.
+    What the dharma cross means stays in the reading's text."""
+    B, X = birth_cross(C), dharma_cross(C)
+    return {"birth": B["name"], "birthAngle": B["angle"], "birthGates": B["gates"],
+            "dharma": X["name"], "dharmaAngle": X["angle"], "dharmaGate": X["gate"], "dharmaGates": X["gates"]}
 
 
 def fused(N, Dh):
@@ -102,10 +125,10 @@ def body(C, dasha, asks=None):
     cents = lambda a: ", ".join(cname(k) for k in RV.CENTRES if k in a["defined"]) or "none"
     chans = lambda a: "; ".join(MORE.channel_label(x, y) for x, y in a["live"]) or "none"
     X = dharma_cross(C)
-    an = [angle(N["profile"]) + " cross", X["name"]]
+    an = [birth_cross(C)["name"], X["name"]]
     rows = [t, [W["STRATEGY_SHORT"][x] for x in t], au, df, [cents(a) for a in A], [chans(a) for a in A],
             [N["profile"], Dh["profile"], fill(W["PROFILE_FUSED"], birth=N["profile"], dharma=Dh["profile"])],
-            [an[0], an[1], fill(W["CROSS_FUSED"], a1=angle(N["profile"]), name=X["name"])]]
+            [an[0], an[1], fill(W["CROSS_FUSED"], a1=birth_cross(C)["name"], name=X["name"])]]
     table = "".join(f"<tr><td>{W['ROWS'][i]}</td>" + "".join(f"<td>{v}</td>" for v in r) + "</tr>" for i, r in enumerate(rows))
     out.append(f'<h3 class="rd-tier">{W["TABLE_H"]}</h3><p>{W["TABLE_INTRO"]}</p>'
                f'<div class="rd-tw"><table class="fu-t"><tr>{"".join(f"<th>{c}</th>" for c in W["COLS"])}</tr>{table}</table></div>')
