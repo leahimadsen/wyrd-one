@@ -69,6 +69,12 @@ for i in range(5):
         full = reading.build(C, dasha, {"name": "Test", "date": f"{y:04d}-{mo:02d}-{d:02d}"})
         path = full[full.index("<h2>The Path of Dharma</h2>"):]
         check(f"chart {i + 1}: Fusing the Two Designs closes the Path of Dharma", f'<h3 class="rd-part-h">{W["TITLE"]}</h3>' in path.split("</section>")[0])
+        B = FU.birth_cross(C)
+        check(f"chart {i + 1}: the birth cross has its full Human Design name, from the Sun's gate and the profile's angle",
+              B["name"].startswith(FU.angle(C["natal"]["profile"]) + " Cross of ") and f"Your birth cross: the {B['name']}</b>" in full
+              and B["gates"] == FU.quartet(C["natal"]))
+        check(f"chart {i + 1}: both crosses are drawn, in the glance and the Weave, from the chart the page carries",
+              full.count('data-fig="crosses"') == 2 and '"crosses":{"birth":"' + B["name"] in full)
         check(f"chart {i + 1}: the Dharma Weave names both crosses", "Your dharma cross: the Dharma" in full and "Your birth cross:" in full
               and FU.dharma_cross(C)["text"] in full)
         body = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", full))

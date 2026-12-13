@@ -216,6 +216,7 @@ def chart_data(C):
     wheel, torus and Harmonic Body read from a cast, with the body map's weights for the stations' glow."""
     keep = {k: C[k] for k in ("sid", "trop", "ascS", "ay", "mcS", "tropDes", "natal", "dharma", "karaka", "unknownTime") if k in C}
     bm = MEDICAL.free(C); keep["bodyMap"] = {"weights": bm["weights"], "heavy": bm["heavy"], "line": bm["line"]}
+    keep["crosses"] = FUSION.brief(C)
     data = json.dumps(keep, ensure_ascii=False, separators=(",", ":"), default=lambda v: v.item()).replace("</", "<\\/")
     return f'<script type="application/json" id="rd-chart">{data}</script>'
 
@@ -304,7 +305,8 @@ def glance(C, dasha, N, Dh, e, step):
       {pair(G['ROW_TYPE'], f"<b>{A['type']}</b>, with {A['authority']} authority. {G['STRATEGY'].get(A['type'], '')} {f('TYPE_MORE')}")}
       {pair(G['ROW_PROFILE'], f"{N['profile']}")}
       {pair(G['ROW_NOW'], f("NOW_TEXT_SAME" if a['lord'] == cur['lord'] else "NOW_TEXT", maha=cur['lord'], antar=a['lord'], **{'from': jd_date(cur['from'])[-4:], 'to': jd_date(cur['to'])[-4:], 'antar_to': jd_date(a['to'])}))}
-      {pair(G['ROW_CROSSES'], f("CROSSES_TEXT", birth=FUSION.angle(N['profile']) + " Cross", gates=cross_g, dharma=X['name']))}
+      {pair(G['ROW_CROSSES'], f("CROSSES_TEXT", birth=FUSION.birth_cross(C)['name'], gates=cross_g, dharma=X['name']))}
+      <div class="rd-crosses" data-fig="crosses"></div>
       <h3 class="rd-tier">{G['THREE_TITLE']}</h3><ol class="rd-three">{lis}</ol>
       <p class="rd-note">{f("QUESTIONS")}</p>
       <h3 class="rd-tier">{G['HOW_TITLE']}</h3><p>{f("HOW")}</p>

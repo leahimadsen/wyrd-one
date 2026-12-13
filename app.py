@@ -1115,8 +1115,7 @@ def crosses_of(c):
     What the dharma cross means stays in the reading."""
     from wyrd import fusion
     try:
-        X = fusion.dharma_cross(c)
-        return {"birth": f'{fusion.angle(c["natal"]["profile"])} Cross', "dharma": X["name"], "dharmaAngle": X["angle"], "dharmaGate": X["gate"]}
+        return fusion.brief(c)
     except Exception as e:
         app.logger.error("crosses: %s", e); return None
 

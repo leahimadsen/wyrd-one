@@ -197,6 +197,7 @@ footer{margin-top:60px;color:var(--dim);font-size:14px;border-top:1px solid var(
 <link rel="stylesheet" href="/static/look/wyrd90.css">
 <link rel="stylesheet" href="/static/map.css?v=2">
 <link rel="stylesheet" href="/static/body.css?v=2">
+<link rel="stylesheet" href="/static/crosses.css?v=1">
 <link rel="icon" href="/static/icons/favicon-32.png?v=2" sizes="32x32" type="image/png">
 <link rel="icon" href="/static/icons/icon.svg?v=2" type="image/svg+xml">
 </head>
@@ -221,7 +222,8 @@ footer{margin-top:60px;color:var(--dim);font-size:14px;border-top:1px solid var(
 <script src="/static/body.js?v=2"></script>
 <script src="/static/wheel.js?v=2"></script>
 <script src="/static/torus.js?v=2"></script>
-<script src="/static/reading-figs.js?v=1"></script>
+<script src="/static/crosses.js?v=1"></script>
+<script src="/static/reading-figs.js?v=2"></script>
 <script>
 /* the PDF link in the delivery email: the reading opens with the save-as-PDF window, once the drawings have built */
 if (new URLSearchParams(location.search).get("pdf") === "1") addEventListener("load", () => setTimeout(() => window.print(), document.querySelector("[data-fig]") ? 3200 : 600));
